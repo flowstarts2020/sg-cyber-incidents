@@ -16,6 +16,8 @@ page = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Singapore cyber incidents tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <meta name="claude:search" content="A live dark-themed infographic tracking disclosed cyber incidents and data breaches at organisations in Singapore since late October 2026. Colour-coded incident cards by month, a bar chart of the largest disclosed record counts, and a status legend. Also known as a breach tracker or incident timeline.">
 <style>{css}
 html,body{{margin:0;background:#070b18;overflow-x:hidden}}
