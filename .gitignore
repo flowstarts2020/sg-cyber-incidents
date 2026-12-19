@@ -1,0 +1,7 @@
+__pycache__/
+*.png
+p1.html
+p2.html
+p1.pdf
+p2.pdf
+build/live.html

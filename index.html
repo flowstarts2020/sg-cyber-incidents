@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Singapore cyber incidents tracker</title>
+<meta name="claude:search" content="A live dark-themed infographic tracking disclosed cyber incidents and data breaches at organisations in Singapore since late October 2026. Colour-coded incident cards by month, a bar chart of the largest disclosed record counts, and a status legend. Also known as a breach tracker or incident timeline.">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#070b18}
+body{font-family:"Inter",sans-serif;color:#fff;width:1440px}
+.page{width:1440px;padding:62px 68px 56px;background:radial-gradient(900px 500px at 85% 0%,#12285e 0%,rgba(18,40,94,0) 70%),radial-gradient(700px 900px at 0% 60%,#1a1030 0%,rgba(26,16,48,0) 70%),#070b18}
+.kicker{display:flex;align-items:center;gap:26px;font-weight:800;font-size:27px;letter-spacing:4px;color:#c9d1e3}
+.kicker i{width:3px;height:30px;background:#4d8dff}
+.kicker em,.sh em{flex:1;height:2px;background:linear-gradient(90deg,#2d63d6,rgba(45,99,214,.1))}
+h1{font-family:"Inter Display","Inter";font-weight:900;font-size:122px;line-height:1.02;letter-spacing:-4px;margin-top:36px}
+h1 .r,.r{color:#ff3a4a}
+.h1b{font-size:96px;letter-spacing:-3px}
+h2{font-size:40px;font-weight:800;margin-top:36px}
+.lede{font-size:24px;line-height:1.45;color:#a9b3c8;margin-top:16px;max-width:1140px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
+.stat{border:1px solid #26314e;border-radius:16px;padding:22px 24px 26px;background:rgba(18,26,48,.75)}
+.stat b{display:block;font-family:"Inter Display";font-weight:900;font-size:50px;letter-spacing:-1px}
+.stat span{display:block;font-size:19px;line-height:1.35;color:#a9b3c8;margin-top:8px}
+.sh{display:flex;align-items:center;gap:20px;margin:58px 0 26px}
+.sh h3{font-size:32px;font-weight:900;letter-spacing:2px}
+.badge{background:#4d8dff;color:#06122e;font-weight:700;font-size:19px;padding:5px 14px;border-radius:999px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{border-radius:16px;overflow:hidden;background:#0d1631;border:1px solid #1e2a4a;display:flex;flex-direction:column}
+.card.hi{border:2px solid #ff3a4a;box-shadow:0 0 28px rgba(255,58,74,.35)}
+.ch{position:relative;padding:20px 22px 22px;display:flex;gap:16px;align-items:flex-start;min-height:128px}
+.ic{width:34px;height:34px;flex:none;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.cht{flex:1;padding-right:92px}
+.nm{font-weight:800;font-size:21px;letter-spacing:.3px;line-height:1.2}
+.sec{font-size:16.5px;color:rgba(255,255,255,.85);margin-top:4px}
+.date{position:absolute;right:18px;bottom:16px;background:rgba(0,0,0,.25);font-weight:800;font-size:17px;padding:6px 11px;border-radius:8px}
+.new{display:inline-block;background:#fff;color:#111;font-size:13px;font-weight:800;letter-spacing:1px;padding:3px 8px;border-radius:5px;vertical-align:3px;margin-left:6px}
+.new.sm{font-size:11px;padding:2px 6px;vertical-align:2px}
+.g-green{background:linear-gradient(135deg,#3f9b2d,#59b83c)}
+.g-purple{background:linear-gradient(135deg,#6b2bc4,#9147e0)}
+.g-slate{background:linear-gradient(135deg,#4b5878,#6a7698)}
+.g-orange{background:linear-gradient(135deg,#d9561c,#f08a2a)}
+.g-blue{background:linear-gradient(135deg,#1f5fe0,#3d84f5)}
+.g-pink{background:linear-gradient(135deg,#c2214f,#e0426a)}
+.g-teal{background:linear-gradient(135deg,#0f9a8f,#1fbfae)}
+.g-rose{background:linear-gradient(135deg,#a3185f,#d6388a)}
+.cb{padding:20px 22px 24px;flex:1}
+.big{font-family:"Inter Display";font-weight:900;font-size:52px;letter-spacing:-1.5px;line-height:1.05}
+.big.red{color:#ff3a4a}
+.unit{font-family:"Inter";font-size:22px;font-weight:600;letter-spacing:0;color:#d6dbe8}
+.nd{font-family:"Inter Display";font-weight:900;font-size:31px;line-height:1.1}
+.pill{display:inline-flex;align-items:center;gap:10px;margin:14px 0 14px;padding:6px 16px 6px 8px;border-radius:999px;font-weight:700;font-size:17.5px}
+.pill b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-size:15px}
+.pill.red{background:#e3263b;color:#fff}.pill.red b{background:#fff;color:#e3263b}
+.pill.yel{background:#f7c33c;color:#1a1300}.pill.yel b{background:#1a1300;color:#f7c33c}
+.pill.blu{background:#4d9fff;color:#04142e}.pill.blu b{background:#04142e;color:#4d9fff}
+.cb p{font-size:18.5px;line-height:1.42;color:#c2c9da}
+.legend{display:flex;justify-content:space-around;border:1px solid #6b7592;border-radius:14px;padding:22px;margin-top:46px;font-weight:700;font-size:22px;line-height:1.2}
+.legend div{display:flex;align-items:center;gap:16px}
+.dot{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;font-size:26px;font-weight:900}
+.dot.red{background:#e3263b}.dot.yel{background:#f7c33c;color:#1a1300}.dot.blu{background:#4d9fff;color:#04142e}
+.foot{font-size:16.5px;font-style:italic;line-height:1.55;color:#8a93aa;margin-top:28px}
+.pn{text-align:right;color:#a9b3c8;font-size:18px;font-weight:600;margin-top:26px}.pn b{color:#c9d1e3}
+.panel{border:1px solid #26314e;border-radius:16px;background:rgba(18,26,48,.7);padding:32px 34px 26px}
+.br{display:grid;grid-template-columns:290px 1fr 110px;align-items:center;gap:18px;height:41px}
+.bl{text-align:right;font-weight:700;font-size:19px;color:#dfe4ef}
+.bt{height:22px}
+.bar{height:22px;border-radius:5px;background:#4d9fff;min-width:5px}
+.bar.top{background:#ff3a4a}.bar.newbar{background:#7fc0ff}
+.bv{font-family:"Inter Display";font-weight:900;font-size:20px}
+.note{font-size:16.5px;color:#7f89a2;margin-top:16px}
+.pattern{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:center;border:1px solid #2d4f9a;border-radius:16px;padding:34px;margin-top:28px;background:linear-gradient(135deg,#13234d,#0e1736)}
+.pk{color:#6fa3ff;font-weight:800;letter-spacing:2px;font-size:18px}
+.pb{font-family:"Inter Display";font-weight:900;font-size:80px;letter-spacing:-2px;line-height:1}
+.pattern h4{font-size:24px;font-weight:800;line-height:1.3}
+.pattern p{font-size:19px;color:#b3bcd0;line-height:1.45;margin-top:10px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+.row{display:grid;grid-template-columns:100px 1fr;gap:12px;background:#0d1631;border:1px solid #1e2a4a;border-left:5px solid;border-radius:10px;padding:20px 20px 20px 18px}
+.row.red{border-left-color:#e3263b}.row.yel{border-left-color:#f7c33c}.row.blu{border-left-color:#4d9fff}
+.row.wk{border-left-color:#4d9fff;background:#10224d;border-color:#2d4f9a #2d4f9a #2d4f9a #4d9fff}
+.row.wk .rd{color:#6fa3ff}
+.rd{font-weight:800;font-size:19px}
+.rn{font-weight:800;font-size:21px}
+.cnt{font-weight:800}.cnt.red{color:#ff5a68}.cnt.yel{color:#f7c33c}
+.rs{color:#8a93aa;font-size:16px;font-weight:600;margin-top:2px}
+.row p{font-size:18px;line-height:1.38;color:#c2c9da;margin-top:6px}
+.unit.blk{display:block;margin-top:6px}
+
+html,body{margin:0;background:#070b18;overflow-x:hidden}
+.wrap{width:1440px;transform-origin:0 0}
+.live{background:#4d8dff;color:#06122e;font:700 18px/1.4 Inter,sans-serif;padding:12px 68px;width:1440px}
+.gap{height:28px;background:#070b18}
+</style></head><body>
+<div class="wrap" id="w">
+<div class="live">Live page &middot; refreshed 19 Dec 2026, 14:15 SGT &middot; updated automatically when new Singapore disclosures are found</div>
+<div class="page">
+<div class="kicker"><span>SINGAPORE</span><i></i><span>24 OCT &ndash; 18 DEC 2026</span><em></em></div>
+<h1><span class="r">32 ORGANISATIONS.</span><br>2.6M+ RECORDS.</h1>
+<h2>Eight weeks of disclosed cyber incidents in Singapore.</h2>
+<p class="lede">Healthcare, finance, telcos, aviation, retail, consumer apps and a government app all reported breaches. Changi Airport Group's 1.7 million passenger records account for nearly two-thirds of everything quantified.</p>
+<div class="stats">
+ <div class="stat"><b>32</b><span>organisations disclosed incidents</span></div>
+ <div class="stat"><b>2.6M+</b><span>records across the 12 disclosures that gave a count</span></div>
+ <div class="stat"><b>6</b><span>healthcare &amp; care organisations hit, all in Oct&ndash;Nov</span></div>
+ <div class="stat"><b>7</b><span>traced to third-party providers (SIA, SATS, Koufu, Swee Lee, Chan Brothers, Robinsons, Beyond The Vines)</span></div>
+</div>
+<div class="sh"><h3>DECEMBER</h3><span class="badge">19 incidents</span><em></em></div>
+<div class="grid"><div class="card">
+  <div class="ch g-green"><svg viewBox="0 0 24 24" class="ic"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></svg><div class="cht"><div class="nm">AZALEA INVESTMENT MGMT </div><div class="sec">Private equity investment</div></div><span class="date">01 DEC</span></div>
+  <div class="cb"><div class="big">~87,000 <span class="unit blk">investors &amp; bondholders</span></div><span class="pill yel"><b>!</b>Confirmed / exfiltrated data</span><p>Names, emails, contact details, NRIC and passport numbers accessed without authorisation.</p></div></div><div class="card">
+  <div class="ch g-green"><svg viewBox="0 0 24 24" class="ic"><path d="M3 21h18M5 18v-7M9.5 18v-7M14.5 18v-7M19 18v-7M2 9l10-6 10 6z" /></svg><div class="cht"><div class="nm">UOB-KAY HIAN </div><div class="sec">Brokerage</div></div><span class="date">03 DEC</span></div>
+  <div class="cb"><div class="big">~85,000 <span class="unit">clients</span></div><span class="pill yel"><b>!</b>Confirmed / exfiltrated data</span><p>NRIC/FIN, passport, contact, trading account and employment details. MAS said assets were safe; no unauthorised transactions found.</p></div></div><div class="card">
+  <div class="ch g-purple"><svg viewBox="0 0 24 24" class="ic"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><div class="cht"><div class="nm">ZERO1 </div><div class="sec">Telecommunications operator</div></div><span class="date">03 DEC</span></div>
+  <div class="cb"><div class="nd">Number not disclosed</div><span class="pill yel"><b>!</b>Confirmed / exfiltrated data</span><p>Breach detected 25 Nov. Subscribers' names, NRIC, contact details and residential addresses compromised.</p></div></div><div class="card">
+  <div class="ch g-slate"><svg viewBox="0 0 24 24" class="ic"><path d="M3 11l9-8 9 8v10H3z"/><path d="M10 21v-6h4v6"/></svg><div class="cht"><div class="nm">THE ASSEMBLY PLACE </div><div class="sec">Co-living operator</div></div><span class="date">04 DEC</span></div>
+  <div class="cb"><div class="nd">Number not disclosed</div><span class="pill red"><b>!</b>Confirmed unauthorised access</span><p>Unauthorised third-party access to its Campus student hostel website. No highly sensitive personal data reported.</p></div></div><div class="card">
+  <div class="ch g-green"><svg viewBox="0 0 24 24" class="ic"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><div class="cht"><div class="nm">ICHANGE (INTRACO) </div><div class="sec">Electronic payment services</div></div><span class="date">06 DEC</span></div>
+  <div class="cb"><div class="nd">Impact under investigation</div><span class="pill blu"><b>i</b>Still under investigation</span><p>Unauthorised server access disrupted online services, later partly restored. Whether customer data was accessed is not yet established.</p></div></div><div class="card">
+  <div class="ch g-orange"><svg viewBox="0 0 24 24" class="ic"><path d="M7 2v8M4 2v5a3 3 0 0 0 6 0V2M7 10v12M17 2c-2 2-3 5-3 8h3v12"/></svg><div class="cht"><div class="nm">ATLAS KITCHEN </div><div class="sec">F&amp;B operations platform</div></div><span class="date">09 DEC</span></div>
+  <div class="cb"><div class="big">340,000 <span class="unit">diners</span></div><span class="pill yel"><b>!</b>Confirmed / exfiltrated data</span><p>Order records compromised across 74 merchant accounts using the platform.</p></div></div><div class="card hi">
+  <div class="ch g-blue"><svg viewBox="0 0 24 24" class="ic"><path d="M2 14l20-7-3 3-8 2 4 8-3 1-5-7-4 1z"/></svg><div class="cht"><div class="nm">CHANGI AIRPORT GROUP </div><div class="sec">Aviation &amp; air cargo hub</div></div><span class="date">10 DEC</span></div>
+  <div class="cb"><div class="big red">1.7M <span class="unit">passengers</span></div><span class="pill yel"><b>!</b>Confirmed / exfiltrated data</span><p>Cloud support environment breached; flight-booking data incl. passport information exfiltrated. Airport operations unaffected.</p></div></div><div class="card">
+  <div class="ch g-pink"><svg viewBox="0 0 24 24" class="ic"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><div class="cht"><div class="nm">JAMES COOK UNIVERSITY </div><div class="sec">Private education (SG campus)</div></div><span class="date">10 DEC</span></div>
+  <div class="cb"><div class="nd">Number not disclosed</div><span class="pill yel"><b>!</b>Confirmed / exfiltrated data</span><p>Current and former students' contact, residential and identification details exposed from Singapore systems.</p></div></div><div class="card">
+  <div class="ch g-teal"><svg viewBox="0 0 24 24" class="ic"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg><div class="cht"><div class="nm">SGCARMART / MYCARFORUM </div><div class="sec">Online automotive platform</div></div><span class="date">13 DEC</span></div>
+  <div class="cb"><div class="nd">Number not disclosed</div><span class="pill red"><b>!</b>Confirmed unauthorised access</span><p>Shared membership records: names, email, mobile, date of birth, address and vehicle registration possibly accessed. Passwords reset.</p></div></div><div class="card">
+  <div class="ch g-slate"><svg viewBox="0 0 24 24" class="ic"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg><div class="cht"><div class="nm">PARKING.SG <span class="new">NEW</span></div><div class="sec">Government parking app (Open Government Products)</div></div><span class="date">14 DEC</span></div>
+  <div class="cb"><div class="big">47,800+ <span class="unit blk">parking records</span></div><span class="pill yel"><b>!</b>Confirmed / exfiltrated data</span><p>Accessed on 12 Dec via a misconfigured third-party login service: licence plates, parking locations, times and amounts paid. No names, NRIC or card data.</p></div></div><div class="card">
+  <div class="ch g-orange"><svg viewBox="0 0 24 24" class="ic"><path d="M7 2v8M4 2v5a3 3 0 0 0 6 0V2M7 10v12M17 2c-2 2-3 5-3 8h3v12"/></svg><div class="cht"><div class="nm">KOUFU (EAT APP) </div><div class="sec">F&amp;B / food court operator</div></div><span class="date">15 DEC</span></div>
+  <div class="cb"><div class="nd">Number not disclosed</div><span class="pill blu"><b>i</b>Still under investigation</span><p>Archived backup at a former IT vendor accessed: names, email, mobile, encrypted passwords up to Apr 2022. No card details. Occurred May 2026.</p></div></div><div class="card">
+  <div class="ch g-purple"><svg viewBox="0 0 24 24" class="ic"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><div class="cht"><div class="nm">SWEE LEE </div><div class="sec">Music instruments retailer</div></div><span class="date">16 DEC</span></div>
+  <div class="cb"><div class="nd">Number not disclosed</div><span class="pill yel"><b>!</b>Confirmed / exfiltrated data</span><p>Service provider confirmed on 13 Dec that customers' names, emails and/or phone numbers were downloaded. No payment data or passwords affected.</p></div></div><div class="card">
+  <div class="ch g-blue"><svg viewBox="0 0 24 24" class="ic"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/></svg><div class="cht"><div class="nm">CHAN BROTHERS </div><div class="sec">Travel agency (incl. Chan's World Holidays)</div></div><span class="date">16 DEC</span></div>
+  <div class="cb"><div class="big">~80,000 <span class="unit">customers</span></div><span class="pill yel"><b>!</b>Confirmed / exfiltrated data</span><p>Third-party server supporting booking systems accessed on 10 Dec: passport details, emails and contact numbers. No card or bank data.</p></div></div><div class="card">
+  <div class="ch g-rose"><svg viewBox="0 0 24 24" class="ic"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><div class="cht"><div class="nm">ROBINSONS <span class="new">NEW</span></div><div class="sec">Department store (Yotpo loyalty platform)</div></div><span class="date">17 DEC</span></div>
+  <div class="cb"><div class="nd">Number not disclosed</div><span class="pill yel"><b>!</b>Confirmed / exfiltrated data</span><p>Yotpo confirmed on 13 Dec that a third party downloaded merchant data: names, emails, mobile numbers and order details. No payment data held.</p></div></div><div class="card">
+  <div class="ch g-orange"><svg viewBox="0 0 24 24" class="ic"><path d="M7 3h10l-1 9a4 4 0 0 1-8 0z"/><path d="M12 16v5M8 21h8"/></svg><div class="cht"><div class="nm">DRINKIES.SG <span class="new">NEW</span></div><div class="sec">Online drinks delivery (Asia Pacific Breweries)</div></div><span class="date">18 DEC</span></div>
+  <div class="cb"><div class="big">~38,000 <span class="unit">customers</span></div><span class="pill red"><b>!</b>Confirmed unauthorised access</span><p>Cloud storage accessed, flagged by internal alert on 4 Dec. Names, partial NRIC, contact details and transaction records; download not ruled out.</p></div></div><div class="card">
+  <div class="ch g-purple"><svg viewBox="0 0 24 24" class="ic"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><div class="cht"><div class="nm">MYREPUBLIC <span class="new">NEW</span></div><div class="sec">Telecommunications operator</div></div><span class="date">18 DEC</span></div>
+  <div class="cb"><div class="nd">Number not disclosed</div><span class="pill yel"><b>!</b>Confirmed / exfiltrated data</span><p>Customer support system accessed on 14 Dec: names, NRIC/FIN, phone and email of past and present customers. Under 20 uploaded documents leaked. No payment data or passwords.</p></div></div><div class="card">
+  <div class="ch g-green"><svg viewBox="0 0 24 24" class="ic"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M10 3l-2 6 4 12 4-12-2-6"/></svg><div class="cht"><div class="nm">MONEYMAX <span class="new">NEW</span></div><div class="sec">Pawnbroker (SGX-listed)</div></div><span class="date">18 DEC</span></div>
+  <div class="cb"><div class="nd">Number not disclosed</div><span class="pill blu"><b>i</b>Still under investigation</span><p>Unauthorised access on certain servers detected 16 Dec; servers isolated. Still establishing whether personal data stored on them was accessed.</p></div></div><div class="card">
+  <div class="ch g-rose"><svg viewBox="0 0 24 24" class="ic"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg><div class="cht"><div class="nm">BEYOND THE VINES <span class="new">NEW</span></div><div class="sec">Fashion brand (Yotpo loyalty platform)</div></div><span class="date">18 DEC</span></div>
+  <div class="cb"><div class="nd">Number not disclosed</div><span class="pill yel"><b>!</b>Confirmed / exfiltrated data</span><p>Alerted by Yotpo on 11 Dec: customer emails and, where held, names, phone numbers and order details compromised. Own website, stores and systems not affected.</p></div></div><div class="card">
+  <div class="ch g-slate"><svg viewBox="0 0 24 24" class="ic"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg><div class="cht"><div class="nm">ANGRA WINE &AMP; SPIRIT <span class="new">NEW</span></div><div class="sec">Wine &amp; spirits wholesaler</div></div><span class="date">18 DEC</span></div>
+  <div class="cb"><div class="nd">Number not disclosed</div><span class="pill red"><b>!</b>Confirmed unauthorised access</span><p>Company WhatsApp account taken over and used to send customers a message with a ZIP file. Account since recovered; customer data impact not stated.</p></div></div></div>
+<div class="legend"><div><span class="dot red">!</span>Confirmed<br>unauthorised access</div>
+<div><span class="dot yel">!</span>Confirmed /<br>exfiltrated data</div><div><span class="dot blu">i</span>Still under investigation<br>data impact</div></div><p class="foot">Based on public disclosures as at 18 Dec 2026. Updated 19 Dec 2026: Parking.sg (14 Dec), Robinsons (17 Dec), Drinkies.sg, MyRepublic, MoneyMax, Beyond The Vines and Angra Wine &amp; Spirit (18 Dec) added from Straits Times, Business Times, AsiaOne, CNA, OGP and SGX disclosures, and are marked NEW. Oct&ndash;Nov entries and most December entries from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee (sources: Straits Times, CNA, AsiaOne, Business Times, Lianhe Zaobao, regulatory notices). Dates are disclosure dates, not intrusion dates. Figures are organisation-reported estimates; "not disclosed" means no public count stated. Parking.sg is a government-built app and is now included.</p>
+<div class="pn"><b>1 / 2</b> &middot; Continued: largest counts and October&ndash;November incidents &rarr;</div>
+</div>
+<div class="gap"></div>
+<div class="page">
+<div class="kicker"><span>SINGAPORE</span><i></i><span>24 OCT &ndash; 18 DEC 2026</span><em></em></div>
+<h1 class="h1b"><span class="r">THE SCALE &amp;</span> THE BUILD-UP</h1>
+<p class="lede">How the counts compare, and the 13 incidents that came before December.</p>
+<div class="sh"><h3>LARGEST DISCLOSED COUNTS</h3><em></em></div>
+<div class="panel"><div class="br"><div class="bl">Changi Airport Group</div><div class="bt"><div class="bar top" style="width:100.0%"></div></div><div class="bv">1.7M</div></div>
+<div class="br"><div class="bl">Atlas Kitchen</div><div class="bt"><div class="bar" style="width:20.0%"></div></div><div class="bv">340K</div></div>
+<div class="br"><div class="bl">Fullerton Health</div><div class="bt"><div class="bar" style="width:8.235294117647058%"></div></div><div class="bv">140K</div></div>
+<div class="br"><div class="bl">Alliance Medinet</div><div class="bt"><div class="bar" style="width:6.470588235294119%"></div></div><div class="bv">110K</div></div>
+<div class="br"><div class="bl">Azalea Investment</div><div class="bt"><div class="bar" style="width:5.11764705882353%"></div></div><div class="bv">87K</div></div>
+<div class="br"><div class="bl">UOB-Kay Hian</div><div class="bt"><div class="bar" style="width:5.0%"></div></div><div class="bv">85K</div></div>
+<div class="br"><div class="bl">Chan Brothers</div><div class="bt"><div class="bar" style="width:4.705882352941177%"></div></div><div class="bv">80K</div></div>
+<div class="br"><div class="bl">Parking.sg <span class="new sm">NEW</span></div><div class="bt"><div class="bar newbar" style="width:2.8117647058823527%"></div></div><div class="bv">48K</div></div>
+<div class="br"><div class="bl">Singapore Airlines</div><div class="bt"><div class="bar" style="width:2.705882352941176%"></div></div><div class="bv">46K</div></div>
+<div class="br"><div class="bl">Drinkies.sg <span class="new sm">NEW</span></div><div class="bt"><div class="bar newbar" style="width:2.235294117647059%"></div></div><div class="bv">38K</div></div>
+<div class="br"><div class="bl">YMCA</div><div class="bt"><div class="bar" style="width:0.7647058823529412%"></div></div><div class="bv">13K</div></div>
+<div class="br"><div class="bl">Agency for Integrated Care</div><div class="bt"><div class="bar" style="width:0.35%"></div></div><div class="bv">4K</div></div><p class="note">Organisation-reported counts on a linear scale. Records are not unique individuals; one person may appear in several breaches.</p></div>
+<div class="pattern"><div><div class="pk">DECEMBER PATTERN</div><div class="pb">8 of 19</div></div>
+<div><h4>December disclosures involved NRIC, passport or other identity numbers.</h4>
+<p>Changi, Azalea, UOB-Kay Hian, Zero1, James Cook University, Chan Brothers, MyRepublic and Drinkies.sg (partial NRIC). Identity data can't be reset like a password, so expect it to resurface in scams.</p></div></div>
+<div class="sh"><h3>OCTOBER &ndash; NOVEMBER</h3><span class="badge">13 incidents</span><em></em></div>
+<div class="rows"><div class="row red"><div class="rd">24 OCT</div><div><div class="rn">Alliance Medinet <span class="cnt red">110K</span></div><div class="rs">Healthcare (Alliance Healthcare)</div><p>Membership database: names, personal ID, contact and policy details potentially exposed.</p></div></div><div class="row yel"><div class="rd">03 NOV</div><div><div class="rn">Moneysmart</div><div class="rs">Personal finance portal</div><p>Internal IT systems breached; Singapore and Hong Kong customers' data impacted.</p></div></div><div class="row yel"><div class="rd">04 NOV</div><div><div class="rn">Singapore Airlines <span class="cnt yel">46K</span></div><div class="rs">Aviation</div><p>Third-party access to Amadeus platform exposed booking records; SIA's own systems not compromised.</p></div></div><div class="row yel"><div class="rd">06 NOV</div><div><div class="rn">Doctor Anywhere</div><div class="rs">Telemedicine</div><p>Unknown third party leaked customers' personal data; no clinical records affected.</p></div></div><div class="row yel"><div class="rd">06 NOV</div><div><div class="rn">M1</div><div class="rs">Telecommunications</div><p>Discovered 30 Oct: names, ID card, contact details and addresses leaked; no card details.</p></div></div><div class="row yel"><div class="rd">09 NOV</div><div><div class="rn">Fullerton Health <span class="cnt yel">140K</span></div><div class="rs">Healthcare</div><p>Migrant worker Primary Care Plan server: work pass holder records compromised.</p></div></div><div class="row red"><div class="rd">10 NOV</div><div><div class="rn">SATS</div><div class="rs">Air cargo &amp; inflight catering</div><p>Tappee meal-ordering app breached at third-party vendor; SATS infrastructure not compromised.</p></div></div><div class="row yel"><div class="rd">10 NOV</div><div><div class="rn">SPH Media</div><div class="rs">Media &amp; publishing</div><p>Five systems attacked, 9% of database affected: mostly emails, some names and addresses.</p></div></div><div class="row red"><div class="rd">11 NOV</div><div><div class="rn">Dementia Singapore</div><div class="rs">Social service agency</div><p>CARA SG app: names, emails, phone numbers and membership IDs potentially exposed.</p></div></div><div class="row red"><div class="rd">11 NOV</div><div><div class="rn">Minmed Group</div><div class="rs">Healthcare</div><p>Teleconsultation and health screening systems hit; clinical records unaffected.</p></div></div><div class="row yel"><div class="rd">12 NOV</div><div><div class="rn">Agency for Integrated Care <span class="cnt yel">4K+</span></div><div class="rs">Aged care agency</div><p>Advance Care Planning system: data of public health and community care staff exposed.</p></div></div><div class="row yel"><div class="rd">13 NOV</div><div><div class="rn">Our Second Nature</div><div class="rs">Apparel retailer</div><p>Backend sales records system breached; customer data exposed, no card details.</p></div></div><div class="row yel"><div class="rd">21 NOV</div><div><div class="rn">YMCA <span class="cnt yel">13K+</span></div><div class="rs">Youth for Causes portal</div><p>Participants' names, dates of birth, contacts and schools affected.</p></div></div>
+<div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Added 19 Dec</div><div class="rs">Seven entries since the 16 Dec edition</div><p>Parking.sg (47.8K), Robinsons and Beyond The Vines (both via Yotpo), Drinkies.sg (~38K), MyRepublic, MoneyMax and Angra Wine &amp; Spirit.</p></div></div>
+</div>
+<div class="legend"><div><span class="dot red">!</span>Confirmed<br>unauthorised access</div>
+<div><span class="dot yel">!</span>Confirmed /<br>exfiltrated data</div><div><span class="dot blu">i</span>Still under investigation<br>data impact</div></div><p class="foot">Based on public disclosures as at 18 Dec 2026. Updated 19 Dec 2026: Parking.sg (14 Dec), Robinsons (17 Dec), Drinkies.sg, MyRepublic, MoneyMax, Beyond The Vines and Angra Wine &amp; Spirit (18 Dec) added from Straits Times, Business Times, AsiaOne, CNA, OGP and SGX disclosures, and are marked NEW. Oct&ndash;Nov entries and most December entries from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee (sources: Straits Times, CNA, AsiaOne, Business Times, Lianhe Zaobao, regulatory notices). Dates are disclosure dates, not intrusion dates. Figures are organisation-reported estimates; "not disclosed" means no public count stated. Parking.sg is a government-built app and is now included.</p>
+<div class="pn"><b>2 / 2</b></div>
+</div>
+</div>
+<script>
+{
+const w=document.getElementById('w');
+function fit(){const s=Math.min(1,document.documentElement.clientWidth/1440);w.style.transform='scale('+s+')';document.body.style.height=(w.offsetHeight*s)+'px';}
+addEventListener('resize',fit);addEventListener('load',fit);fit();
+}
+</script>
+</body></html>

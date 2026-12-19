@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Generate the two infographic pages as HTML."""
+import html, pathlib
+
+OUT = pathlib.Path(__file__).parent
+
+ICONS = {
+ "chart": '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />',
+ "bank": '<path d="M3 21h18M5 18v-7M9.5 18v-7M14.5 18v-7M19 18v-7M2 9l10-6 10 6z" />',
+ "phone": '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
+ "house": '<path d="M3 11l9-8 9 8v10H3z"/><path d="M10 21v-6h4v6"/>',
+ "card": '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+ "fork": '<path d="M7 2v8M4 2v5a3 3 0 0 0 6 0V2M7 10v12M17 2c-2 2-3 5-3 8h3v12"/>',
+ "plane": '<path d="M2 14l20-7-3 3-8 2 4 8-3 1-5-7-4 1z"/>',
+ "cap": '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+ "car": '<path d="M5 17h14v-5l-2-5H7l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>',
+ "music": '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+ "case": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3"/>',
+ "bag": '<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+ "park": '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/>',
+ "gem": '<path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M10 3l-2 6 4 12 4-12-2-6"/>',
+ "shirt": '<path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/>',
+ "chat": '<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/>',
+ "glass": '<path d="M7 3h10l-1 9a4 4 0 0 1-8 0z"/><path d="M12 16v5M8 21h8"/>',
+}
+def icon(k):
+    return f'<svg viewBox="0 0 24 24" class="ic">{ICONS[k]}</svg>'
+
+ST = {
+ "red": ("!", "Confirmed unauthorised access"),
+ "yel": ("!", "Confirmed / exfiltrated data"),
+ "blu": ("i", "Still under investigation"),
+}
+def pill(s):
+    sym, txt = ST[s]
+    return f'<span class="pill {s}"><b>{sym}</b>{txt}</span>'
+
+# name, sector, date, colour, icon, big, unit, status, desc, new, highlight
+DEC = [
+ ("Azalea Investment Mgmt","Private equity investment","01 DEC","g-green","chart","~87,000","investors &amp; bondholders","yel","Names, emails, contact details, NRIC and passport numbers accessed without authorisation.",0,0),
+ ("UOB-Kay Hian","Brokerage","03 DEC","g-green","bank","~85,000","clients","yel","NRIC/FIN, passport, contact, trading account and employment details. MAS said assets were safe; no unauthorised transactions found.",0,0),
+ ("Zero1","Telecommunications operator","03 DEC","g-purple","phone",None,None,"yel","Breach detected 25 Nov. Subscribers' names, NRIC, contact details and residential addresses compromised.",0,0),
+ ("The Assembly Place","Co-living operator","04 DEC","g-slate","house",None,None,"red","Unauthorised third-party access to its Campus student hostel website. No highly sensitive personal data reported.",0,0),
+ ("iChange (Intraco)","Electronic payment services","06 DEC","g-green","card","Impact under investigation",None,"blu","Unauthorised server access disrupted online services, later partly restored. Whether customer data was accessed is not yet established.",0,0),
+ ("Atlas Kitchen","F&amp;B operations platform","09 DEC","g-orange","fork","340,000","diners","yel","Order records compromised across 74 merchant accounts using the platform.",0,0),
+ ("Changi Airport Group","Aviation &amp; air cargo hub","10 DEC","g-blue","plane","1.7M","passengers","yel","Cloud support environment breached; flight-booking data incl. passport information exfiltrated. Airport operations unaffected.",0,1),
+ ("James Cook University","Private education (SG campus)","10 DEC","g-pink","cap",None,None,"yel","Current and former students' contact, residential and identification details exposed from Singapore systems.",0,0),
+ ("Sgcarmart / MyCarForum","Online automotive platform","13 DEC","g-teal","car",None,None,"red","Shared membership records: names, email, mobile, date of birth, address and vehicle registration possibly accessed. Passwords reset.",0,0),
+ ("Parking.sg","Government parking app (Open Government Products)","14 DEC","g-slate","park","47,800+","parking records","yel","Accessed on 12 Dec via a misconfigured third-party login service: licence plates, parking locations, times and amounts paid. No names, NRIC or card data.",1,0),
+ ("Koufu (EAT app)","F&amp;B / food court operator","15 DEC","g-orange","fork",None,None,"blu","Archived backup at a former IT vendor accessed: names, email, mobile, encrypted passwords up to Apr 2022. No card details. Occurred May 2026.",0,0),
+ ("Swee Lee","Music instruments retailer","16 DEC","g-purple","music",None,None,"yel","Service provider confirmed on 13 Dec that customers' names, emails and/or phone numbers were downloaded. No payment data or passwords affected.",0,0),
+ ("Chan Brothers","Travel agency (incl. Chan's World Holidays)","16 DEC","g-blue","case","~80,000","customers","yel","Third-party server supporting booking systems accessed on 10 Dec: passport details, emails and contact numbers. No card or bank data.",0,0),
+ ("Robinsons","Department store (Yotpo loyalty platform)","17 DEC","g-rose","bag",None,None,"yel","Yotpo confirmed on 13 Dec that a third party downloaded merchant data: names, emails, mobile numbers and order details. No payment data held.",1,0),
+ ("Drinkies.sg","Online drinks delivery (Asia Pacific Breweries)","18 DEC","g-orange","glass","~38,000","customers","red","Cloud storage accessed, flagged by internal alert on 4 Dec. Names, partial NRIC, contact details and transaction records; download not ruled out.",1,0),
+ ("MyRepublic","Telecommunications operator","18 DEC","g-purple","phone",None,None,"yel","Customer support system accessed on 14 Dec: names, NRIC/FIN, phone and email of past and present customers. Under 20 uploaded documents leaked. No payment data or passwords.",1,0),
+ ("MoneyMax","Pawnbroker (SGX-listed)","18 DEC","g-green","gem",None,None,"blu","Unauthorised access on certain servers detected 16 Dec; servers isolated. Still establishing whether personal data stored on them was accessed.",1,0),
+ ("Beyond The Vines","Fashion brand (Yotpo loyalty platform)","18 DEC","g-rose","shirt",None,None,"yel","Alerted by Yotpo on 11 Dec: customer emails and, where held, names, phone numbers and order details compromised. Own website, stores and systems not affected.",1,0),
+ ("Angra Wine &amp; Spirit","Wine &amp; spirits wholesaler","18 DEC","g-slate","chat",None,None,"red","Company WhatsApp account taken over and used to send customers a message with a ZIP file. Account since recovered; customer data impact not stated.",1,0),
+]
+
+def card(c):
+    name, sec, date, col, ic, big, unit, st, desc, new, hi = c
+    newb = '<span class="new">NEW</span>' if new else ''
+    if big is None:
+        num = '<div class="nd">Number not disclosed</div>'
+    elif unit is None:
+        num = f'<div class="nd">{big}</div>'
+    else:
+        cls = "big red" if hi else "big"
+        ucls = "unit blk" if len(unit) > 14 else "unit"
+        num = f'<div class="{cls}">{big} <span class="{ucls}">{unit}</span></div>'
+    return f'''<div class="card{' hi' if hi else ''}">
+  <div class="ch {col}">{icon(ic)}<div class="cht"><div class="nm">{name.upper()} {newb}</div><div class="sec">{sec}</div></div><span class="date">{date}</span></div>
+  <div class="cb">{num}{pill(st)}<p>{desc}</p></div></div>'''
+
+OCTNOV = [
+ ("24 OCT","Alliance Medinet","110K","red","Healthcare (Alliance Healthcare)","Membership database: names, personal ID, contact and policy details potentially exposed."),
+ ("03 NOV","Moneysmart",None,"yel","Personal finance portal","Internal IT systems breached; Singapore and Hong Kong customers' data impacted."),
+ ("04 NOV","Singapore Airlines","46K","yel","Aviation","Third-party access to Amadeus platform exposed booking records; SIA's own systems not compromised."),
+ ("06 NOV","Doctor Anywhere",None,"yel","Telemedicine","Unknown third party leaked customers' personal data; no clinical records affected."),
+ ("06 NOV","M1",None,"yel","Telecommunications","Discovered 30 Oct: names, ID card, contact details and addresses leaked; no card details."),
+ ("09 NOV","Fullerton Health","140K","yel","Healthcare","Migrant worker Primary Care Plan server: work pass holder records compromised."),
+ ("10 NOV","SATS",None,"red","Air cargo &amp; inflight catering","Tappee meal-ordering app breached at third-party vendor; SATS infrastructure not compromised."),
+ ("10 NOV","SPH Media",None,"yel","Media &amp; publishing","Five systems attacked, 9% of database affected: mostly emails, some names and addresses."),
+ ("11 NOV","Dementia Singapore",None,"red","Social service agency","CARA SG app: names, emails, phone numbers and membership IDs potentially exposed."),
+ ("11 NOV","Minmed Group",None,"red","Healthcare","Teleconsultation and health screening systems hit; clinical records unaffected."),
+ ("12 NOV","Agency for Integrated Care","4K+","yel","Aged care agency","Advance Care Planning system: data of public health and community care staff exposed."),
+ ("13 NOV","Our Second Nature",None,"yel","Apparel retailer","Backend sales records system breached; customer data exposed, no card details."),
+ ("21 NOV","YMCA","13K+","yel","Youth for Causes portal","Participants' names, dates of birth, contacts and schools affected."),
+]
+
+def row(r):
+    d, n, cnt, st, sec, desc = r
+    c = f' <span class="cnt {st}">{cnt}</span>' if cnt else ''
+    return f'<div class="row {st}"><div class="rd">{d}</div><div><div class="rn">{n}{c}</div><div class="rs">{sec}</div><p>{desc}</p></div></div>'
+
+BARS = [("Changi Airport Group",1700),("Atlas Kitchen",340),("Fullerton Health",140),("Alliance Medinet",110),
+        ("Azalea Investment",87),("UOB-Kay Hian",85),("Chan Brothers",80),("Parking.sg",47.8),("Singapore Airlines",46),
+        ("Drinkies.sg",38),("YMCA",13),("Agency for Integrated Care",4)]
+def fmt(k): return "1.7M" if k>=1000 else f"{round(k)}K"
+NEWB={"Drinkies.sg","Parking.sg"}
+def bars():
+    out=[]
+    for n,k in BARS:
+        w = max(k/1700*100, 0.35)
+        cls = "bar top" if k==1700 else ("bar newbar" if n in NEWB else "bar")
+        tag = ' <span class="new sm">NEW</span>' if n in NEWB else ''
+        out.append(f'<div class="br"><div class="bl">{n}{tag}</div><div class="bt"><div class="{cls}" style="width:{w}%"></div></div><div class="bv">{fmt(k)}</div></div>')
+    return "\n".join(out)
+
+total = sum(k for _,k in BARS)
+assert 2600 < total < 2700, total
+
+LEGEND = f'''<div class="legend"><div><span class="dot red">!</span>Confirmed<br>unauthorised access</div>
+<div><span class="dot yel">!</span>Confirmed /<br>exfiltrated data</div><div><span class="dot blu">i</span>Still under investigation<br>data impact</div></div>'''
+
+FOOT = '''<p class="foot">Based on public disclosures as at 18 Dec 2026. Updated 19 Dec 2026: Parking.sg (14 Dec), Robinsons (17 Dec), Drinkies.sg, MyRepublic, MoneyMax, Beyond The Vines and Angra Wine &amp; Spirit (18 Dec) added from Straits Times, Business Times, AsiaOne, CNA, OGP and SGX disclosures, and are marked NEW. Oct&ndash;Nov entries and most December entries from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee (sources: Straits Times, CNA, AsiaOne, Business Times, Lianhe Zaobao, regulatory notices). Dates are disclosure dates, not intrusion dates. Figures are organisation-reported estimates; "not disclosed" means no public count stated. Parking.sg is a government-built app and is now included.</p>'''
+
+CSS = (OUT/"style.css").read_text()
+
+def page(body):
+    return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page">{body}</div></body></html>'
+
+p1 = f'''
+<div class="kicker"><span>SINGAPORE</span><i></i><span>24 OCT &ndash; 18 DEC 2026</span><em></em></div>
+<h1><span class="r">32 ORGANISATIONS.</span><br>2.6M+ RECORDS.</h1>
+<h2>Eight weeks of disclosed cyber incidents in Singapore.</h2>
+<p class="lede">Healthcare, finance, telcos, aviation, retail, consumer apps and a government app all reported breaches. Changi Airport Group's 1.7 million passenger records account for nearly two-thirds of everything quantified.</p>
+<div class="stats">
+ <div class="stat"><b>32</b><span>organisations disclosed incidents</span></div>
+ <div class="stat"><b>2.6M+</b><span>records across the 12 disclosures that gave a count</span></div>
+ <div class="stat"><b>6</b><span>healthcare &amp; care organisations hit, all in Oct&ndash;Nov</span></div>
+ <div class="stat"><b>7</b><span>traced to third-party providers (SIA, SATS, Koufu, Swee Lee, Chan Brothers, Robinsons, Beyond The Vines)</span></div>
+</div>
+<div class="sh"><h3>DECEMBER</h3><span class="badge">19 incidents</span><em></em></div>
+<div class="grid">{''.join(card(c) for c in DEC)}</div>
+{LEGEND}{FOOT}
+<div class="pn"><b>1 / 2</b> &middot; Continued: largest counts and October&ndash;November incidents &rarr;</div>
+'''
+
+p2 = f'''
+<div class="kicker"><span>SINGAPORE</span><i></i><span>24 OCT &ndash; 18 DEC 2026</span><em></em></div>
+<h1 class="h1b"><span class="r">THE SCALE &amp;</span> THE BUILD-UP</h1>
+<p class="lede">How the counts compare, and the 13 incidents that came before December.</p>
+<div class="sh"><h3>LARGEST DISCLOSED COUNTS</h3><em></em></div>
+<div class="panel">{bars()}<p class="note">Organisation-reported counts on a linear scale. Records are not unique individuals; one person may appear in several breaches.</p></div>
+<div class="pattern"><div><div class="pk">DECEMBER PATTERN</div><div class="pb">8 of 19</div></div>
+<div><h4>December disclosures involved NRIC, passport or other identity numbers.</h4>
+<p>Changi, Azalea, UOB-Kay Hian, Zero1, James Cook University, Chan Brothers, MyRepublic and Drinkies.sg (partial NRIC). Identity data can't be reset like a password, so expect it to resurface in scams.</p></div></div>
+<div class="sh"><h3>OCTOBER &ndash; NOVEMBER</h3><span class="badge">13 incidents</span><em></em></div>
+<div class="rows">{''.join(row(r) for r in OCTNOV)}
+<div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Added 19 Dec</div><div class="rs">Seven entries since the 16 Dec edition</div><p>Parking.sg (47.8K), Robinsons and Beyond The Vines (both via Yotpo), Drinkies.sg (~38K), MyRepublic, MoneyMax and Angra Wine &amp; Spirit.</p></div></div>
+</div>
+{LEGEND}{FOOT}
+<div class="pn"><b>2 / 2</b></div>
+'''
+
+(OUT/"p1.html").write_text(page(p1))
+(OUT/"p2.html").write_text(page(p2))
+print("total K", total)

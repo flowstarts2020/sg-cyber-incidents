@@ -1,0 +1,45 @@
+# Singapore Cyber Incidents Tracker
+
+**Build #5** in my build-in-public series.
+
+A live, auto-updating infographic of cyber incidents and data breaches publicly disclosed by organisations in Singapore since 24 October 2026.
+
+**Live page:** https://flowstarts2020.github.io/sg-cyber-incidents/
+
+## What it shows
+
+- Every disclosed incident as a card: organisation, sector, disclosure date, number affected (when stated), data involved, and status
+- Status colours: **red** = confirmed unauthorised access, **yellow** = confirmed / exfiltrated data, **blue** = still under investigation
+- The largest disclosed record counts on one scale
+- Patterns: identity-number exposure, third-party provider breaches, sector clusters
+
+## How it updates
+
+A scheduled AI agent (Claude) runs every evening, Singapore time. It:
+
+1. Searches Singapore news sources, SGX filings and company and agency statements for new disclosures and for updates to existing ones
+2. Verifies each item against at least one reputable source
+3. Updates the incident data, recalculates the totals and rebuilds the page and a dated PDF
+4. Commits the result here, so the commit history doubles as an audit trail of the tracker itself
+
+Nothing is pushed on days with no new disclosures.
+
+## Repo layout
+
+| Path | What it is |
+|---|---|
+| `index.html` | The live page served by GitHub Pages |
+| `editions/` | Dated PDF editions |
+| `build/gen.py` | All incident data, plus the generator for the two infographic pages |
+| `build/style.css` | Visual design |
+| `build/render.py` | Renders both pages to PDF (Playwright + Chrome) |
+| `build/live.py` | Combines both pages into the responsive live page |
+
+Rebuild locally: `cd build && python3 gen.py && python3 render.py out.pdf && python3 live.py`
+
+## Notes and limits
+
+- **Sources:** compiled from public reporting by The Straits Times, CNA, Business Times, AsiaOne and Lianhe Zaobao, plus SGX announcements and organisation and agency statements. October–November entries and most early December entries come from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee.
+- **Dates and counts:** dates are disclosure dates, not intrusion dates. Counts are the organisations' own estimates, and "Number not disclosed" means no public figure was given.
+- **Records vs people:** records are not unique people. One person may appear in several breaches.
+- **Not an official record:** this is an independent summary of public reporting. Corrections are welcome via Issues.
