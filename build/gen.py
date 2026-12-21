@@ -48,19 +48,20 @@ DEC = [
  ("Changi Airport Group","Aviation &amp; air cargo hub","10 DEC","g-blue","plane","1.7M","passengers","yel","Cloud support environment breached; flight-booking data incl. passport information exfiltrated. Airport operations unaffected.",0,1),
  ("James Cook University","Private education (SG campus)","10 DEC","g-pink","cap",None,None,"yel","Current and former students' contact, residential and identification details exposed from Singapore systems.",0,0),
  ("Sgcarmart / MyCarForum","Online automotive platform","13 DEC","g-teal","car",None,None,"red","Shared membership records: names, email, mobile, date of birth, address and vehicle registration possibly accessed. Passwords reset.",0,0),
- ("Parking.sg","Government parking app (Open Government Products)","14 DEC","g-slate","park","47,800+","parking records","yel","Accessed on 12 Dec via a misconfigured third-party login service: licence plates, parking locations, times and amounts paid. No names, NRIC or card data.",1,0),
+ ("Parking.sg","Government parking app (Open Government Products)","14 DEC","g-slate","park","47,800+","parking records","yel","Accessed on 12 Dec via a misconfigured third-party login service: licence plates, parking locations, times and amounts paid. No names, NRIC or card data.",0,0),
  ("Koufu (EAT app)","F&amp;B / food court operator","15 DEC","g-orange","fork",None,None,"blu","Archived backup at a former IT vendor accessed: names, email, mobile, encrypted passwords up to Apr 2022. No card details. Occurred May 2026.",0,0),
  ("Swee Lee","Music instruments retailer","16 DEC","g-purple","music",None,None,"yel","Service provider confirmed on 13 Dec that customers' names, emails and/or phone numbers were downloaded. No payment data or passwords affected.",0,0),
  ("Chan Brothers","Travel agency (incl. Chan's World Holidays)","16 DEC","g-blue","case","~80,000","customers","yel","Third-party server supporting booking systems accessed on 10 Dec: passport details, emails and contact numbers. No card or bank data.",0,0),
- ("Robinsons","Department store (Yotpo loyalty platform)","17 DEC","g-rose","bag",None,None,"yel","Yotpo confirmed on 13 Dec that a third party downloaded merchant data: names, emails, mobile numbers and order details. No payment data held.",1,0),
- ("Drinkies.sg","Online drinks delivery (Asia Pacific Breweries)","18 DEC","g-orange","glass","~38,000","customers","red","Cloud storage accessed, flagged by internal alert on 4 Dec. Names, partial NRIC, contact details and transaction records; download not ruled out.",1,0),
- ("MyRepublic","Telecommunications operator","18 DEC","g-purple","phone",None,None,"yel","Customer support system accessed on 14 Dec: names, NRIC/FIN, phone and email of past and present customers. Under 20 uploaded documents leaked. No payment data or passwords.",1,0),
- ("MoneyMax","Pawnbroker (SGX-listed)","18 DEC","g-green","gem",None,None,"blu","Unauthorised access on certain servers detected 16 Dec; servers isolated. Still establishing whether personal data stored on them was accessed.",1,0),
- ("Beyond The Vines","Fashion brand (Yotpo loyalty platform)","18 DEC","g-rose","shirt",None,None,"yel","Alerted by Yotpo on 11 Dec: customer emails and, where held, names, phone numbers and order details compromised. Own website, stores and systems not affected.",1,0),
- ("Angra Wine &amp; Spirit","Wine &amp; spirits wholesaler","18 DEC","g-slate","chat",None,None,"red","Company WhatsApp account taken over and used to send customers a message with a ZIP file. Account since recovered; customer data impact not stated.",1,0),
- ("Nium (Instarem)","Cross-border payments (fintech)","18 DEC","g-green","card",None,None,"blu","Services suspended since 5 Dec over \"irregular activity\"; consumer business and Amaze card to close 31 Jan 2027. Company says no customer funds or personal data compromised.",1,0),
- ("Seedly","Personal finance platform","18 DEC","g-green","wallet",None,None,"yel","Unauthorised access found 15 Dec. Personal data, plus linked account balances, transactions, account numbers and masked card numbers for former expense-tracker users. No passwords.",1,0),
- ("IKEA Singapore","Home furnishing retailer (Yotpo reviews platform)","20 DEC","g-blue","sofa",None,None,"yel","Notified by Yotpo on 14 Dec: reviewers' first names and surname initial, emails, country, reviews, ratings, order numbers and dates downloaded. No payment data or passwords.",1,0),
+ ("Robinsons","Department store (Yotpo loyalty platform)","17 DEC","g-rose","bag",None,None,"yel","Yotpo confirmed on 13 Dec that a third party downloaded merchant data: names, emails, mobile numbers and order details. No payment data held.",0,0),
+ ("Drinkies.sg","Online drinks delivery (Asia Pacific Breweries)","18 DEC","g-orange","glass","~38,000","customers","red","Cloud storage accessed, flagged by internal alert on 4 Dec. Names, partial NRIC, contact details and transaction records; download not ruled out.",0,0),
+ ("MyRepublic","Telecommunications operator","18 DEC","g-purple","phone",None,None,"yel","Customer support system accessed on 14 Dec: names, NRIC/FIN, phone and email of past and present customers. Under 20 uploaded documents leaked. No payment data or passwords.",0,0),
+ ("MoneyMax","Pawnbroker (SGX-listed)","18 DEC","g-green","gem",None,None,"blu","Unauthorised access on certain servers detected 16 Dec; servers isolated. Still establishing whether personal data stored on them was accessed.",0,0),
+ ("Beyond The Vines","Fashion brand (Yotpo loyalty platform)","18 DEC","g-rose","shirt",None,None,"yel","Alerted by Yotpo on 11 Dec: customer emails and, where held, names, phone numbers and order details compromised. Own website, stores and systems not affected.",0,0),
+ ("Angra Wine &amp; Spirit","Wine &amp; spirits wholesaler","18 DEC","g-slate","chat",None,None,"red","Company WhatsApp account taken over and used to send customers a message with a ZIP file. Account since recovered; customer data impact not stated.",0,0),
+ ("Nium (Instarem)","Cross-border payments (fintech)","18 DEC","g-green","card",None,None,"blu","Services suspended since 5 Dec over \"irregular activity\"; consumer business and Amaze card to close 31 Jan 2027. Company says no customer funds or personal data compromised.",0,0),
+ ("Seedly","Personal finance platform","18 DEC","g-green","wallet",None,None,"yel","Unauthorised access found 15 Dec. Personal data, plus linked account balances, transactions, account numbers and masked card numbers for former expense-tracker users. No passwords.",0,0),
+ ("IKEA Singapore","Home furnishing retailer (Yotpo reviews platform)","20 DEC","g-blue","sofa",None,None,"yel","Notified by Yotpo on 14 Dec: reviewers' first names and surname initial, emails, country, reviews, ratings, order numbers and dates downloaded. No payment data or passwords.",0,0),
+ ("Aspial Lifestyle","Pawnbroking &amp; jewellery (Maxi-Cash, Lee Hwa, Goldheart)","21 DEC","g-green","gem",None,None,"yel","Irregularities around 12 Dec pointed to unauthorised access to IT systems; findings on 17 Dec confirmed app-related and app user information was extracted. Whether customers' personal data was included is still being established.",1,0),
 ]
 
 def card(c):
@@ -103,7 +104,7 @@ BARS = [("Changi Airport Group",1700),("Atlas Kitchen",340),("Fullerton Health",
         ("Azalea Investment",87),("UOB-Kay Hian",85),("Chan Brothers",80),("Parking.sg",47.8),("Singapore Airlines",46),
         ("Drinkies.sg",38),("YMCA",13),("Agency for Integrated Care",4)]
 def fmt(k): return "1.7M" if k>=1000 else f"{round(k)}K"
-NEWB={"Drinkies.sg","Parking.sg"}
+NEWB=set()
 def bars():
     out=[]
     for n,k in BARS:
@@ -119,7 +120,7 @@ assert 2600 < total < 2700, total
 LEGEND = f'''<div class="legend"><div><span class="dot red">!</span>Confirmed<br>unauthorised access</div>
 <div><span class="dot yel">!</span>Confirmed /<br>exfiltrated data</div><div><span class="dot blu">i</span>Still under investigation<br>data impact</div></div>'''
 
-FOOT = '''<p class="foot">Based on public disclosures as at 20 Dec 2026, 7pm SGT. Updated 20 Dec 2026: Parking.sg (14 Dec), Robinsons (17 Dec), Drinkies.sg, MyRepublic, MoneyMax, Beyond The Vines, Angra Wine &amp; Spirit, Nium (Instarem) and Seedly (18 Dec), and IKEA Singapore (20 Dec) added from Straits Times, Business Times, AsiaOne, CNA, OGP and SGX disclosures, and are marked NEW. Oct&ndash;Nov entries and most December entries from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee (sources: Straits Times, CNA, AsiaOne, Business Times, Lianhe Zaobao, regulatory notices). Dates are disclosure dates, not intrusion dates. Figures are organisation-reported estimates; "not disclosed" means no public count stated. Parking.sg is a government-built app and is now included.</p>'''
+FOOT = '''<p class="foot">Based on public disclosures as at 21 Dec 2026, 9pm SGT. Updated 21 Dec 2026: Aspial Lifestyle (21 Dec) added from Reuters, Straits Times and AsiaOne reports, and is marked NEW. Earlier December additions (Parking.sg, Robinsons, Drinkies.sg, MyRepublic, MoneyMax, Beyond The Vines, Angra Wine &amp; Spirit, Nium (Instarem), Seedly, IKEA Singapore) from Straits Times, Business Times, AsiaOne, CNA, OGP and SGX disclosures. Oct&ndash;Nov entries and most other December entries from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee (sources: Straits Times, CNA, AsiaOne, Business Times, Lianhe Zaobao, regulatory notices). Dates are disclosure dates, not intrusion dates. Figures are organisation-reported estimates; "not disclosed" means no public count stated. Parking.sg is a government-built app.</p>'''
 
 CSS = (OUT/"style.css").read_text()
 
@@ -127,34 +128,34 @@ def page(body):
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page">{body}</div></body></html>'
 
 p1 = f'''
-<div class="kicker"><span>SINGAPORE</span><i></i><span>24 OCT &ndash; 20 DEC 2026</span><em></em></div>
-<h1><span class="r">35 ORGANISATIONS.</span><br>2.6M+ RECORDS.</h1>
+<div class="kicker"><span>SINGAPORE</span><i></i><span>24 OCT &ndash; 21 DEC 2026</span><em></em></div>
+<h1><span class="r">36 ORGANISATIONS.</span><br>2.6M+ RECORDS.</h1>
 <h2>Eight weeks of disclosed cyber incidents in Singapore.</h2>
 <p class="lede">Healthcare, finance and fintech, telcos, aviation, retail, consumer apps and a government app all reported breaches. Changi Airport Group's 1.7 million passenger records account for nearly two-thirds of everything quantified.</p>
 <div class="stats">
- <div class="stat"><b>35</b><span>organisations disclosed incidents</span></div>
+ <div class="stat"><b>36</b><span>organisations disclosed incidents</span></div>
  <div class="stat"><b>2.6M+</b><span>records across the 12 disclosures that gave a count</span></div>
  <div class="stat"><b>6</b><span>healthcare &amp; care organisations hit, all in Oct&ndash;Nov</span></div>
  <div class="stat"><b>8</b><span>traced to third-party providers (SIA, SATS, Koufu, Swee Lee, Chan Brothers, and Robinsons, Beyond The Vines and IKEA via Yotpo)</span></div>
 </div>
-<div class="sh"><h3>DECEMBER</h3><span class="badge">22 incidents</span><em></em></div>
+<div class="sh"><h3>DECEMBER</h3><span class="badge">23 incidents</span><em></em></div>
 <div class="grid">{''.join(card(c) for c in DEC)}</div>
 {LEGEND}{FOOT}
 <div class="pn"><b>1 / 2</b> &middot; Continued: largest counts and October&ndash;November incidents &rarr;</div>
 '''
 
 p2 = f'''
-<div class="kicker"><span>SINGAPORE</span><i></i><span>24 OCT &ndash; 20 DEC 2026</span><em></em></div>
+<div class="kicker"><span>SINGAPORE</span><i></i><span>24 OCT &ndash; 21 DEC 2026</span><em></em></div>
 <h1 class="h1b"><span class="r">THE SCALE &amp;</span> THE BUILD-UP</h1>
 <p class="lede">How the counts compare, and the 13 incidents that came before December.</p>
 <div class="sh"><h3>LARGEST DISCLOSED COUNTS</h3><em></em></div>
 <div class="panel">{bars()}<p class="note">Organisation-reported counts on a linear scale. Records are not unique individuals; one person may appear in several breaches.</p></div>
-<div class="pattern"><div><div class="pk">DECEMBER PATTERN</div><div class="pb">8 of 22</div></div>
+<div class="pattern"><div><div class="pk">DECEMBER PATTERN</div><div class="pb">8 of 23</div></div>
 <div><h4>December disclosures involved NRIC, passport or other identity numbers.</h4>
 <p>Changi, Azalea, UOB-Kay Hian, Zero1, James Cook University, Chan Brothers, MyRepublic and Drinkies.sg (partial NRIC). Identity data can't be reset like a password, so expect it to resurface in scams.</p></div></div>
 <div class="sh"><h3>OCTOBER &ndash; NOVEMBER</h3><span class="badge">13 incidents</span><em></em></div>
 <div class="rows">{''.join(row(r) for r in OCTNOV)}
-<div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Added 19&ndash;20 Dec</div><div class="rs">Ten entries since the 16 Dec edition</div><p>Parking.sg (47.8K), Robinsons, Beyond The Vines and IKEA Singapore (all via Yotpo), Drinkies.sg (~38K), MyRepublic, MoneyMax, Angra Wine &amp; Spirit, Nium (Instarem) and Seedly.</p></div></div>
+<div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Added 21 Dec</div><div class="rs">One entry since the 20 Dec edition</div><p>Aspial Lifestyle, parent of Maxi-Cash, Lee Hwa and Goldheart: app user information extracted in an incident around 12 Dec; whether customers' personal data was included is still under investigation.</p></div></div>
 </div>
 {LEGEND}{FOOT}
 <div class="pn"><b>2 / 2</b></div>
