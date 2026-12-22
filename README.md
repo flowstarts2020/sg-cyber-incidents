@@ -46,7 +46,8 @@ Rebuild locally: `cd build && python3 gen.py && python3 render.py out.pdf && pyt
 - **#5** Singapore Cyber Incidents Tracker (this build)
 - **#6a** [Personal Vulnerability Register](https://github.com/flowstarts2020/personal-vulnerability-register)
 - **#6b** [Vendor Risk Register](https://github.com/flowstarts2020/vendor-risk-register)
-- **#7** [Advice Audit Register](https://github.com/flowstarts2020/advice-audit-register)
+- **#7a** [Action Sprint](https://github.com/flowstarts2020/action-sprint)
+- **#7b** [Advice Audit Register](https://github.com/flowstarts2020/advice-audit-register)
 
 ## Notes and limits
 
