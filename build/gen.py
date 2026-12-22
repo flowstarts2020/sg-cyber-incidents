@@ -41,7 +41,7 @@ def pill(s):
 # name, sector, date, colour, icon, big, unit, status, desc, new, highlight
 DEC = [
  ("Azalea Investment Mgmt","Private equity investment","01 DEC","g-green","chart","~87,000","investors &amp; bondholders","yel","Names, emails, contact details, NRIC and passport numbers accessed without authorisation.",0,0),
- ("UOB-Kay Hian","Brokerage","03 DEC","g-green","bank","~85,000","clients","yel","NRIC/FIN, passport, contact, trading account and employment details. MAS said assets were safe; no unauthorised transactions found.",0,0),
+ ("UOB-Kay Hian","Brokerage","03 DEC","g-green","bank","~95,000","clients","yel","Count raised from ~85,000 on 22 Dec after review of its account opening service. NRIC/FIN, passport, contact, trading account and employment details. MAS said assets were safe; no unauthorised transactions found.",0,0),
  ("Zero1","Telecommunications operator","03 DEC","g-purple","phone",None,None,"yel","Breach detected 25 Nov. Subscribers' names, NRIC, contact details and residential addresses compromised.",0,0),
  ("The Assembly Place","Co-living operator","04 DEC","g-slate","house",None,None,"red","Unauthorised third-party access to its Campus student hostel website. No highly sensitive personal data reported.",0,0),
  ("iChange (Intraco)","Electronic payment services","06 DEC","g-green","card","Impact under investigation",None,"blu","Unauthorised server access disrupted online services, later partly restored. Whether customer data was accessed is not yet established.",0,0),
@@ -103,10 +103,10 @@ def row(r):
     return f'<div class="row {st}"><div class="rd">{d}</div><div><div class="rn">{n}{c}</div><div class="rs">{sec}</div><p>{desc}</p></div></div>'
 
 BARS = [("Changi Airport Group",1700),("Atlas Kitchen",340),("Fullerton Health",140),("Alliance Medinet",110),
-        ("Azalea Investment",87),("UOB-Kay Hian",85),("Chan Brothers",80),("Parking.sg",47.8),("Singapore Airlines",46),
+        ("UOB-Kay Hian",95),("Azalea Investment",87),("Chan Brothers",80),("Parking.sg",47.8),("Singapore Airlines",46),
         ("Drinkies.sg",38),("YMCA",13),("Agency for Integrated Care",4)]
 def fmt(k): return "1.7M" if k>=1000 else f"{round(k)}K"
-NEWB=set()
+NEWB={"UOB-Kay Hian"}
 def bars():
     out=[]
     for n,k in BARS:
@@ -117,12 +117,12 @@ def bars():
     return "\n".join(out)
 
 total = sum(k for _,k in BARS)
-assert 2600 < total < 2700, total
+assert 2700 < total < 2800, total
 
 LEGEND = f'''<div class="legend"><div><span class="dot red">!</span>Confirmed<br>unauthorised access</div>
 <div><span class="dot yel">!</span>Confirmed /<br>exfiltrated data</div><div><span class="dot blu">i</span>Still under investigation<br>data impact</div></div>'''
 
-FOOT = '''<p class="foot">Based on public disclosures as at 22 Dec 2026, 11pm SGT. Updated 22 Dec 2026: Nium (Instarem) entry corrected from its 18 Dec founder note (irregular activity detected 2 Dec, linked to a cybersecurity incident). Rolex Singapore (disclosed by customer email on 20 Dec) added from Lianhe Zaobao and 8world/See Hua reports, with WatchPro on the wider Rolex breach, and is marked NEW. Earlier December additions (Parking.sg, Robinsons, Drinkies.sg, MyRepublic, MoneyMax, Beyond The Vines, Angra Wine &amp; Spirit, Nium (Instarem), Seedly, IKEA Singapore, Aspial Lifestyle) from Straits Times, Business Times, AsiaOne, CNA, OGP and SGX disclosures. Oct&ndash;Nov entries and most other December entries from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee (sources: Straits Times, CNA, AsiaOne, Business Times, Lianhe Zaobao, regulatory notices). Dates are disclosure dates, not intrusion dates. Figures are organisation-reported estimates; "not disclosed" means no public count stated. Parking.sg is a government-built app.</p>'''
+FOOT = '''<p class="foot">Based on public disclosures as at 22 Dec 2026, 11.30pm SGT. Updated 22 Dec 2026: UOB-Kay Hian count raised to ~95,000 (from ~85,000) per its 22 Dec SGX filing, reported by Business Times. Nium (Instarem) entry corrected from its 18 Dec founder note (irregular activity detected 2 Dec, linked to a cybersecurity incident). Rolex Singapore (disclosed by customer email on 20 Dec) added from Lianhe Zaobao and 8world/See Hua reports, with WatchPro on the wider Rolex breach, and is marked NEW. Earlier December additions (Parking.sg, Robinsons, Drinkies.sg, MyRepublic, MoneyMax, Beyond The Vines, Angra Wine &amp; Spirit, Nium (Instarem), Seedly, IKEA Singapore, Aspial Lifestyle) from Straits Times, Business Times, AsiaOne, CNA, OGP and SGX disclosures. Oct&ndash;Nov entries and most other December entries from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee (sources: Straits Times, CNA, AsiaOne, Business Times, Lianhe Zaobao, regulatory notices). Dates are disclosure dates, not intrusion dates. Figures are organisation-reported estimates; "not disclosed" means no public count stated. Parking.sg is a government-built app.</p>'''
 
 CSS = (OUT/"style.css").read_text()
 
@@ -131,12 +131,12 @@ def page(body):
 
 p1 = f'''
 <div class="kicker"><span>SINGAPORE</span><i></i><span>24 OCT &ndash; 22 DEC 2026</span><em></em></div>
-<h1><span class="r">37 ORGANISATIONS.</span><br>2.6M+ RECORDS.</h1>
+<h1><span class="r">37 ORGANISATIONS.</span><br>2.7M+ RECORDS.</h1>
 <h2>Eight weeks of disclosed cyber incidents in Singapore.</h2>
 <p class="lede">Healthcare, finance and fintech, telcos, aviation, retail, consumer apps and a government app all reported breaches. Changi Airport Group's 1.7 million passenger records account for nearly two-thirds of everything quantified.</p>
 <div class="stats">
  <div class="stat"><b>37</b><span>organisations disclosed incidents</span></div>
- <div class="stat"><b>2.6M+</b><span>records across the 12 disclosures that gave a count</span></div>
+ <div class="stat"><b>2.7M+</b><span>records across the 12 disclosures that gave a count</span></div>
  <div class="stat"><b>6</b><span>healthcare &amp; care organisations hit, all in Oct&ndash;Nov</span></div>
  <div class="stat"><b>8</b><span>traced to third-party providers (SIA, SATS, Koufu, Swee Lee, Chan Brothers, and Robinsons, Beyond The Vines and IKEA via Yotpo)</span></div>
 </div>
@@ -157,7 +157,7 @@ p2 = f'''
 <p>Changi, Azalea, UOB-Kay Hian, Zero1, James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (partial NRIC) and Rolex Singapore (partial ID numbers). Identity data can't be reset like a password, so expect it to resurface in scams.</p></div></div>
 <div class="sh"><h3>OCTOBER &ndash; NOVEMBER</h3><span class="badge">13 incidents</span><em></em></div>
 <div class="rows">{''.join(row(r) for r in OCTNOV)}
-<div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Added 22 Dec</div><div class="rs">One entry since the 21 Dec edition</div><p>Rolex Singapore (disclosed 20 Dec): customers told by email that data including names, contact details and partial ID numbers was exported from systems run by its Swiss head office in early Dec. No count given; regulator notified.</p></div></div>
+<div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Changes on 22 Dec</div><div class="rs">Since the 21 Dec edition</div><p>Added Rolex Singapore (disclosed 20 Dec): customer names, contacts and partial ID numbers exported from systems run by its Swiss head office. UOB-Kay Hian count raised to ~95,000 from ~85,000. Nium entry corrected.</p></div></div>
 </div>
 {LEGEND}{FOOT}
 <div class="pn"><b>2 / 2</b></div>
