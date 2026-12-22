@@ -23,6 +23,7 @@ ICONS = {
  "chat": '<path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/>',
  "wallet": '<path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-4v4M16 13h2"/>',
  "sofa": '<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 12a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 17v2M19 17v2"/>',
+ "watch": '<circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 1M9 6l1-4h4l1 4M9 18l1 4h4l1-4"/>',
  "glass": '<path d="M7 3h10l-1 9a4 4 0 0 1-8 0z"/><path d="M12 16v5M8 21h8"/>',
 }
 def icon(k):
@@ -61,7 +62,8 @@ DEC = [
  ("Nium (Instarem)","Cross-border payments (fintech)","18 DEC","g-green","card",None,None,"blu","Services suspended since 5 Dec over \"irregular activity\"; consumer business and Amaze card to close 31 Jan 2027. Company says no customer funds or personal data compromised.",0,0),
  ("Seedly","Personal finance platform","18 DEC","g-green","wallet",None,None,"yel","Unauthorised access found 15 Dec. Personal data, plus linked account balances, transactions, account numbers and masked card numbers for former expense-tracker users. No passwords.",0,0),
  ("IKEA Singapore","Home furnishing retailer (Yotpo reviews platform)","20 DEC","g-blue","sofa",None,None,"yel","Notified by Yotpo on 14 Dec: reviewers' first names and surname initial, emails, country, reviews, ratings, order numbers and dates downloaded. No payment data or passwords.",0,0),
- ("Aspial Lifestyle","Pawnbroking &amp; jewellery (Maxi-Cash, Lee Hwa, Goldheart)","21 DEC","g-green","gem",None,None,"yel","Irregularities around 12 Dec pointed to unauthorised access to IT systems; findings on 17 Dec confirmed app-related and app user information was extracted. Whether customers' personal data was included is still being established.",1,0),
+ ("Aspial Lifestyle","Pawnbroking &amp; jewellery (Maxi-Cash, Lee Hwa, Goldheart)","21 DEC","g-green","gem",None,None,"yel","Irregularities around 12 Dec pointed to unauthorised access to IT systems; findings on 17 Dec confirmed app-related and app user information was extracted. Whether customers' personal data was included is still being established.",0,0),
+ ("Rolex Singapore","Luxury watchmaker (Singapore customers)","22 DEC","g-slate","watch",None,None,"yel","Emailed Singapore customers: a third party accessed systems run by its Swiss head office in early Dec and exported data incl. names, phones, emails and partial ID numbers. No passwords or bank details.",1,0),
 ]
 
 def card(c):
@@ -120,7 +122,7 @@ assert 2600 < total < 2700, total
 LEGEND = f'''<div class="legend"><div><span class="dot red">!</span>Confirmed<br>unauthorised access</div>
 <div><span class="dot yel">!</span>Confirmed /<br>exfiltrated data</div><div><span class="dot blu">i</span>Still under investigation<br>data impact</div></div>'''
 
-FOOT = '''<p class="foot">Based on public disclosures as at 21 Dec 2026, 9pm SGT. Updated 21 Dec 2026: Aspial Lifestyle (21 Dec) added from Reuters, Straits Times and AsiaOne reports, and is marked NEW. Earlier December additions (Parking.sg, Robinsons, Drinkies.sg, MyRepublic, MoneyMax, Beyond The Vines, Angra Wine &amp; Spirit, Nium (Instarem), Seedly, IKEA Singapore) from Straits Times, Business Times, AsiaOne, CNA, OGP and SGX disclosures. Oct&ndash;Nov entries and most other December entries from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee (sources: Straits Times, CNA, AsiaOne, Business Times, Lianhe Zaobao, regulatory notices). Dates are disclosure dates, not intrusion dates. Figures are organisation-reported estimates; "not disclosed" means no public count stated. Parking.sg is a government-built app.</p>'''
+FOOT = '''<p class="foot">Based on public disclosures as at 22 Dec 2026, 6pm SGT. Updated 22 Dec 2026: Rolex Singapore (22 Dec) added from 8world/See Hua reports of its customer email, with Lianhe Zaobao and WatchPro on the wider Rolex breach, and is marked NEW. Earlier December additions (Parking.sg, Robinsons, Drinkies.sg, MyRepublic, MoneyMax, Beyond The Vines, Angra Wine &amp; Spirit, Nium (Instarem), Seedly, IKEA Singapore, Aspial Lifestyle) from Straits Times, Business Times, AsiaOne, CNA, OGP and SGX disclosures. Oct&ndash;Nov entries and most other December entries from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee (sources: Straits Times, CNA, AsiaOne, Business Times, Lianhe Zaobao, regulatory notices). Dates are disclosure dates, not intrusion dates. Figures are organisation-reported estimates; "not disclosed" means no public count stated. Parking.sg is a government-built app.</p>'''
 
 CSS = (OUT/"style.css").read_text()
 
@@ -128,34 +130,34 @@ def page(body):
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body><div class="page">{body}</div></body></html>'
 
 p1 = f'''
-<div class="kicker"><span>SINGAPORE</span><i></i><span>24 OCT &ndash; 21 DEC 2026</span><em></em></div>
-<h1><span class="r">36 ORGANISATIONS.</span><br>2.6M+ RECORDS.</h1>
+<div class="kicker"><span>SINGAPORE</span><i></i><span>24 OCT &ndash; 22 DEC 2026</span><em></em></div>
+<h1><span class="r">37 ORGANISATIONS.</span><br>2.6M+ RECORDS.</h1>
 <h2>Eight weeks of disclosed cyber incidents in Singapore.</h2>
 <p class="lede">Healthcare, finance and fintech, telcos, aviation, retail, consumer apps and a government app all reported breaches. Changi Airport Group's 1.7 million passenger records account for nearly two-thirds of everything quantified.</p>
 <div class="stats">
- <div class="stat"><b>36</b><span>organisations disclosed incidents</span></div>
+ <div class="stat"><b>37</b><span>organisations disclosed incidents</span></div>
  <div class="stat"><b>2.6M+</b><span>records across the 12 disclosures that gave a count</span></div>
  <div class="stat"><b>6</b><span>healthcare &amp; care organisations hit, all in Oct&ndash;Nov</span></div>
  <div class="stat"><b>8</b><span>traced to third-party providers (SIA, SATS, Koufu, Swee Lee, Chan Brothers, and Robinsons, Beyond The Vines and IKEA via Yotpo)</span></div>
 </div>
-<div class="sh"><h3>DECEMBER</h3><span class="badge">23 incidents</span><em></em></div>
+<div class="sh"><h3>DECEMBER</h3><span class="badge">24 incidents</span><em></em></div>
 <div class="grid">{''.join(card(c) for c in DEC)}</div>
 {LEGEND}{FOOT}
 <div class="pn"><b>1 / 2</b> &middot; Continued: largest counts and October&ndash;November incidents &rarr;</div>
 '''
 
 p2 = f'''
-<div class="kicker"><span>SINGAPORE</span><i></i><span>24 OCT &ndash; 21 DEC 2026</span><em></em></div>
+<div class="kicker"><span>SINGAPORE</span><i></i><span>24 OCT &ndash; 22 DEC 2026</span><em></em></div>
 <h1 class="h1b"><span class="r">THE SCALE &amp;</span> THE BUILD-UP</h1>
 <p class="lede">How the counts compare, and the 13 incidents that came before December.</p>
 <div class="sh"><h3>LARGEST DISCLOSED COUNTS</h3><em></em></div>
 <div class="panel">{bars()}<p class="note">Organisation-reported counts on a linear scale. Records are not unique individuals; one person may appear in several breaches.</p></div>
-<div class="pattern"><div><div class="pk">DECEMBER PATTERN</div><div class="pb">8 of 23</div></div>
+<div class="pattern"><div><div class="pk">DECEMBER PATTERN</div><div class="pb">9 of 24</div></div>
 <div><h4>December disclosures involved NRIC, passport or other identity numbers.</h4>
-<p>Changi, Azalea, UOB-Kay Hian, Zero1, James Cook University, Chan Brothers, MyRepublic and Drinkies.sg (partial NRIC). Identity data can't be reset like a password, so expect it to resurface in scams.</p></div></div>
+<p>Changi, Azalea, UOB-Kay Hian, Zero1, James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (partial NRIC) and Rolex Singapore (partial ID numbers). Identity data can't be reset like a password, so expect it to resurface in scams.</p></div></div>
 <div class="sh"><h3>OCTOBER &ndash; NOVEMBER</h3><span class="badge">13 incidents</span><em></em></div>
 <div class="rows">{''.join(row(r) for r in OCTNOV)}
-<div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Added 21 Dec</div><div class="rs">One entry since the 20 Dec edition</div><p>Aspial Lifestyle, parent of Maxi-Cash, Lee Hwa and Goldheart: app user information extracted in an incident around 12 Dec; whether customers' personal data was included is still under investigation.</p></div></div>
+<div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Added 22 Dec</div><div class="rs">One entry since the 21 Dec edition</div><p>Rolex Singapore: customers told by email that data including names, contact details and partial ID numbers was exported from systems run by its Swiss head office in early Dec. No count given; regulator notified.</p></div></div>
 </div>
 {LEGEND}{FOOT}
 <div class="pn"><b>2 / 2</b></div>
