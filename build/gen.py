@@ -62,8 +62,8 @@ DEC = [
  ("Nium (Instarem)","Cross-border payments (fintech)","18 DEC","g-green","card",None,None,"blu","Services suspended since 5 Dec over \"irregular activity\"; consumer business and Amaze card to close 31 Jan 2027. Company says no customer funds or personal data compromised.",0,0),
  ("Seedly","Personal finance platform","18 DEC","g-green","wallet",None,None,"yel","Unauthorised access found 15 Dec. Personal data, plus linked account balances, transactions, account numbers and masked card numbers for former expense-tracker users. No passwords.",0,0),
  ("IKEA Singapore","Home furnishing retailer (Yotpo reviews platform)","20 DEC","g-blue","sofa",None,None,"yel","Notified by Yotpo on 14 Dec: reviewers' first names and surname initial, emails, country, reviews, ratings, order numbers and dates downloaded. No payment data or passwords.",0,0),
+ ("Rolex Singapore","Luxury watchmaker (Singapore customers)","20 DEC","g-slate","watch",None,None,"yel","Emailed customers on 20 Dec: a third party accessed systems run by its Swiss head office in early Dec and exported data incl. names, phones, emails and partial ID numbers. No passwords or bank details.",1,0),
  ("Aspial Lifestyle","Pawnbroking &amp; jewellery (Maxi-Cash, Lee Hwa, Goldheart)","21 DEC","g-green","gem",None,None,"yel","Irregularities around 12 Dec pointed to unauthorised access to IT systems; findings on 17 Dec confirmed app-related and app user information was extracted. Whether customers' personal data was included is still being established.",0,0),
- ("Rolex Singapore","Luxury watchmaker (Singapore customers)","22 DEC","g-slate","watch",None,None,"yel","Emailed Singapore customers: a third party accessed systems run by its Swiss head office in early Dec and exported data incl. names, phones, emails and partial ID numbers. No passwords or bank details.",1,0),
 ]
 
 def card(c):
@@ -122,7 +122,7 @@ assert 2600 < total < 2700, total
 LEGEND = f'''<div class="legend"><div><span class="dot red">!</span>Confirmed<br>unauthorised access</div>
 <div><span class="dot yel">!</span>Confirmed /<br>exfiltrated data</div><div><span class="dot blu">i</span>Still under investigation<br>data impact</div></div>'''
 
-FOOT = '''<p class="foot">Based on public disclosures as at 22 Dec 2026, 6pm SGT. Updated 22 Dec 2026: Rolex Singapore (22 Dec) added from 8world/See Hua reports of its customer email, with Lianhe Zaobao and WatchPro on the wider Rolex breach, and is marked NEW. Earlier December additions (Parking.sg, Robinsons, Drinkies.sg, MyRepublic, MoneyMax, Beyond The Vines, Angra Wine &amp; Spirit, Nium (Instarem), Seedly, IKEA Singapore, Aspial Lifestyle) from Straits Times, Business Times, AsiaOne, CNA, OGP and SGX disclosures. Oct&ndash;Nov entries and most other December entries from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee (sources: Straits Times, CNA, AsiaOne, Business Times, Lianhe Zaobao, regulatory notices). Dates are disclosure dates, not intrusion dates. Figures are organisation-reported estimates; "not disclosed" means no public count stated. Parking.sg is a government-built app.</p>'''
+FOOT = '''<p class="foot">Based on public disclosures as at 22 Dec 2026, 6pm SGT. Updated 22 Dec 2026: Rolex Singapore (disclosed by customer email on 20 Dec) added from Lianhe Zaobao and 8world/See Hua reports, with WatchPro on the wider Rolex breach, and is marked NEW. Earlier December additions (Parking.sg, Robinsons, Drinkies.sg, MyRepublic, MoneyMax, Beyond The Vines, Angra Wine &amp; Spirit, Nium (Instarem), Seedly, IKEA Singapore, Aspial Lifestyle) from Straits Times, Business Times, AsiaOne, CNA, OGP and SGX disclosures. Oct&ndash;Nov entries and most other December entries from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee (sources: Straits Times, CNA, AsiaOne, Business Times, Lianhe Zaobao, regulatory notices). Dates are disclosure dates, not intrusion dates. Figures are organisation-reported estimates; "not disclosed" means no public count stated. Parking.sg is a government-built app.</p>'''
 
 CSS = (OUT/"style.css").read_text()
 
@@ -157,7 +157,7 @@ p2 = f'''
 <p>Changi, Azalea, UOB-Kay Hian, Zero1, James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (partial NRIC) and Rolex Singapore (partial ID numbers). Identity data can't be reset like a password, so expect it to resurface in scams.</p></div></div>
 <div class="sh"><h3>OCTOBER &ndash; NOVEMBER</h3><span class="badge">13 incidents</span><em></em></div>
 <div class="rows">{''.join(row(r) for r in OCTNOV)}
-<div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Added 22 Dec</div><div class="rs">One entry since the 21 Dec edition</div><p>Rolex Singapore: customers told by email that data including names, contact details and partial ID numbers was exported from systems run by its Swiss head office in early Dec. No count given; regulator notified.</p></div></div>
+<div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Added 22 Dec</div><div class="rs">One entry since the 21 Dec edition</div><p>Rolex Singapore (disclosed 20 Dec): customers told by email that data including names, contact details and partial ID numbers was exported from systems run by its Swiss head office in early Dec. No count given; regulator notified.</p></div></div>
 </div>
 {LEGEND}{FOOT}
 <div class="pn"><b>2 / 2</b></div>
