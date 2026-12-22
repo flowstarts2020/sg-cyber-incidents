@@ -6,9 +6,9 @@ A live, auto-updating infographic of cyber incidents and data breaches publicly 
 
 **Live page:** https://flowstarts2020.github.io/sg-cyber-incidents/
 
-## Latest update: 22 Dec 2026
+## Latest update: as at 6pm SGT, 22 Dec 2026
 
-**37 organisations, 2.6M+ records, 24 incidents in December so far.**
+**As at 6pm Singapore time on 22 Dec 2026: 37 organisations, 2.6M+ records, 24 incidents in December so far.** See the [live page](https://flowstarts2020.github.io/sg-cyber-incidents/) and the [22 Dec edition PDF](editions/Singapore%20Cyber%20Incidents%2022%20Dec%202026.pdf).
 
 - **Added: Rolex Singapore (22 Dec).** Rolex emailed Singapore customers that a third party had accessed systems run by its Swiss head office in early December and exported data, including names, phone numbers, emails and partial ID numbers. No passwords or bank details were affected, and the data protection regulator has been notified. No count was given. Status: confirmed / exfiltrated data. Sources: 8world via See Hua (Singapore customer email), Lianhe Zaobao and WatchPro (the wider Rolex breach).
 - **Identity numbers:** 9 of the 24 December disclosures now involve NRIC, passport or other identity numbers.
