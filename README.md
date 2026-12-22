@@ -37,6 +37,17 @@ Nothing is pushed on days with no new disclosures.
 
 Rebuild locally: `cd build && python3 gen.py && python3 render.py out.pdf && python3 live.py`
 
+## The series
+
+- **#1** [I Ching Clock](https://github.com/flowstarts2020/iching-clock)
+- **#2** [Bible Scripture Clock](https://github.com/flowstarts2020/scripture-clock)
+- **#3** [Probation Clock](https://github.com/flowstarts2020/probation-clock)
+- **#4** [Rise Again Clock](https://github.com/flowstarts2020/rise-again-clock)
+- **#5** Singapore Cyber Incidents Tracker (this build)
+- **#6a** [Personal Vulnerability Register](https://github.com/flowstarts2020/personal-vulnerability-register)
+- **#6b** [Vendor Risk Register](https://github.com/flowstarts2020/vendor-risk-register)
+- **#7** [Advice Audit Register](https://github.com/flowstarts2020/advice-audit-register)
+
 ## Notes and limits
 
 - **Sources:** compiled from public reporting by The Straits Times, CNA, Business Times, AsiaOne and Lianhe Zaobao, plus SGX announcements and organisation and agency statements. October–November entries and most early December entries come from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee.
