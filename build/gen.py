@@ -25,6 +25,7 @@ ICONS = {
  "sofa": '<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 12a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 17v2M19 17v2"/>',
  "watch": '<circle cx="12" cy="12" r="6"/><path d="M12 9v3l2 1M9 6l1-4h4l1 4M9 18l1 4h4l1-4"/>',
  "glass": '<path d="M7 3h10l-1 9a4 4 0 0 1-8 0z"/><path d="M12 16v5M8 21h8"/>',
+ "shield": '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/>',
  "star": '<path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z"/>',
 }
 def icon(k):
@@ -45,6 +46,7 @@ DEC = [
  ("UOB-Kay Hian","Brokerage","03 DEC","g-green","bank","~95,000","clients","yel","Count raised from ~85,000 on 22 Dec after review of its account opening service. NRIC/FIN, passport, contact, trading account and employment details. MAS said assets were safe; no unauthorised transactions found.",0,0),
  ("Zero1","Telecommunications operator","03 DEC","g-purple","phone",None,None,"yel","Breach detected 25 Nov. Subscribers' names, NRIC, contact details and residential addresses compromised.",0,0),
  ("The Assembly Place","Co-living operator","04 DEC","g-slate","house",None,None,"red","Unauthorised third-party access to its Campus student hostel website. No highly sensitive personal data reported.",0,0),
+ ("Secura Group","Security services (SGX Catalist-listed)","04 DEC","g-slate","shield","1,506","shareholders","yel","Former scrutineering provider Reliance Advisory Services had its Microsoft 365 accessed; documents incl. a 2023 shareholder register with names, ID numbers, addresses and shareholdings were extracted and published. Secura's own systems not involved.",1,0),
  ("iChange (Intraco)","Electronic payment services","06 DEC","g-green","card","Impact under investigation",None,"blu","Unauthorised server access disrupted online services, later partly restored. Whether customer data was accessed is not yet established.",0,0),
  ("Atlas Kitchen","F&amp;B operations platform","09 DEC","g-orange","fork","340,000","diners","yel","Order records compromised across 74 merchant accounts using the platform.",0,0),
  ("Changi Airport Group","Aviation &amp; air cargo hub","10 DEC","g-blue","plane","1.7M","passengers","yel","Cloud support environment breached; flight-booking data incl. passport information exfiltrated. Airport operations unaffected.",0,1),
@@ -65,7 +67,7 @@ DEC = [
  ("IKEA Singapore","Home furnishing retailer (Yotpo reviews platform)","20 DEC","g-blue","sofa",None,None,"yel","Notified by Yotpo on 14 Dec: reviewers' first names and surname initial, emails, country, reviews, ratings, order numbers and dates downloaded. No payment data or passwords.",0,0),
  ("Rolex Singapore","Luxury watchmaker (Singapore customers)","20 DEC","g-slate","watch",None,None,"yel","Emailed customers on 20 Dec: a third party accessed systems run by its Swiss head office in early Dec and exported data incl. names, phones, emails and partial ID numbers. No passwords or bank details.",0,0),
  ("Aspial Lifestyle","Pawnbroking &amp; jewellery (Maxi-Cash, Lee Hwa, Goldheart)","21 DEC","g-green","gem",None,None,"yel","Irregularities around 12 Dec pointed to unauthorised access to IT systems; findings on 17 Dec confirmed app-related and app user information was extracted. Whether customers' personal data was included is still being established.",0,0),
- ("CapitaStar (CapitaLand)","Mall &amp; workspace rewards app","22 DEC","g-teal","star",None,None,"red","Unauthorised app access found 20 Dec; app taken offline 21 Dec, members emailed 22 Dec. Names, emails and mobile numbers accessed; eCapitaVouchers redeemed from some accounts, balances being restored. No card data or credentials affected.",1,0),
+ ("CapitaStar (CapitaLand)","Mall &amp; workspace rewards app","22 DEC","g-teal","star",None,None,"red","Unauthorised app access found 20 Dec; app taken offline 21 Dec, members emailed 22 Dec. Names, emails and mobile numbers accessed; eCapitaVouchers redeemed from some accounts, balances being restored. No card data or credentials affected.",0,0),
 ]
 
 def card(c):
@@ -106,9 +108,9 @@ def row(r):
 
 BARS = [("Changi Airport Group",1700),("Atlas Kitchen",340),("Fullerton Health",140),("Alliance Medinet",110),
         ("UOB-Kay Hian",95),("Azalea Investment",87),("Chan Brothers",80),("Parking.sg",47.8),("Singapore Airlines",46),
-        ("Drinkies.sg",38),("YMCA",13),("Agency for Integrated Care",4)]
-def fmt(k): return "1.7M" if k>=1000 else f"{round(k)}K"
-NEWB=set()
+        ("Drinkies.sg",38),("YMCA",13),("Agency for Integrated Care",4),("Secura Group",1.506)]
+def fmt(k): return "1.7M" if k>=1000 else (f"{k:.1f}K" if k<10 and k!=int(k) else f"{round(k)}K")
+NEWB={"Secura Group"}
 def bars():
     out=[]
     for n,k in BARS:
@@ -124,7 +126,7 @@ assert 2700 < total < 2800, total
 LEGEND = f'''<div class="legend"><div><span class="dot red">!</span>Confirmed<br>unauthorised access</div>
 <div><span class="dot yel">!</span>Confirmed /<br>exfiltrated data</div><div><span class="dot blu">i</span>Still under investigation<br>data impact</div></div>'''
 
-FOOT = '''<p class="foot">Based on public disclosures as at 23 Dec 2026, 4.00pm SGT. Updated 23 Dec 2026: CapitaStar (CapitaLand rewards app; members emailed 22 Dec, PDPC notified 22 Dec) added from Straits Times, CNA and Business Times reports of 23 Dec and is marked NEW. 22 Dec: UOB-Kay Hian count raised to ~95,000 (from ~85,000) per its 22 Dec SGX filing; Nium (Instarem) entry corrected from its 18 Dec founder note. Rolex Singapore (customer email, 20 Dec) from Lianhe Zaobao and 8world/See Hua, with WatchPro on the wider Rolex breach. Earlier December additions (Parking.sg, Robinsons, Drinkies.sg, MyRepublic, MoneyMax, Beyond The Vines, Angra Wine &amp; Spirit, Nium (Instarem), Seedly, IKEA Singapore, Aspial Lifestyle) from Straits Times, Business Times, AsiaOne, CNA, OGP and SGX disclosures. Oct&ndash;Nov entries and most other December entries from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee (sources: Straits Times, CNA, AsiaOne, Business Times, Lianhe Zaobao, regulatory notices). Dates are disclosure dates, not intrusion dates. Figures are organisation-reported estimates; "not disclosed" means no public count stated. Parking.sg is a government-built app.</p>'''
+FOOT = '''<p class="foot">Based on public disclosures as at 23 Dec 2026, 9.00pm SGT. Updated 23 Dec 2026, 9pm: Secura Group (SGX-listed; shareholder register leaked via former scrutineer Reliance Advisory Services, disclosed in its SGX announcement of 4 Dec) added from that filing as reported by TipRanks and the Star Labs SG Incident Monitor, and is marked NEW. 23 Dec, 4pm: CapitaStar (CapitaLand rewards app; members emailed 22 Dec, PDPC notified 22 Dec) added from Straits Times, CNA and Business Times reports of 23 Dec. 22 Dec: UOB-Kay Hian count raised to ~95,000 (from ~85,000) per its 22 Dec SGX filing; Nium (Instarem) entry corrected from its 18 Dec founder note. Rolex Singapore (customer email, 20 Dec) from Lianhe Zaobao and 8world/See Hua, with WatchPro on the wider Rolex breach. Earlier December additions (Parking.sg, Robinsons, Drinkies.sg, MyRepublic, MoneyMax, Beyond The Vines, Angra Wine &amp; Spirit, Nium (Instarem), Seedly, IKEA Singapore, Aspial Lifestyle) from Straits Times, Business Times, AsiaOne, CNA, OGP and SGX disclosures. Oct&ndash;Nov entries and most other December entries from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee (sources: Straits Times, CNA, AsiaOne, Business Times, Lianhe Zaobao, regulatory notices). Dates are disclosure dates, not intrusion dates. Figures are organisation-reported estimates; "not disclosed" means no public count stated. Parking.sg is a government-built app.</p>'''
 
 CSS = (OUT/"style.css").read_text()
 
@@ -133,16 +135,16 @@ def page(body):
 
 p1 = f'''
 <div class="kicker"><span>SINGAPORE</span><i></i><span>24 OCT &ndash; 22 DEC 2026</span><em></em></div>
-<h1><span class="r">38 ORGANISATIONS.</span><br>2.7M+ RECORDS.</h1>
+<h1><span class="r">39 ORGANISATIONS.</span><br>2.7M+ RECORDS.</h1>
 <h2>Eight weeks of disclosed cyber incidents in Singapore.</h2>
 <p class="lede">Healthcare, finance and fintech, telcos, aviation, retail, consumer apps and a government app all reported breaches. Changi Airport Group's 1.7 million passenger records account for nearly two-thirds of everything quantified.</p>
 <div class="stats">
- <div class="stat"><b>38</b><span>organisations disclosed incidents</span></div>
- <div class="stat"><b>2.7M+</b><span>records across the 12 disclosures that gave a count</span></div>
+ <div class="stat"><b>39</b><span>organisations disclosed incidents</span></div>
+ <div class="stat"><b>2.7M+</b><span>records across the 13 disclosures that gave a count</span></div>
  <div class="stat"><b>6</b><span>healthcare &amp; care organisations hit, all in Oct&ndash;Nov</span></div>
- <div class="stat"><b>8</b><span>traced to third-party providers (SIA, SATS, Koufu, Swee Lee, Chan Brothers, and Robinsons, Beyond The Vines and IKEA via Yotpo)</span></div>
+ <div class="stat"><b>9</b><span>traced to third-party providers (SIA, SATS, Koufu, Secura, Swee Lee, Chan Brothers, and Robinsons, Beyond The Vines and IKEA via Yotpo)</span></div>
 </div>
-<div class="sh"><h3>DECEMBER</h3><span class="badge">25 incidents</span><em></em></div>
+<div class="sh"><h3>DECEMBER</h3><span class="badge">26 incidents</span><em></em></div>
 <div class="grid">{''.join(card(c) for c in DEC)}</div>
 {LEGEND}{FOOT}
 <div class="pn"><b>1 / 2</b> &middot; Continued: largest counts and October&ndash;November incidents &rarr;</div>
@@ -154,12 +156,12 @@ p2 = f'''
 <p class="lede">How the counts compare, and the 13 incidents that came before December.</p>
 <div class="sh"><h3>LARGEST DISCLOSED COUNTS</h3><em></em></div>
 <div class="panel">{bars()}<p class="note">Organisation-reported counts on a linear scale. Records are not unique individuals; one person may appear in several breaches.</p></div>
-<div class="pattern"><div><div class="pk">DECEMBER PATTERN</div><div class="pb">9 of 25</div></div>
+<div class="pattern"><div><div class="pk">DECEMBER PATTERN</div><div class="pb">10 of 26</div></div>
 <div><h4>December disclosures involved NRIC, passport or other identity numbers.</h4>
-<p>Changi, Azalea, UOB-Kay Hian, Zero1, James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (partial NRIC) and Rolex Singapore (partial ID numbers). Identity data can't be reset like a password, so expect it to resurface in scams.</p></div></div>
+<p>Changi, Azalea, UOB-Kay Hian, Zero1, Secura Group (shareholder ID numbers), James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (partial NRIC) and Rolex Singapore (partial ID numbers). Identity data can't be reset like a password, so expect it to resurface in scams.</p></div></div>
 <div class="sh"><h3>OCTOBER &ndash; NOVEMBER</h3><span class="badge">13 incidents</span><em></em></div>
 <div class="rows">{''.join(row(r) for r in OCTNOV)}
-<div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Changes on 23 Dec</div><div class="rs">Since the 22 Dec edition</div><p>Added CapitaStar, CapitaLand&rsquo;s rewards app (members emailed 22 Dec): names, emails and mobile numbers accessed, and unauthorised eCapitaVoucher redemptions on some accounts. Count not disclosed.</p></div></div>
+<div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Changes on 23 Dec (evening)</div><div class="rs">Since the 23 Dec, 4pm SGT edition</div><p>Added Secura Group (SGX filing, 4 Dec): a hack at its former scrutineer Reliance Advisory Services led to a 2023 register of 1,506 shareholders, with ID numbers and addresses, being published. Earlier today: CapitaStar added.</p></div></div>
 </div>
 {LEGEND}{FOOT}
 <div class="pn"><b>2 / 2</b></div>
