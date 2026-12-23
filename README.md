@@ -6,15 +6,16 @@ A live, auto-updating infographic of cyber incidents and data breaches publicly 
 
 **Live page:** https://flowstarts2020.github.io/sg-cyber-incidents/
 
-## Latest update: as at 11.30pm SGT, 22 Dec 2026
+## Latest update: as at 9pm SGT, 23 Dec 2026
 
-**As at 11.30pm Singapore time on 22 Dec 2026: 37 organisations, 2.7M+ records, 24 incidents in December so far.** See the [live page](https://flowstarts2020.github.io/sg-cyber-incidents/) and the [22 Dec edition PDF](editions/Singapore%20Cyber%20Incidents%2022%20Dec%202026.pdf).
+**As at 9pm Singapore time on 23 Dec 2026: 39 organisations, 2.7M+ records, 26 incidents in December so far.** See the [live page](https://flowstarts2020.github.io/sg-cyber-incidents/) and the [22 Dec edition PDF](editions/Singapore%20Cyber%20Incidents%2022%20Dec%202026.pdf).
 
-- **Updated: UOB-Kay Hian now ~95,000 clients affected (from ~85,000).** Its 22 Dec SGX filing, reported by Business Times, said about 10,000 more clients linked to its account opening service were affected by the breach disclosed on 3 Dec. It said there was no evidence of compromised login IDs, passwords or OTPs, or of unauthorised trading. This lifts the quantified total past 2.7M records.
-- **Added: Rolex Singapore (disclosed 20 Dec).** On the evening of 20 Dec, Rolex emailed customers that a third party had accessed systems run by its Swiss head office in early December and exported data, including names, phone numbers, emails and partial ID numbers. No passwords or bank details were affected, and the data protection regulator has been notified. No count was given. Status: confirmed / exfiltrated data. Sources: Lianhe Zaobao (20 Dec) and 8world via See Hua (22 Dec) on the customer email; WatchPro on the wider Rolex breach. Added on 22 Dec; dated by disclosure.
-- **Identity numbers:** 9 of the 24 December disclosures now involve NRIC, passport or other identity numbers.
+- **Added late: Secura Group (disclosed 4 Dec).** This isn't a new incident. Secura, an SGX Catalist-listed security services firm, disclosed it in an SGX filing on 4 Dec, and earlier runs of the tracker missed it. An unauthorised party got into the Microsoft 365 account of Reliance Advisory Services, which Secura used to hire to count votes at its shareholder meetings. Documents were taken and published, including Secura's shareholder register as at April 2023: 1,506 shareholders' names, ID numbers, residential addresses, contact details and shareholdings. Secura says its own IT systems were not involved and operations are unaffected. Status: confirmed / exfiltrated data. Sources: Secura's SGX announcement, as reported by TipRanks and listed on the Star Labs SG Incident Monitor. Dated by disclosure, so it appears under 4 Dec.
+- **Added earlier today: CapitaStar, CapitaLand's rewards app (disclosed 22 Dec).** Unauthorised access was found on 20 Dec and the app was taken offline on 21 Dec; members were emailed and the PDPC notified on 22 Dec. Names, emails and mobile numbers were accessed, and eCapitaVouchers were redeemed from some accounts, with balances being restored. CapitaLand says no card data or login details were affected. Count not disclosed. Status: confirmed unauthorised access. Sources: The Straits Times, CNA and Business Times, 23 Dec.
+- **Third-party providers:** 9 incidents now trace back to an outside provider rather than the organisation's own systems. Secura is the new one.
+- **Identity numbers:** 10 of the 26 December disclosures involve NRIC, passport or other identity numbers.
 - **No change** to MoneyMax, Nium (Instarem) or Aspial Lifestyle, which are still under investigation or have no confirmed customer count.
-- Edition: [`editions/Singapore Cyber Incidents 22 Dec 2026.pdf`](editions/Singapore%20Cyber%20Incidents%2022%20Dec%202026.pdf)
+- Edition: [`editions/Singapore Cyber Incidents 22 Dec 2026.pdf`](editions/Singapore%20Cyber%20Incidents%2022%20Dec%202026.pdf). The filename stays at 22 Dec because that is still the latest disclosure date.
 
 ## What it shows
 

@@ -161,7 +161,7 @@ p2 = f'''
 <p>Changi, Azalea, UOB-Kay Hian, Zero1, Secura Group (shareholder ID numbers), James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (partial NRIC) and Rolex Singapore (partial ID numbers). Identity data can't be reset like a password, so expect it to resurface in scams.</p></div></div>
 <div class="sh"><h3>OCTOBER &ndash; NOVEMBER</h3><span class="badge">13 incidents</span><em></em></div>
 <div class="rows">{''.join(row(r) for r in OCTNOV)}
-<div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Changes on 23 Dec (evening)</div><div class="rs">Since the 23 Dec, 4pm SGT edition</div><p>Added Secura Group (SGX filing, 4 Dec): a hack at its former scrutineer Reliance Advisory Services led to a 2023 register of 1,506 shareholders, with ID numbers and addresses, being published. Earlier today: CapitaStar added.</p></div></div>
+<div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Changes on 23 Dec (evening)</div><div class="rs">Since the 23 Dec, 4pm SGT edition</div><p>Added Secura Group (disclosed 4 Dec; found late): a hack at its former scrutineer Reliance Advisory Services led to a 2023 register of 1,506 shareholders, with ID numbers and addresses, being published. Earlier today: CapitaStar added.</p></div></div>
 </div>
 {LEGEND}{FOOT}
 <div class="pn"><b>2 / 2</b></div>
