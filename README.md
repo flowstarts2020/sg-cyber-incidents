@@ -6,16 +6,17 @@ A live, auto-updating infographic of cyber incidents and data breaches publicly 
 
 **Live page:** https://flowstarts2020.github.io/sg-cyber-incidents/
 
-## Latest update: as at 9pm SGT, 23 Dec 2026
+## Latest update: as at 4pm SGT, 24 Dec 2026
 
-**As at 9pm Singapore time on 23 Dec 2026: 39 organisations, 2.7M+ records, 26 incidents in December so far.** See the [live page](https://flowstarts2020.github.io/sg-cyber-incidents/) and the [22 Dec edition PDF](editions/Singapore%20Cyber%20Incidents%2022%20Dec%202026.pdf).
+**As at 4pm Singapore time on 24 Dec 2026: 40 organisations, 3.8M+ records, 27 incidents in December so far.** See the [live page](https://flowstarts2020.github.io/sg-cyber-incidents/) and the [24 Dec edition PDF](editions/Singapore%20Cyber%20Incidents%2024%20Dec%202026.pdf).
 
-- **Added late: Secura Group (disclosed 4 Dec).** This isn't a new incident. Secura, an SGX Catalist-listed security services firm, disclosed it in an SGX filing on 4 Dec, and earlier runs of the tracker missed it. An unauthorised party got into the Microsoft 365 account of Reliance Advisory Services, which Secura used to hire to count votes at its shareholder meetings. Documents were taken and published, including Secura's shareholder register as at April 2023: 1,506 shareholders' names, ID numbers, residential addresses, contact details and shareholdings. Secura says its own IT systems were not involved and operations are unaffected. Status: confirmed / exfiltrated data. Sources: Secura's SGX announcement, as reported by TipRanks and listed on the Star Labs SG Incident Monitor. Dated by disclosure, so it appears under 4 Dec.
-- **Added earlier today: CapitaStar, CapitaLand's rewards app (disclosed 22 Dec).** Unauthorised access was found on 20 Dec and the app was taken offline on 21 Dec; members were emailed and the PDPC notified on 22 Dec. Names, emails and mobile numbers were accessed, and eCapitaVouchers were redeemed from some accounts, with balances being restored. CapitaLand says no card data or login details were affected. Count not disclosed. Status: confirmed unauthorised access. Sources: The Straits Times, CNA and Business Times, 23 Dec.
-- **Third-party providers:** 9 incidents now trace back to an outside provider rather than the organisation's own systems. Secura is the new one.
-- **Identity numbers:** 10 of the 26 December disclosures involve NRIC, passport or other identity numbers.
+- **Added: NHG Health (disclosed 24 Dec).** In a joint statement, NHG Health and Synapxe said the personal data of about 1.1 million people was accessed without authorisation in NHG Health's customer relationship management (CRM) system, which is hosted in an external cloud and used for administrative contact with patients and residents. Synapxe's threat-hunting team found the access on 22 Dec; preliminary findings point to three occasions in August and September 2026. Data accessed: names, contact details, NRIC numbers, age and administrative codes for chronic diseases. Medical records, card and bank details are held in separate systems and were not accessed. Health Minister Ong Ye Kung said the breach came through an Internet-facing feedback survey app, with no evidence so far that data was tampered with, downloaded or exfiltrated, and no ransom demand. The affected account was disabled and the surveys taken offline. Status: confirmed unauthorised access. Source: CNA live report, 24 Dec. It is now the second-largest disclosed count after Changi Airport Group.
+- **Healthcare:** 7 healthcare and care organisations now on the tracker: six in October and November, and NHG Health in December.
+- **Identity numbers:** 11 of the 27 December disclosures involve NRIC, passport or other identity numbers.
+- **Third-party providers:** unchanged at 9. NHG Health's breach came through its own vendor-built app, not a breach at an outside provider.
 - **No change** to MoneyMax, Nium (Instarem) or Aspial Lifestyle, which are still under investigation or have no confirmed customer count.
-- Edition: [`editions/Singapore Cyber Incidents 22 Dec 2026.pdf`](editions/Singapore%20Cyber%20Incidents%2022%20Dec%202026.pdf). The filename stays at 22 Dec because that is still the latest disclosure date.
+- Previous update (23 Dec): Secura Group added late (disclosed 4 Dec) and CapitaStar added (disclosed 22 Dec).
+- Edition: [`editions/Singapore Cyber Incidents 24 Dec 2026.pdf`](editions/Singapore%20Cyber%20Incidents%2024%20Dec%202026.pdf)
 
 ## What it shows
 
