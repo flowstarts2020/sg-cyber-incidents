@@ -6,13 +6,13 @@ A live, auto-updating infographic of cyber incidents and data breaches publicly 
 
 **Live page:** https://flowstarts2020.github.io/sg-cyber-incidents/
 
-## Latest update: as at 7pm SGT, 25 Dec 2026
+## Latest update: as at 7.30pm SGT, 25 Dec 2026
 
-**As at 7pm Singapore time on 25 Dec 2026: 41 organisations, 3.8M+ records, 28 incidents in December so far.** See the [live page](https://flowstarts2020.github.io/sg-cyber-incidents/) and the [edition PDF](editions/Singapore%20Cyber%20Incidents%2024%20Dec%202026.pdf) (the latest disclosure is still 24 Dec, so the edition keeps that date).
+**As at 7.30pm Singapore time on 25 Dec 2026: 40 organisations, 3.8M+ records, 27 incidents in December so far.** See the [live page](https://flowstarts2020.github.io/sg-cyber-incidents/) and the [edition PDF](editions/Singapore%20Cyber%20Incidents%2024%20Dec%202026.pdf) (the latest disclosure is still 24 Dec, so the edition keeps that date).
 
-- **Added late: Standard Chartered (disclosed 7 Dec; found late).** Standard Chartered suspended internet and mobile banking in Singapore and several other markets on 5 and 6 Dec. In a statement on 7 Dec it said it had detected "unusual but limited activity" affecting retail online banking and had added security controls as a precaution, then restored services in stages. MAS was notified on 5 Dec and said it was following up with the bank. The bank has not said whether customer data or funds were affected, and gave no count. Status: still under investigation. Sources: Bloomberg (via Insurance Journal), Fintech News Singapore (8 Dec), The Star (6 Dec, with MAS comment) and The Edge Malaysia. It is listed under its disclosure date in December and marked NEW.
-- **No other new disclosures** were found between the 24 Dec, 4pm edition and this update.
-- **Identity numbers:** 11 of the 28 December disclosures involve NRIC, passport or other identity numbers.
+- **No new disclosures** were found between the 24 Dec, 4pm edition and this update.
+- **Removed: Standard Chartered.** It was added earlier on 25 Dec as a late find (online and mobile banking suspended in Singapore on 5 and 6 Dec after the bank detected "unusual but limited activity"; MAS following up). It was taken off because the bank has not confirmed an intrusion, a breach or any data exposure. It will be added if that changes.
+- **Identity numbers:** 11 of the 27 December disclosures involve NRIC, passport or other identity numbers.
 - **Third-party providers:** unchanged at 9.
 - **Healthcare:** unchanged at 7 healthcare and care organisations.
 - **No change** to MoneyMax, Nium (Instarem), Aspial Lifestyle or iChange, which are still under investigation or have no confirmed customer count.

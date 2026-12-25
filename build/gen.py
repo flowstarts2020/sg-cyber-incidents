@@ -49,7 +49,6 @@ DEC = [
  ("The Assembly Place","Co-living operator","04 DEC","g-slate","house",None,None,"red","Unauthorised third-party access to its Campus student hostel website. No highly sensitive personal data reported.",0,0),
  ("Secura Group","Security services (SGX Catalist-listed)","04 DEC","g-slate","shield","1,506","shareholders","yel","Former scrutineering provider Reliance Advisory Services had its Microsoft 365 accessed; documents incl. a 2023 shareholder register with names, ID numbers, addresses and shareholdings were extracted and published. Secura's own systems not involved.",0,0),
  ("iChange (Intraco)","Electronic payment services","06 DEC","g-green","card","Impact under investigation",None,"blu","Unauthorised server access disrupted online services, later partly restored. Whether customer data was accessed is not yet established.",0,0),
- ("Standard Chartered","Bank (Singapore retail online banking)","07 DEC","g-green","bank",None,None,"blu","Online and mobile banking suspended 5&ndash;6 Dec after the bank detected \"unusual but limited activity\" and added security controls; MAS notified 5 Dec and following up. Bank has not said whether customer data or funds were affected.",1,0),
  ("Atlas Kitchen","F&amp;B operations platform","09 DEC","g-orange","fork","340,000","diners","yel","Order records compromised across 74 merchant accounts using the platform.",0,0),
  ("Changi Airport Group","Aviation &amp; air cargo hub","10 DEC","g-blue","plane","1.7M","passengers","yel","Cloud support environment breached; flight-booking data incl. passport information exfiltrated. Airport operations unaffected.",0,1),
  ("James Cook University","Private education (SG campus)","10 DEC","g-pink","cap",None,None,"yel","Current and former students' contact, residential and identification details exposed from Singapore systems.",0,0),
@@ -129,7 +128,7 @@ assert 3800 < total < 3900, total
 LEGEND = f'''<div class="legend"><div><span class="dot red">!</span>Confirmed<br>unauthorised access</div>
 <div><span class="dot yel">!</span>Confirmed /<br>exfiltrated data</div><div><span class="dot blu">i</span>Still under investigation<br>data impact</div></div>'''
 
-FOOT = '''<p class="foot">Based on public disclosures as at 25 Dec 2026, 7.00pm SGT. Updated 25 Dec 2026: Standard Chartered (online banking suspended 5&ndash;6 Dec after &ldquo;unusual but limited activity&rdquo;; bank statement of 7 Dec, MAS following up) added from Bloomberg, Fintech News Singapore, The Star and The Edge reports (disclosed 7 Dec; found late) and is marked NEW. 24 Dec: NHG Health (joint NHG Health and Synapxe statement of 24 Dec, with Health Minister Ong Ye Kung's Facebook post) added from CNA's live report of 24 Dec. 23 Dec, 9pm: Secura Group (SGX-listed; shareholder register leaked via former scrutineer Reliance Advisory Services, disclosed in its SGX announcement of 4 Dec) added from that filing as reported by TipRanks and the Star Labs SG Incident Monitor (disclosed 4 Dec; found late). 23 Dec, 4pm: CapitaStar (CapitaLand rewards app; members emailed 22 Dec, PDPC notified 22 Dec) added from Straits Times, CNA and Business Times reports of 23 Dec. 22 Dec: UOB-Kay Hian count raised to ~95,000 (from ~85,000) per its 22 Dec SGX filing; Nium (Instarem) entry corrected from its 18 Dec founder note. Rolex Singapore (customer email, 20 Dec) from Lianhe Zaobao and 8world/See Hua, with WatchPro on the wider Rolex breach. Earlier December additions (Parking.sg, Robinsons, Drinkies.sg, MyRepublic, MoneyMax, Beyond The Vines, Angra Wine &amp; Spirit, Nium (Instarem), Seedly, IKEA Singapore, Aspial Lifestyle) from Straits Times, Business Times, AsiaOne, CNA, OGP and SGX disclosures. Oct&ndash;Nov entries and most other December entries from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee (sources: Straits Times, CNA, AsiaOne, Business Times, Lianhe Zaobao, regulatory notices). Dates are disclosure dates, not intrusion dates. Figures are organisation-reported estimates; "not disclosed" means no public count stated. Parking.sg is a government-built app.</p>'''
+FOOT = '''<p class="foot">Based on public disclosures as at 25 Dec 2026, 7.30pm SGT. Updated 25 Dec 2026: no new disclosures; Standard Chartered (online banking suspended 5&ndash;6 Dec after &ldquo;unusual but limited activity&rdquo;) briefly added and then removed, as no breach or data exposure has been confirmed. 24 Dec: NHG Health (joint NHG Health and Synapxe statement of 24 Dec, with Health Minister Ong Ye Kung's Facebook post) added from CNA's live report of 24 Dec. 23 Dec, 9pm: Secura Group (SGX-listed; shareholder register leaked via former scrutineer Reliance Advisory Services, disclosed in its SGX announcement of 4 Dec) added from that filing as reported by TipRanks and the Star Labs SG Incident Monitor (disclosed 4 Dec; found late). 23 Dec, 4pm: CapitaStar (CapitaLand rewards app; members emailed 22 Dec, PDPC notified 22 Dec) added from Straits Times, CNA and Business Times reports of 23 Dec. 22 Dec: UOB-Kay Hian count raised to ~95,000 (from ~85,000) per its 22 Dec SGX filing; Nium (Instarem) entry corrected from its 18 Dec founder note. Rolex Singapore (customer email, 20 Dec) from Lianhe Zaobao and 8world/See Hua, with WatchPro on the wider Rolex breach. Earlier December additions (Parking.sg, Robinsons, Drinkies.sg, MyRepublic, MoneyMax, Beyond The Vines, Angra Wine &amp; Spirit, Nium (Instarem), Seedly, IKEA Singapore, Aspial Lifestyle) from Straits Times, Business Times, AsiaOne, CNA, OGP and SGX disclosures. Oct&ndash;Nov entries and most other December entries from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee (sources: Straits Times, CNA, AsiaOne, Business Times, Lianhe Zaobao, regulatory notices). Dates are disclosure dates, not intrusion dates. Figures are organisation-reported estimates; "not disclosed" means no public count stated. Parking.sg is a government-built app.</p>'''
 
 CSS = (OUT/"style.css").read_text()
 
@@ -138,16 +137,16 @@ def page(body):
 
 p1 = f'''
 <div class="kicker"><span>SINGAPORE</span><i></i><span>24 OCT &ndash; 24 DEC 2026</span><em></em></div>
-<h1><span class="r">41 ORGANISATIONS.</span><br>3.8M+ RECORDS.</h1>
+<h1><span class="r">40 ORGANISATIONS.</span><br>3.8M+ RECORDS.</h1>
 <h2>Two months of disclosed cyber incidents in Singapore.</h2>
-<p class="lede">Healthcare, banking, finance and fintech, telcos, aviation, retail, consumer apps and a government app all reported breaches. Changi Airport Group's 1.7 million passenger records and NHG Health's 1.1 million patients and residents make up nearly three-quarters of everything quantified.</p>
+<p class="lede">Healthcare, finance and fintech, telcos, aviation, retail, consumer apps and a government app all reported breaches. Changi Airport Group's 1.7 million passenger records and NHG Health's 1.1 million patients and residents make up nearly three-quarters of everything quantified.</p>
 <div class="stats">
- <div class="stat"><b>41</b><span>organisations disclosed incidents</span></div>
+ <div class="stat"><b>40</b><span>organisations disclosed incidents</span></div>
  <div class="stat"><b>3.8M+</b><span>records across the 14 disclosures that gave a count</span></div>
  <div class="stat"><b>7</b><span>healthcare &amp; care organisations hit: six in Oct&ndash;Nov, then NHG Health on 24 Dec</span></div>
  <div class="stat"><b>9</b><span>traced to third-party providers (SIA, SATS, Koufu, Secura, Swee Lee, Chan Brothers, and Robinsons, Beyond The Vines and IKEA via Yotpo)</span></div>
 </div>
-<div class="sh"><h3>DECEMBER</h3><span class="badge">28 incidents</span><em></em></div>
+<div class="sh"><h3>DECEMBER</h3><span class="badge">27 incidents</span><em></em></div>
 <div class="grid">{''.join(card(c) for c in DEC)}</div>
 {LEGEND}{FOOT}
 <div class="pn"><b>1 / 2</b> &middot; Continued: largest counts and October&ndash;November incidents &rarr;</div>
@@ -159,12 +158,12 @@ p2 = f'''
 <p class="lede">How the counts compare, and the 13 incidents that came before December.</p>
 <div class="sh"><h3>LARGEST DISCLOSED COUNTS</h3><em></em></div>
 <div class="panel">{bars()}<p class="note">Organisation-reported counts on a linear scale. Records are not unique individuals; one person may appear in several breaches.</p></div>
-<div class="pattern"><div><div class="pk">DECEMBER PATTERN</div><div class="pb">11 of 28</div></div>
+<div class="pattern"><div><div class="pk">DECEMBER PATTERN</div><div class="pb">11 of 27</div></div>
 <div><h4>December disclosures involved NRIC, passport or other identity numbers.</h4>
 <p>Changi, Azalea, UOB-Kay Hian, Zero1, Secura Group (shareholder ID numbers), James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (partial NRIC), Rolex Singapore (partial ID numbers) and NHG Health. Identity data can't be reset like a password, so expect it to resurface in scams.</p></div></div>
 <div class="sh"><h3>OCTOBER &ndash; NOVEMBER</h3><span class="badge">13 incidents</span><em></em></div>
 <div class="rows">{''.join(row(r) for r in OCTNOV)}
-<div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Changes on 25 Dec</div><div class="rs">Since the 24 Dec, 4pm SGT edition</div><p>Added late: Standard Chartered (disclosed 7 Dec; found late). It suspended online and mobile banking in Singapore and other markets on 5&ndash;6 Dec after detecting &ldquo;unusual but limited activity&rdquo;; MAS is following up. Data impact not stated. No other new disclosures found.</p></div></div>
+<div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Changes on 25 Dec</div><div class="rs">Since the 24 Dec, 4pm SGT edition</div><p>No new disclosures found. A Standard Chartered entry added earlier on 25 Dec was removed: its 5&ndash;6 Dec online banking suspension after &ldquo;unusual but limited activity&rdquo; has not been confirmed as a breach or data exposure.</p></div></div>
 </div>
 {LEGEND}{FOOT}
 <div class="pn"><b>2 / 2</b></div>
