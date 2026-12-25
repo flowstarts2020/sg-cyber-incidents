@@ -6,16 +6,17 @@ A live, auto-updating infographic of cyber incidents and data breaches publicly 
 
 **Live page:** https://flowstarts2020.github.io/sg-cyber-incidents/
 
-## Latest update: as at 4pm SGT, 24 Dec 2026
+## Latest update: as at 7pm SGT, 25 Dec 2026
 
-**As at 4pm Singapore time on 24 Dec 2026: 40 organisations, 3.8M+ records, 27 incidents in December so far.** See the [live page](https://flowstarts2020.github.io/sg-cyber-incidents/) and the [24 Dec edition PDF](editions/Singapore%20Cyber%20Incidents%2024%20Dec%202026.pdf).
+**As at 7pm Singapore time on 25 Dec 2026: 41 organisations, 3.8M+ records, 28 incidents in December so far.** See the [live page](https://flowstarts2020.github.io/sg-cyber-incidents/) and the [edition PDF](editions/Singapore%20Cyber%20Incidents%2024%20Dec%202026.pdf) (the latest disclosure is still 24 Dec, so the edition keeps that date).
 
-- **Added: NHG Health (disclosed 24 Dec).** In a joint statement, NHG Health and Synapxe said the personal data of about 1.1 million people was accessed without authorisation in NHG Health's customer relationship management (CRM) system, which is hosted in an external cloud and used for administrative contact with patients and residents. Synapxe's threat-hunting team found the access on 22 Dec; preliminary findings point to three occasions in August and September 2026. Data accessed: names, contact details, NRIC numbers, age and administrative codes for chronic diseases. Medical records, card and bank details are held in separate systems and were not accessed. Health Minister Ong Ye Kung said the breach came through an Internet-facing feedback survey app, with no evidence so far that data was tampered with, downloaded or exfiltrated, and no ransom demand. The affected account was disabled and the surveys taken offline. Status: confirmed unauthorised access. Source: CNA live report, 24 Dec. It is now the second-largest disclosed count after Changi Airport Group.
-- **Healthcare:** 7 healthcare and care organisations now on the tracker: six in October and November, and NHG Health in December.
-- **Identity numbers:** 11 of the 27 December disclosures involve NRIC, passport or other identity numbers.
-- **Third-party providers:** unchanged at 9. NHG Health's breach came through its own vendor-built app, not a breach at an outside provider.
-- **No change** to MoneyMax, Nium (Instarem) or Aspial Lifestyle, which are still under investigation or have no confirmed customer count.
-- Previous update (23 Dec): Secura Group added late (disclosed 4 Dec) and CapitaStar added (disclosed 22 Dec).
+- **Added late: Standard Chartered (disclosed 7 Dec; found late).** Standard Chartered suspended internet and mobile banking in Singapore and several other markets on 5 and 6 Dec. In a statement on 7 Dec it said it had detected "unusual but limited activity" affecting retail online banking and had added security controls as a precaution, then restored services in stages. MAS was notified on 5 Dec and said it was following up with the bank. The bank has not said whether customer data or funds were affected, and gave no count. Status: still under investigation. Sources: Bloomberg (via Insurance Journal), Fintech News Singapore (8 Dec), The Star (6 Dec, with MAS comment) and The Edge Malaysia. It is listed under its disclosure date in December and marked NEW.
+- **No other new disclosures** were found between the 24 Dec, 4pm edition and this update.
+- **Identity numbers:** 11 of the 28 December disclosures involve NRIC, passport or other identity numbers.
+- **Third-party providers:** unchanged at 9.
+- **Healthcare:** unchanged at 7 healthcare and care organisations.
+- **No change** to MoneyMax, Nium (Instarem), Aspial Lifestyle or iChange, which are still under investigation or have no confirmed customer count.
+- Previous update (24 Dec): NHG Health added (disclosed 24 Dec, about 1.1 million people).
 - Edition: [`editions/Singapore Cyber Incidents 24 Dec 2026.pdf`](editions/Singapore%20Cyber%20Incidents%2024%20Dec%202026.pdf)
 
 ## What it shows
