@@ -42,7 +42,7 @@ Flag an organisation (`1`) only when it is a major operator in one of Singapore'
 
 Keep labels to about 16 characters; column widths are set per zone in `ZONES`, so widen a column if a label is cut off. Drop "Singapore" where the context makes it obvious (SIA, IKEA, Rolex) and use common short names (AIC, JCU Singapore).
 
-## Current classification (44 organisations)
+## Current classification (45 organisations)
 
 | Organisation | Sector | Key | Label | Type | CII sector |
 |---|---|---|---|---|---|
@@ -62,6 +62,7 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | iChange (Intraco) | Financial services | `fsi` | iChange | SME (`S`) (estimated) |  |
 | MoneyMax | Financial services | `fsi` | MoneyMax | Large enterprise / MNC (`L`) |  |
 | Aspial Lifestyle | Financial services | `fsi` | Aspial Lifestyle | Large enterprise / MNC (`L`) |  |
+| Maybank Singapore | Financial services | `fsi` | Maybank SG | Large enterprise / MNC (`L`) | Yes |
 | DCS Card Centre | Financial services | `fsi` | DCS Card Centre | SME (`S`) (estimated) |  |
 | M1 | Telcos & media | `tel` | M1 | Large enterprise / MNC (`L`) | Yes |
 | MyRepublic | Telcos & media | `tel` | MyRepublic | Large enterprise / MNC (`L`) (estimated) | Yes |
