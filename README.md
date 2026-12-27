@@ -6,17 +6,16 @@ A live, auto-updating infographic of cyber incidents and data breaches publicly 
 
 **Live page:** https://flowstarts2020.github.io/sg-cyber-incidents/
 
-## Latest update: as at 1pm SGT, 26 Dec 2026
+## Latest update: as at 1.30pm SGT, 27 Dec 2026
 
-**As at 1pm Singapore time on 26 Dec 2026: 41 organisations, 3.8M+ records, 28 incidents in December so far.** See the [live page](https://flowstarts2020.github.io/sg-cyber-incidents/) and the [edition PDF](editions/Singapore%20Cyber%20Incidents%2026%20Dec%202026.pdf).
+**As at 1.30pm Singapore time on 27 Dec 2026: 42 organisations, 3.8M+ records, 29 incidents in December so far.** See the [live page](https://flowstarts2020.github.io/sg-cyber-incidents/) and the [edition PDF](editions/Singapore%20Cyber%20Incidents%2027%20Dec%202026.pdf).
 
-- **Added: Mount Alvernia Hospital** (private hospital, disclosed 26 Dec). In a Facebook post on 26 Dec the hospital said it is "currently managing an IT security incident" and is investigating. It has not said what data or services are affected or how many people. Number not disclosed. Status: still under investigation. Sources: Straits Times, CNA and Mothership reports of 26 Dec.
-- **Healthcare:** now 8 healthcare and care organisations (six in October and November, then NHG Health on 24 Dec and Mount Alvernia on 26 Dec).
-- **Identity numbers:** 11 of the 28 December disclosures involve NRIC, passport or other identity numbers.
-- **Third-party providers:** unchanged at 9.
+- **Added: Wego** (travel booking platform, disclosed 27 Dec). Wego emailed customers that a flaw in its hotel booking system was exploited on 22 Dec, letting an unauthorised party view booking records. Data involved: names of the contact person and guests, email addresses, phone numbers, nationality, hotel and stay dates, and the last four digits of credit cards. Wego says passwords and full card numbers were not accessed, and it has fixed the flaw and blocked the source. Number not disclosed. Status: confirmed unauthorised access. Source: AsiaOne report of 27 Dec on Wego's customer email.
+- **Identity numbers:** 11 of the 29 December disclosures involve NRIC, passport or other identity numbers (Wego's notice lists nationality, not ID numbers).
+- **Third-party providers:** unchanged at 9. **Healthcare:** unchanged at 8.
 - **No change** to MoneyMax, Nium (Instarem), Aspial Lifestyle, iChange or Mount Alvernia Hospital, which are still under investigation or have no confirmed customer count.
-- Previous update (25 Dec): no new disclosures; a Standard Chartered entry was added and then removed, as no breach has been confirmed.
-- Edition: [`editions/Singapore Cyber Incidents 26 Dec 2026.pdf`](editions/Singapore%20Cyber%20Incidents%2026%20Dec%202026.pdf)
+- Previous update (26 Dec): added Mount Alvernia Hospital (IT security incident under investigation).
+- Edition: [`editions/Singapore Cyber Incidents 27 Dec 2026.pdf`](editions/Singapore%20Cyber%20Incidents%2027%20Dec%202026.pdf)
 
 ## What it shows
 
