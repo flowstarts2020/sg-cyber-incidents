@@ -197,17 +197,17 @@ ORGS = {
  "Secura Group":("corp","Secura Group","S",0),
  "YMCA":("edu","YMCA","NP",0), "James Cook University":("edu","JCU Singapore","L",0),
 }
-# key: (label, short name for the lede, colour, x, y, column widths) - x/y are positions on the 1304 x 666 island
+# key: (label, short name for the lede, colour, x, y, column widths) - x/y are pixel positions on the 1440px-wide map (see sg_outline.json)
 ZONES = {
- "hc":("Healthcare &amp; care","healthcare","#ff5d82",195,120,[160,160,160,160]),
- "fsi":("Financial services","financial services","#6fd04f",150,222,[160,160,160,160]),
- "tel":("Telcos &amp; media","telcos and media","#b07cff",830,222,[160,160]),
- "ret":("Retail, F&amp;B &amp; brands","retail","#ff9a3d",82,324,[172,136,172]),
- "avi":("Aviation &amp; transport","aviation and transport","#5c9dff",600,324,[164,150]),
- "dig":("Digital platforms","digital platforms","#ff6fc0",950,324,[184]),
- "trv":("Travel &amp; hospitality","travel","#2fd6c3",305,449,[160,160,160]),
- "corp":("Security services","security services","#9aa6c4",520,44,[184]),
- "edu":("Education &amp; NGOs","education and NGOs","#c3cbe0",550,528,[184]),
+ "dig":("Digital platforms","digital platforms","#ff7cc8",460,106,[136,104]),
+ "hc":("Healthcare &amp; care","healthcare","#ff6b8b",215,205,[140,150,150,158]),
+ "fsi":("Financial services","financial services","#7ad65a",170,299,[150,100,130,146]),
+ "tel":("Telcos &amp; media","telcos and media","#b48bff",756,299,[80,134]),
+ "edu":("Education &amp; NGOs","education and NGOs","#c9d1e6",1014,299,[160]),
+ "ret":("Retail, F&amp;B &amp; brands","retail","#ffa04d",108,393,[170,112,100,112,118]),
+ "avi":("Aviation &amp; transport","aviation and transport","#6aa6ff",788,393,[154,116]),
+ "corp":("Security services","security services","#a3aecb",1102,393,[160]),
+ "trv":("Travel &amp; hospitality","travel","#3fdcc9",500,486,[140,136,84]),
 }
 TYPES = [("L","Large enterprise / MNC"),("S","SME"),("SU","Start-up"),("P","Public sector"),("NP","Non-profit")]
 ESTIMATED = "Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers and JCU Singapore"
@@ -218,12 +218,12 @@ STATUS.update({r[1]:(r[3], 0) for r in OCTNOV})
 missing = set(STATUS) - set(ORGS); extra = set(ORGS) - set(STATUS)
 assert not missing and not extra, ("classify on page 3", missing, extra)
 
-COLW, ROWH, HEAD, PAD = 160, 25, 30, 12
+ROWH, HEAD, PAD, CGAP = 23, 28, 10, 8
 def zone_html(k):
     label, _, col, x, y, colw = ZONES[k]; ncol = len(colw)
     items = [(n,)+v for n,v in ORGS.items() if v[0]==k]
     nrow = -(-len(items)//ncol)
-    w, h = PAD*2 + sum(colw), HEAD + nrow*ROWH + PAD
+    w, h = PAD*2 + sum(colw) + CGAP*(ncol-1), HEAD + nrow*ROWH + PAD
     chips = []
     for n,_,short,t,cii in items:
         st, new = STATUS[n]
@@ -231,13 +231,38 @@ def zone_html(k):
     return (x, y, w, h), f'<div class="zone" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;--zc:{col}"><div class="zh"><span>{label}</span><b>{len(items)}</b></div><div class="zg" style="grid-template-columns:{' '.join(f'{c}px' for c in colw)}">{"".join(chips)}</div></div>'
 
 OUTL = json.loads((OUT/"sg_outline.json").read_text())
-def smooth(pts):
-    n=len(pts); d=f"M{pts[0][0]},{pts[0][1]}"
-    for i in range(n):
-        p0,p1,p2,p3=pts[i-1],pts[i],pts[(i+1)%n],pts[(i+2)%n]
-        c1=(p1[0]+(p2[0]-p0[0])/6, p1[1]+(p2[1]-p0[1])/6); c2=(p2[0]-(p3[0]-p1[0])/6, p2[1]-(p3[1]-p1[1])/6)
-        d+=f" C{c1[0]:.1f},{c1[1]:.1f} {c2[0]:.1f},{c2[1]:.1f} {p2[0]},{p2[1]}"
-    return d+"Z"
+def path(pts): return "M"+"L".join(f"{x},{y}" for x,y in pts)+"Z"
+LANDD = path(OUTL["pts"]) + "".join(path(i) for i in OUTL["islands"])
+def mapsvg():
+    W, H, k, sc = OUTL["w"], OUTL["h"], OUTL["k"], OUTL["s"]
+    X = lambda lon: (lon-OUTL["lon0"])*k*sc
+    Y = lambda lat: (OUTL["lat1"]-lat)*sc
+    def dms(v, h): d=int(v); m=round((v-d)*60); return f"{d}&#176;{m:02d}&#8242;{h}"
+    g, gt = [], []
+    for i in range(1, 10):
+        lon = 103.60 + i*0.05; x = X(lon)
+        if 30 < x < W-90: g.append(f'<line x1="{x:.1f}" y1="0" x2="{x:.1f}" y2="{H}"/>'); gt.append(f'<text x="{x+6:.1f}" y="18" class="gl">{dms(lon,"E")}</text>')
+    for i in range(0, 7):
+        lat = 1.20 + i*0.05; y = Y(lat)
+        if 30 < y < H-20: g.append(f'<line x1="0" y1="{y:.1f}" x2="{W}" y2="{y:.1f}"/>'); gt.append(f'<text x="76" y="{y-6:.1f}" class="gl">{dms(lat,"N")}</text>')
+    rip, masks = [], []
+    for n,(o,op) in enumerate(((7,.30),(16,.18),(27,.10))):
+        masks.append(f'<mask id="rm{n}" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"><path d="{LANDD}" fill="none" stroke="#fff" stroke-width="{2*o+1.2}" stroke-linejoin="round"/><path d="{LANDD}" fill="#000" stroke="#000" stroke-width="{2*o-1.2}" stroke-linejoin="round"/></mask>')
+        rip.append(f'<rect width="{W}" height="{H}" fill="#5b8fff" opacity="{op}" mask="url(#rm{n})"/>')
+    km = sc/110.574
+    def lab(x,y,t,c="wl"): return f'<text x="{x}" y="{y}" class="{c}">{t}</text>'
+    return f'''<svg class="isl" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
+<defs><linearGradient id="land" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#17295a"/><stop offset="1" stop-color="#0c1736"/></linearGradient>
+<filter id="gl" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="12"/></filter>{"".join(masks)}</defs>
+<g class="grat">{"".join(g)}</g>
+{"".join(rip)}
+<path d="{LANDD}" fill="#3a6fe8" opacity=".28" filter="url(#gl)"/>
+<path d="{LANDD}" fill="url(#land)" stroke="#7aa5ff" stroke-width="1.3" stroke-linejoin="round"/>
+{"".join(gt)}{lab(150,62,"STRAITS OF JOHOR")}{lab(1010,800,"SINGAPORE STRAIT")}
+{lab(1072,152,"Pulau Ubin","il")}{lab(1252,124,"Pulau Tekong","il")}
+<g transform="translate(1388,64)" class="na"><path d="M0,-22 L8,6 L0,0 L-8,6Z" fill="#c9d1e3"/><path d="M0,-22 L0,0 L-8,6Z" fill="#7d8bb0"/><text x="0" y="26" text-anchor="middle">N</text></g>
+<g transform="translate(96,{H-34})" class="sb"><rect x="0" y="0" width="{2.5*km:.1f}" height="6" fill="#c9d1e3"/><rect x="{2.5*km:.1f}" y="0" width="{2.5*km:.1f}" height="6" fill="none" stroke="#c9d1e3" stroke-width="1.2"/><text x="0" y="24">0</text><text x="{2.5*km:.1f}" y="24" text-anchor="middle">2.5</text><text x="{5*km:.1f}" y="24" text-anchor="middle">5 km</text></g>
+</svg>'''
 def inside(x,y,P=OUTL["pts"]):
     c=False
     for i in range(len(P)):
@@ -248,7 +273,8 @@ boxes, zhtml = [], []
 for k in ZONES:
     b, h = zone_html(k); boxes.append((k,b)); zhtml.append(h)
 for k,(x,y,w,h) in boxes:   # layout check: zones stay on the island and don't overlap
-    for cx,cy in ((x,y),(x+w,y),(x,y+h),(x+w,y+h)):
+    edge = [(x+d,y) for d in range(0,w+1,6)]+[(x+d,y+h) for d in range(0,w+1,6)]+[(x,y+d) for d in range(0,h+1,6)]+[(x+w,y+d) for d in range(0,h+1,6)]
+    for cx,cy in edge:
         assert inside(cx,cy), ("zone off island", k, cx, cy)
 for i,(k1,a) in enumerate(boxes):
     for k2,b in boxes[i+1:]:
@@ -268,7 +294,7 @@ p3 = f'''
 {KICK}
 <h1 class="h1b"><span class="r">WHO WAS HIT,</span> BY SECTOR</h1>
 <p class="lede">All {len(ORGS)} organisations, grouped into {nsec} sectors on a map of Singapore. {ZONES[big3[0]][1].capitalize()}, {ZONES[big3[1]][1]} and {ZONES[big3[2]][1]} account for {big3n} of them. Dot colour shows incident status; the tag shows organisation type.</p>
-<div class="mapwrap"><svg class="isl" viewBox="0 0 {OUTL["w"]} {OUTL["h"]}" width="{OUTL["w"]}" height="{OUTL["h"]}"><defs><filter id="gl" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="14"/></filter></defs><path d="{smooth(OUTL["pts"])}" fill="#2d63d6" opacity=".35" filter="url(#gl)"/><path d="{smooth(OUTL["pts"])}" fill="#0e1937" stroke="#4d8dff" stroke-width="2.5"/></svg>
+<div class="mapwrap" style="height:{OUTL["h"]}px">{mapsvg()}
 {"".join(zhtml)}
 <div class="mapnote">Zones group organisations by sector; they do not show where incidents happened.</div></div>
 <div class="mkey"><div><i class="sd red"></i>Confirmed unauthorised access</div><div><i class="sd yel"></i>Confirmed / exfiltrated data</div><div><i class="sd blu"></i>Still under investigation</div><div><b class="cii">&#9670;</b>In a CII sector</div><div><span class="cnew kx">Name</span>Added this update</div></div>
@@ -276,7 +302,7 @@ p3 = f'''
 <div class="panel"><div class="ph">BY ORGANISATION TYPE</div>{tbars}<p class="note">SME: annual revenue up to S$100M or up to 200 staff (Enterprise Singapore). Size is estimated where not published: {ESTIMATED}.</p></div>
 <div class="panel ciip"><div class="ph">CRITICAL INFORMATION INFRASTRUCTURE</div><div class="cb2"><b>{len(ciis)}</b><span>organisations operate in CII sectors: aviation, healthcare, telecoms, media, and banking &amp; finance.</span></div><p>{", ".join(ciis)}.</p><p class="ot"><b>0</b> reported any operational technology (OT) impact. Every one of these incidents hit IT systems such as booking platforms, CRM and customer databases.</p><p class="note">Sector only. Which organisations are formally designated as CII owners is not public.</p></div>
 </div>
-<p class="foot">Based on public disclosures as at {ASAT}. Sector and organisation-type tags are this tracker's own classification from public information. Island outline: Natural Earth (public domain).</p>
+<p class="foot">Based on public disclosures as at {ASAT}. Sector and organisation-type tags are this tracker's own classification from public information. Map: contains information from the Master Plan 2014 Subzone Boundary (Web) from data.gov.sg, used under the Singapore Open Data Licence version 1.0.</p>
 <div class="pn"><b>3 / 3</b></div>
 '''
 

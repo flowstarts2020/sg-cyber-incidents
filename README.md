@@ -6,11 +6,11 @@ A live, auto-updating infographic of cyber incidents and data breaches publicly 
 
 **Live page:** https://flowstarts2020.github.io/sg-cyber-incidents/
 
-## Latest update: as at 1.30pm SGT, 27 Dec 2026 (sector map added 3.50pm)
+## Latest update: as at 1.30pm SGT, 27 Dec 2026 (sector map added 3.50pm, redrawn 4.10pm)
 
 **As at 1.30pm Singapore time on 27 Dec 2026: 42 organisations, 3.8M+ records, 29 incidents in December so far.** See the [live page](https://flowstarts2020.github.io/sg-cyber-incidents/) and the [edition PDF](editions/Singapore%20Cyber%20Incidents%2027%20Dec%202026.pdf).
 
-- **New page 3: who was hit, by sector.** A map of Singapore divided into 9 sector zones, with all 42 organisations placed in their sector. Each one shows its incident status and an organisation-type tag: large enterprise / MNC (19), SME (10), start-up (7), public sector (3) and non-profit (3). The 3 largest sectors are retail, F&B and brands (9), healthcare and care (8) and financial services (8). A separate panel flags the 8 organisations that operate in critical information infrastructure (CII) sectors. None of them reported any impact on operational technology (OT); every incident hit IT systems. Zones show sectors, not where incidents happened. Sector and type are this tracker's own classification from public information, and size is estimated where a company doesn't publish it. No new disclosures were found between 1.30pm and 3.50pm.
+- **New page 3: who was hit, by sector.** A map of Singapore divided into 9 sector zones, with all 42 organisations placed in their sector. Each one shows its incident status and an organisation-type tag: large enterprise / MNC (19), SME (10), start-up (7), public sector (3) and non-profit (3). The 3 largest sectors are retail, F&B and brands (9), healthcare and care (8) and financial services (8). A separate panel flags the 8 organisations that operate in critical information infrastructure (CII) sectors. None of them reported any impact on operational technology (OT); every incident hit IT systems. Zones show sectors, not where incidents happened. The map uses Singapore's real coastline with Pulau Ubin, Pulau Tekong and the southern islands, plus a coordinate grid, north arrow and scale bar. Sector and type are this tracker's own classification from public information, and size is estimated where a company doesn't publish it. No new disclosures were found between 1.30pm and 3.50pm.
 - **Added: Wego** (travel booking platform, disclosed 27 Dec). Wego emailed customers that a flaw in its hotel booking system was exploited on 22 Dec, letting an unauthorised party view booking records. Data involved: names of the contact person and guests, email addresses, phone numbers, nationality, hotel and stay dates, and the last four digits of credit cards. Wego says passwords and full card numbers were not accessed, and it has fixed the flaw and blocked the source. Number not disclosed. Status: confirmed unauthorised access. Source: AsiaOne report of 27 Dec on Wego's customer email.
 - **Identity numbers:** 11 of the 29 December disclosures involve NRIC, passport or other identity numbers (Wego's notice lists nationality, not ID numbers).
 - **Third-party providers:** unchanged at 9. **Healthcare:** unchanged at 8.
@@ -46,7 +46,7 @@ The agent's full instructions are versioned in [`routine/daily-update-prompt.md`
 | `index.html` | The live page served by GitHub Pages |
 | `editions/` | Dated PDF editions |
 | `build/gen.py` | All incident data, sector and organisation-type tags, plus the generator for the three infographic pages |
-| `build/sg_outline.json` | Singapore outline for the sector map (Natural Earth, public domain) |
+| `build/sg_outline.json` | Singapore coastline for the sector map, simplified from URA's Master Plan 2014 Subzone Boundary on data.gov.sg (Singapore Open Data Licence v1.0) |
 | `build/style.css` | Visual design |
 | `build/render.py` | Renders all three pages to PDF (Playwright + Chrome) |
 | `build/live.py` | Combines the pages into the responsive live page |
