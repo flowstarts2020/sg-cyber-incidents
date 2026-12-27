@@ -77,3 +77,31 @@ h2{font-size:40px;font-weight:800;margin-top:36px}
 .rs{color:#8a93aa;font-size:16px;font-weight:600;margin-top:2px}
 .row p{font-size:18px;line-height:1.38;color:#c2c9da;margin-top:6px}
 .unit.blk{display:block;margin-top:6px}
+
+/* page 3: sector map */
+.mapwrap{position:relative;width:1304px;height:666px;margin-top:40px}
+.isl{position:absolute;left:0;top:0;overflow:visible}
+.zone{position:absolute;border:1.5px solid color-mix(in srgb,var(--zc) 55%,transparent);border-radius:12px;background:rgba(7,11,24,.78);padding:0 12px}
+.zh{display:flex;justify-content:space-between;align-items:center;height:30px;font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--zc)}
+.zh b{background:var(--zc);color:#06122e;border-radius:999px;font-size:12px;padding:1px 8px;letter-spacing:0}
+.zg{display:grid}
+.chip{justify-self:start;display:flex;align-items:center;gap:6px;height:25px;font-size:13.5px;font-weight:600;color:#e6eaf3;white-space:nowrap;border-radius:6px}
+.chip span{overflow:hidden;text-overflow:ellipsis}
+.cnew{background:rgba(255,255,255,.16);box-shadow:0 0 0 1.5px #fff inset;padding:0 5px;margin-left:-5px;margin-right:6px}
+.sd{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.sd.red{background:#ff3a4a}.sd.yel{background:#ffc83a}.sd.blu{background:#4d8dff}
+.tt{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.5px;padding:1px 4px;border-radius:4px;flex:none;color:#06122e}
+.tL{background:#c9d1e3}.tS{background:#ffd77a}.tSU{background:#7ee0c8}.tP{background:#8fb6ff}.tNP{background:#e3b4ff}
+.cii{color:#ff6b6b;font-size:11px;flex:none}
+.mapnote{position:absolute;right:0;bottom:6px;font-size:15px;font-style:italic;color:#8a93aa;max-width:330px;text-align:right}
+.mkey{display:flex;gap:34px;flex-wrap:wrap;margin-top:22px;font-size:17px;font-weight:600;color:#c9d1e3;align-items:center}
+.mkey>div{display:flex;align-items:center;gap:9px}.mkey .sd{width:14px;height:14px}.mkey .cii{font-size:15px}
+.kx{font-size:14px;padding:2px 7px;margin:0;border-radius:6px}
+.p3g{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+.ph{font-size:20px;font-weight:900;letter-spacing:2px;margin-bottom:18px}
+.tb{display:grid;grid-template-columns:270px 1fr 50px;align-items:center;gap:14px;height:40px}
+.tl{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;color:#dfe4ef}.tl .tt{font-size:12px;padding:2px 6px}
+.tb .bv{font-weight:800;font-size:20px;text-align:right}
+.ciip p{font-size:17px;line-height:1.45;color:#c9d1e3;margin-top:12px}
+.cb2{display:flex;gap:16px;align-items:center}.cb2 b{font-family:"Inter Display","Inter",sans-serif;font-size:52px;font-weight:900;color:#ff6b6b}.cb2 span{font-size:18px;line-height:1.4;color:#c9d1e3}
+.ciip .ot b{font-size:22px;color:#fff;margin-right:4px}

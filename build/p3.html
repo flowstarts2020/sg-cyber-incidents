@@ -1,0 +1,122 @@
+<!doctype html><html><head><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#070b18}
+body{font-family:"Inter",sans-serif;color:#fff;width:1440px}
+.page{width:1440px;padding:62px 68px 56px;background:radial-gradient(900px 500px at 85% 0%,#12285e 0%,rgba(18,40,94,0) 70%),radial-gradient(700px 900px at 0% 60%,#1a1030 0%,rgba(26,16,48,0) 70%),#070b18}
+.kicker{display:flex;align-items:center;gap:26px;font-weight:800;font-size:27px;letter-spacing:4px;color:#c9d1e3}
+.kicker i{width:3px;height:30px;background:#4d8dff}
+.kicker em,.sh em{flex:1;height:2px;background:linear-gradient(90deg,#2d63d6,rgba(45,99,214,.1))}
+h1{font-family:"Inter Display","Inter",sans-serif;font-weight:900;font-size:122px;line-height:1.02;letter-spacing:-4px;margin-top:36px}
+h1 .r,.r{color:#ff3a4a}
+.h1b{font-size:96px;letter-spacing:-3px}
+h2{font-size:40px;font-weight:800;margin-top:36px}
+.lede{font-size:24px;line-height:1.45;color:#a9b3c8;margin-top:16px;max-width:1140px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
+.stat{border:1px solid #26314e;border-radius:16px;padding:22px 24px 26px;background:rgba(18,26,48,.75)}
+.stat b{display:block;font-family:"Inter Display","Inter",sans-serif;font-weight:900;font-size:50px;letter-spacing:-1px}
+.stat span{display:block;font-size:19px;line-height:1.35;color:#a9b3c8;margin-top:8px}
+.sh{display:flex;align-items:center;gap:20px;margin:58px 0 26px}
+.sh h3{font-size:32px;font-weight:900;letter-spacing:2px}
+.badge{background:#4d8dff;color:#06122e;font-weight:700;font-size:19px;padding:5px 14px;border-radius:999px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{border-radius:16px;overflow:hidden;background:#0d1631;border:1px solid #1e2a4a;display:flex;flex-direction:column}
+.card.hi{border:2px solid #ff3a4a;box-shadow:0 0 28px rgba(255,58,74,.35)}
+.ch{position:relative;padding:20px 22px 22px;display:flex;gap:16px;align-items:flex-start;min-height:128px}
+.ic{width:34px;height:34px;flex:none;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.cht{flex:1;padding-right:92px}
+.nm{font-weight:800;font-size:21px;letter-spacing:.3px;line-height:1.2}
+.sec{font-size:16.5px;color:rgba(255,255,255,.85);margin-top:4px}
+.date{position:absolute;right:18px;bottom:16px;background:rgba(0,0,0,.25);font-weight:800;font-size:17px;padding:6px 11px;border-radius:8px}
+.new{display:inline-block;background:#fff;color:#111;font-size:13px;font-weight:800;letter-spacing:1px;padding:3px 8px;border-radius:5px;vertical-align:3px;margin-left:6px}
+.new.sm{font-size:11px;padding:2px 6px;vertical-align:2px}
+.g-green{background:linear-gradient(135deg,#3f9b2d,#59b83c)}
+.g-purple{background:linear-gradient(135deg,#6b2bc4,#9147e0)}
+.g-slate{background:linear-gradient(135deg,#4b5878,#6a7698)}
+.g-orange{background:linear-gradient(135deg,#d9561c,#f08a2a)}
+.g-blue{background:linear-gradient(135deg,#1f5fe0,#3d84f5)}
+.g-pink{background:linear-gradient(135deg,#c2214f,#e0426a)}
+.g-teal{background:linear-gradient(135deg,#0f9a8f,#1fbfae)}
+.g-rose{background:linear-gradient(135deg,#a3185f,#d6388a)}
+.cb{padding:20px 22px 24px;flex:1}
+.big{font-family:"Inter Display","Inter",sans-serif;font-weight:900;font-size:52px;letter-spacing:-1.5px;line-height:1.05}
+.big.red{color:#ff3a4a}
+.unit{font-family:"Inter";font-size:22px;font-weight:600;letter-spacing:0;color:#d6dbe8}
+.nd{font-family:"Inter Display","Inter",sans-serif;font-weight:900;font-size:31px;line-height:1.1}
+.pill{display:inline-flex;align-items:center;gap:10px;margin:14px 0 14px;padding:6px 16px 6px 8px;border-radius:999px;font-weight:700;font-size:17.5px}
+.pill b{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;font-size:15px}
+.pill.red{background:#e3263b;color:#fff}.pill.red b{background:#fff;color:#e3263b}
+.pill.yel{background:#f7c33c;color:#1a1300}.pill.yel b{background:#1a1300;color:#f7c33c}
+.pill.blu{background:#4d9fff;color:#04142e}.pill.blu b{background:#04142e;color:#4d9fff}
+.cb p{font-size:18.5px;line-height:1.42;color:#c2c9da}
+.legend{display:flex;justify-content:space-around;border:1px solid #6b7592;border-radius:14px;padding:22px;margin-top:46px;font-weight:700;font-size:22px;line-height:1.2}
+.legend div{display:flex;align-items:center;gap:16px}
+.dot{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;font-size:26px;font-weight:900}
+.dot.red{background:#e3263b}.dot.yel{background:#f7c33c;color:#1a1300}.dot.blu{background:#4d9fff;color:#04142e}
+.foot{font-size:16.5px;font-style:italic;line-height:1.55;color:#8a93aa;margin-top:28px}
+.pn{text-align:right;color:#a9b3c8;font-size:18px;font-weight:600;margin-top:26px}.pn b{color:#c9d1e3}
+.panel{border:1px solid #26314e;border-radius:16px;background:rgba(18,26,48,.7);padding:32px 34px 26px}
+.br{display:grid;grid-template-columns:290px 1fr 110px;align-items:center;gap:18px;height:41px}
+.bl{text-align:right;font-weight:700;font-size:19px;color:#dfe4ef}
+.bt{height:22px}
+.bar{height:22px;border-radius:5px;background:#4d9fff;min-width:5px}
+.bar.top{background:#ff3a4a}.bar.newbar{background:#7fc0ff}
+.bv{font-family:"Inter Display","Inter",sans-serif;font-weight:900;font-size:20px}
+.note{font-size:16.5px;color:#7f89a2;margin-top:16px}
+.pattern{display:grid;grid-template-columns:330px 1fr;gap:20px;align-items:center;border:1px solid #2d4f9a;border-radius:16px;padding:34px;margin-top:28px;background:linear-gradient(135deg,#13234d,#0e1736)}
+.pk{color:#6fa3ff;font-weight:800;letter-spacing:2px;font-size:18px}
+.pb{font-family:"Inter Display","Inter",sans-serif;font-weight:900;font-size:80px;letter-spacing:-2px;line-height:1}
+.pattern h4{font-size:24px;font-weight:800;line-height:1.3}
+.pattern p{font-size:19px;color:#b3bcd0;line-height:1.45;margin-top:10px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+.row{display:grid;grid-template-columns:100px 1fr;gap:12px;background:#0d1631;border:1px solid #1e2a4a;border-left:5px solid;border-radius:10px;padding:20px 20px 20px 18px}
+.row.red{border-left-color:#e3263b}.row.yel{border-left-color:#f7c33c}.row.blu{border-left-color:#4d9fff}
+.row.wk{border-left-color:#4d9fff;background:#10224d;border-color:#2d4f9a #2d4f9a #2d4f9a #4d9fff}
+.row.wk .rd{color:#6fa3ff}
+.rd{font-weight:800;font-size:19px}
+.rn{font-weight:800;font-size:21px}
+.cnt{font-weight:800}.cnt.red{color:#ff5a68}.cnt.yel{color:#f7c33c}
+.rs{color:#8a93aa;font-size:16px;font-weight:600;margin-top:2px}
+.row p{font-size:18px;line-height:1.38;color:#c2c9da;margin-top:6px}
+.unit.blk{display:block;margin-top:6px}
+
+/* page 3: sector map */
+.mapwrap{position:relative;width:1304px;height:666px;margin-top:40px}
+.isl{position:absolute;left:0;top:0;overflow:visible}
+.zone{position:absolute;border:1.5px solid color-mix(in srgb,var(--zc) 55%,transparent);border-radius:12px;background:rgba(7,11,24,.78);padding:0 12px}
+.zh{display:flex;justify-content:space-between;align-items:center;height:30px;font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--zc)}
+.zh b{background:var(--zc);color:#06122e;border-radius:999px;font-size:12px;padding:1px 8px;letter-spacing:0}
+.zg{display:grid}
+.chip{justify-self:start;display:flex;align-items:center;gap:6px;height:25px;font-size:13.5px;font-weight:600;color:#e6eaf3;white-space:nowrap;border-radius:6px}
+.chip span{overflow:hidden;text-overflow:ellipsis}
+.cnew{background:rgba(255,255,255,.16);box-shadow:0 0 0 1.5px #fff inset;padding:0 5px;margin-left:-5px;margin-right:6px}
+.sd{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.sd.red{background:#ff3a4a}.sd.yel{background:#ffc83a}.sd.blu{background:#4d8dff}
+.tt{font-style:normal;font-size:10px;font-weight:800;letter-spacing:.5px;padding:1px 4px;border-radius:4px;flex:none;color:#06122e}
+.tL{background:#c9d1e3}.tS{background:#ffd77a}.tSU{background:#7ee0c8}.tP{background:#8fb6ff}.tNP{background:#e3b4ff}
+.cii{color:#ff6b6b;font-size:11px;flex:none}
+.mapnote{position:absolute;right:0;bottom:6px;font-size:15px;font-style:italic;color:#8a93aa;max-width:330px;text-align:right}
+.mkey{display:flex;gap:34px;flex-wrap:wrap;margin-top:22px;font-size:17px;font-weight:600;color:#c9d1e3;align-items:center}
+.mkey>div{display:flex;align-items:center;gap:9px}.mkey .sd{width:14px;height:14px}.mkey .cii{font-size:15px}
+.kx{font-size:14px;padding:2px 7px;margin:0;border-radius:6px}
+.p3g{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+.ph{font-size:20px;font-weight:900;letter-spacing:2px;margin-bottom:18px}
+.tb{display:grid;grid-template-columns:270px 1fr 50px;align-items:center;gap:14px;height:40px}
+.tl{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;color:#dfe4ef}.tl .tt{font-size:12px;padding:2px 6px}
+.tb .bv{font-weight:800;font-size:20px;text-align:right}
+.ciip p{font-size:17px;line-height:1.45;color:#c9d1e3;margin-top:12px}
+.cb2{display:flex;gap:16px;align-items:center}.cb2 b{font-family:"Inter Display","Inter",sans-serif;font-size:52px;font-weight:900;color:#ff6b6b}.cb2 span{font-size:18px;line-height:1.4;color:#c9d1e3}
+.ciip .ot b{font-size:22px;color:#fff;margin-right:4px}
+</style></head><body><div class="page">
+<div class="kicker"><span>SINGAPORE</span><i></i><span>24 OCT &ndash; 27 DEC 2026</span><em></em></div>
+<h1 class="h1b"><span class="r">WHO WAS HIT,</span> BY SECTOR</h1>
+<p class="lede">All 42 organisations, grouped into 9 sectors on a map of Singapore. Retail, healthcare and financial services account for 25 of them. Dot colour shows incident status; the tag shows organisation type.</p>
+<div class="mapwrap"><svg class="isl" viewBox="0 0 1304 666" width="1304" height="666"><defs><filter id="gl" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="14"/></filter></defs><path d="M1149.1,212.0 C1164.1,215.0 1215.7,224.1 1239.4,230.2 C1263.1,236.3 1280.3,241.3 1291.1,248.4 C1301.9,255.5 1308.3,257.5 1304.0,272.6 C1299.7,287.7 1282.5,316.0 1265.3,339.2 C1248.1,362.4 1224.4,389.7 1200.7,411.9 C1177.0,434.1 1149.0,458.4 1123.2,472.5 C1097.4,486.6 1073.8,491.6 1045.8,496.7 C1017.8,501.8 981.2,496.7 955.4,502.8 C929.6,508.9 923.2,513.9 890.9,533.1 C858.6,552.3 785.4,600.8 761.7,617.9 C738.0,635.0 753.1,631.0 748.8,636.0 C744.5,641.0 742.3,645.1 735.9,648.1 C729.5,651.1 720.9,651.2 710.1,654.2 C699.4,657.2 692.9,665.3 671.4,666.3 C649.9,667.3 602.5,663.3 581.0,660.3 C559.5,657.3 553.1,653.1 542.3,648.1 C531.5,643.1 525.0,641.1 516.4,630.0 C507.8,618.9 507.8,595.6 490.6,581.5 C473.4,567.4 441.1,554.3 413.1,545.2 C385.1,536.1 350.8,532.0 322.8,527.0 C294.8,522.0 284.0,515.9 245.3,514.9 C206.6,513.9 127.0,522.9 90.4,520.9 C53.8,518.9 40.9,513.9 25.8,502.8 C10.7,491.7 2.1,471.5 0.0,454.3 C-2.1,437.1 -8.6,434.1 12.9,399.8 C34.4,365.5 107.6,284.8 129.1,248.4 C150.6,212.1 137.7,199.9 142.0,181.7 C146.3,163.5 146.3,152.4 154.9,139.3 C163.5,126.2 178.6,114.1 193.7,103.0 C208.8,91.9 230.2,78.8 245.3,72.7 C260.4,66.6 264.6,65.6 284.0,66.6 C303.4,67.6 335.7,78.7 361.5,78.7 C387.3,78.7 408.9,76.7 439.0,66.6 C469.1,56.5 516.5,29.3 542.3,18.2 C568.1,7.1 570.2,2.0 593.9,0.0 C617.6,-2.0 654.2,0.0 684.3,6.1 C714.4,12.1 714.5,8.0 774.7,36.3 C835.0,64.6 983.4,146.4 1045.8,175.7 C1108.2,205.0 1131.9,205.9 1149.1,212.0 C1166.3,218.1 1134.0,209.0 1149.1,212.0Z" fill="#2d63d6" opacity=".35" filter="url(#gl)"/><path d="M1149.1,212.0 C1164.1,215.0 1215.7,224.1 1239.4,230.2 C1263.1,236.3 1280.3,241.3 1291.1,248.4 C1301.9,255.5 1308.3,257.5 1304.0,272.6 C1299.7,287.7 1282.5,316.0 1265.3,339.2 C1248.1,362.4 1224.4,389.7 1200.7,411.9 C1177.0,434.1 1149.0,458.4 1123.2,472.5 C1097.4,486.6 1073.8,491.6 1045.8,496.7 C1017.8,501.8 981.2,496.7 955.4,502.8 C929.6,508.9 923.2,513.9 890.9,533.1 C858.6,552.3 785.4,600.8 761.7,617.9 C738.0,635.0 753.1,631.0 748.8,636.0 C744.5,641.0 742.3,645.1 735.9,648.1 C729.5,651.1 720.9,651.2 710.1,654.2 C699.4,657.2 692.9,665.3 671.4,666.3 C649.9,667.3 602.5,663.3 581.0,660.3 C559.5,657.3 553.1,653.1 542.3,648.1 C531.5,643.1 525.0,641.1 516.4,630.0 C507.8,618.9 507.8,595.6 490.6,581.5 C473.4,567.4 441.1,554.3 413.1,545.2 C385.1,536.1 350.8,532.0 322.8,527.0 C294.8,522.0 284.0,515.9 245.3,514.9 C206.6,513.9 127.0,522.9 90.4,520.9 C53.8,518.9 40.9,513.9 25.8,502.8 C10.7,491.7 2.1,471.5 0.0,454.3 C-2.1,437.1 -8.6,434.1 12.9,399.8 C34.4,365.5 107.6,284.8 129.1,248.4 C150.6,212.1 137.7,199.9 142.0,181.7 C146.3,163.5 146.3,152.4 154.9,139.3 C163.5,126.2 178.6,114.1 193.7,103.0 C208.8,91.9 230.2,78.8 245.3,72.7 C260.4,66.6 264.6,65.6 284.0,66.6 C303.4,67.6 335.7,78.7 361.5,78.7 C387.3,78.7 408.9,76.7 439.0,66.6 C469.1,56.5 516.5,29.3 542.3,18.2 C568.1,7.1 570.2,2.0 593.9,0.0 C617.6,-2.0 654.2,0.0 684.3,6.1 C714.4,12.1 714.5,8.0 774.7,36.3 C835.0,64.6 983.4,146.4 1045.8,175.7 C1108.2,205.0 1131.9,205.9 1149.1,212.0 C1166.3,218.1 1134.0,209.0 1149.1,212.0Z" fill="#0e1937" stroke="#4d8dff" stroke-width="2.5"/></svg>
+<div class="zone" style="left:195px;top:120px;width:664px;height:92px;--zc:#ff5d82"><div class="zh"><span>Healthcare &amp; care</span><b>8</b></div><div class="zg" style="grid-template-columns:160px 160px 160px 160px"><div class="chip"><i class="sd red"></i><span>NHG Health</span><em class="tt tP">P</em><b class=cii>&#9670;</b></div><div class="chip"><i class="sd red"></i><span>Alliance Medinet</span><em class="tt tS">S</em></div><div class="chip"><i class="sd yel"></i><span>Fullerton Health</span><em class="tt tL">L</em></div><div class="chip"><i class="sd yel"></i><span>Doctor Anywhere</span><em class="tt tSU">SU</em></div><div class="chip"><i class="sd red"></i><span>Minmed</span><em class="tt tS">S</em></div><div class="chip"><i class="sd yel"></i><span>AIC</span><em class="tt tP">P</em></div><div class="chip"><i class="sd red"></i><span>Dementia SG</span><em class="tt tNP">NP</em></div><div class="chip"><i class="sd blu"></i><span>Mount Alvernia</span><em class="tt tNP">NP</em></div></div></div><div class="zone" style="left:150px;top:222px;width:664px;height:92px;--zc:#6fd04f"><div class="zh"><span>Financial services</span><b>8</b></div><div class="zg" style="grid-template-columns:160px 160px 160px 160px"><div class="chip"><i class="sd yel"></i><span>UOB-Kay Hian</span><em class="tt tL">L</em><b class=cii>&#9670;</b></div><div class="chip"><i class="sd yel"></i><span>Azalea</span><em class="tt tL">L</em></div><div class="chip"><i class="sd yel"></i><span>Moneysmart</span><em class="tt tSU">SU</em></div><div class="chip"><i class="sd yel"></i><span>Seedly</span><em class="tt tSU">SU</em></div><div class="chip"><i class="sd blu"></i><span>Nium (Instarem)</span><em class="tt tSU">SU</em></div><div class="chip"><i class="sd blu"></i><span>iChange</span><em class="tt tS">S</em></div><div class="chip"><i class="sd blu"></i><span>MoneyMax</span><em class="tt tL">L</em></div><div class="chip"><i class="sd yel"></i><span>Aspial Lifestyle</span><em class="tt tL">L</em></div></div></div><div class="zone" style="left:830px;top:222px;width:344px;height:92px;--zc:#b07cff"><div class="zh"><span>Telcos &amp; media</span><b>4</b></div><div class="zg" style="grid-template-columns:160px 160px"><div class="chip"><i class="sd yel"></i><span>M1</span><em class="tt tL">L</em><b class=cii>&#9670;</b></div><div class="chip"><i class="sd yel"></i><span>MyRepublic</span><em class="tt tL">L</em><b class=cii>&#9670;</b></div><div class="chip"><i class="sd yel"></i><span>Zero1</span><em class="tt tS">S</em></div><div class="chip"><i class="sd yel"></i><span>SPH Media</span><em class="tt tL">L</em><b class=cii>&#9670;</b></div></div></div><div class="zone" style="left:82px;top:324px;width:504px;height:117px;--zc:#ff9a3d"><div class="zh"><span>Retail, F&amp;B &amp; brands</span><b>9</b></div><div class="zg" style="grid-template-columns:172px 136px 172px"><div class="chip"><i class="sd yel"></i><span>Our Second Nature</span><em class="tt tS">S</em></div><div class="chip"><i class="sd blu"></i><span>Koufu</span><em class="tt tL">L</em></div><div class="chip"><i class="sd yel"></i><span>Swee Lee</span><em class="tt tS">S</em></div><div class="chip"><i class="sd yel"></i><span>Robinsons</span><em class="tt tL">L</em></div><div class="chip"><i class="sd red"></i><span>Drinkies.sg</span><em class="tt tL">L</em></div><div class="chip"><i class="sd yel"></i><span>Beyond The Vines</span><em class="tt tS">S</em></div><div class="chip"><i class="sd red"></i><span>Angra Wine</span><em class="tt tS">S</em></div><div class="chip"><i class="sd yel"></i><span>IKEA</span><em class="tt tL">L</em></div><div class="chip"><i class="sd yel"></i><span>Rolex</span><em class="tt tL">L</em></div></div></div><div class="zone" style="left:600px;top:324px;width:338px;height:92px;--zc:#5c9dff"><div class="zh"><span>Aviation &amp; transport</span><b>4</b></div><div class="zg" style="grid-template-columns:164px 150px"><div class="chip"><i class="sd yel"></i><span>SIA</span><em class="tt tL">L</em><b class=cii>&#9670;</b></div><div class="chip"><i class="sd red"></i><span>SATS</span><em class="tt tL">L</em><b class=cii>&#9670;</b></div><div class="chip"><i class="sd yel"></i><span>Changi Airport</span><em class="tt tL">L</em><b class=cii>&#9670;</b></div><div class="chip"><i class="sd yel"></i><span>Parking.sg</span><em class="tt tP">P</em></div></div></div><div class="zone" style="left:950px;top:324px;width:208px;height:117px;--zc:#ff6fc0"><div class="zh"><span>Digital platforms</span><b>3</b></div><div class="zg" style="grid-template-columns:184px"><div class="chip"><i class="sd yel"></i><span>Atlas Kitchen</span><em class="tt tSU">SU</em></div><div class="chip"><i class="sd red"></i><span>Sgcarmart</span><em class="tt tSU">SU</em></div><div class="chip"><i class="sd red"></i><span>CapitaStar</span><em class="tt tL">L</em></div></div></div><div class="zone" style="left:305px;top:449px;width:504px;height:67px;--zc:#2fd6c3"><div class="zh"><span>Travel &amp; hospitality</span><b>3</b></div><div class="zg" style="grid-template-columns:160px 160px 160px"><div class="chip"><i class="sd red"></i><span>Assembly Place</span><em class="tt tS">S</em></div><div class="chip"><i class="sd yel"></i><span>Chan Brothers</span><em class="tt tL">L</em></div><div class="chip cnew"><i class="sd red"></i><span>Wego</span><em class="tt tSU">SU</em></div></div></div><div class="zone" style="left:520px;top:44px;width:208px;height:67px;--zc:#9aa6c4"><div class="zh"><span>Security services</span><b>1</b></div><div class="zg" style="grid-template-columns:184px"><div class="chip"><i class="sd yel"></i><span>Secura Group</span><em class="tt tS">S</em></div></div></div><div class="zone" style="left:550px;top:528px;width:208px;height:92px;--zc:#c3cbe0"><div class="zh"><span>Education &amp; NGOs</span><b>2</b></div><div class="zg" style="grid-template-columns:184px"><div class="chip"><i class="sd yel"></i><span>YMCA</span><em class="tt tNP">NP</em></div><div class="chip"><i class="sd yel"></i><span>JCU Singapore</span><em class="tt tL">L</em></div></div></div>
+<div class="mapnote">Zones group organisations by sector; they do not show where incidents happened.</div></div>
+<div class="mkey"><div><i class="sd red"></i>Confirmed unauthorised access</div><div><i class="sd yel"></i>Confirmed / exfiltrated data</div><div><i class="sd blu"></i>Still under investigation</div><div><b class="cii">&#9670;</b>In a CII sector</div><div><span class="cnew kx">Name</span>Added this update</div></div>
+<div class="p3g">
+<div class="panel"><div class="ph">BY ORGANISATION TYPE</div><div class="tb"><div class="tl"><em class="tt tL">L</em>Large enterprise / MNC</div><div class="bt"><div class="bar" style="width:100.0%"></div></div><div class="bv">19</div></div><div class="tb"><div class="tl"><em class="tt tS">S</em>SME</div><div class="bt"><div class="bar" style="width:52.63157894736842%"></div></div><div class="bv">10</div></div><div class="tb"><div class="tl"><em class="tt tSU">SU</em>Start-up</div><div class="bt"><div class="bar" style="width:36.84210526315789%"></div></div><div class="bv">7</div></div><div class="tb"><div class="tl"><em class="tt tP">P</em>Public sector</div><div class="bt"><div class="bar" style="width:15.789473684210526%"></div></div><div class="bv">3</div></div><div class="tb"><div class="tl"><em class="tt tNP">NP</em>Non-profit</div><div class="bt"><div class="bar" style="width:15.789473684210526%"></div></div><div class="bv">3</div></div><p class="note">SME: annual revenue up to S$100M or up to 200 staff (Enterprise Singapore). Size is estimated where not published: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers and JCU Singapore.</p></div>
+<div class="panel ciip"><div class="ph">CRITICAL INFORMATION INFRASTRUCTURE</div><div class="cb2"><b>8</b><span>organisations operate in CII sectors: aviation, healthcare, telecoms, media, and banking &amp; finance.</span></div><p>NHG Health, UOB-Kay Hian, M1, MyRepublic, SPH Media, SIA, SATS, Changi Airport.</p><p class="ot"><b>0</b> reported any operational technology (OT) impact. Every one of these incidents hit IT systems such as booking platforms, CRM and customer databases.</p><p class="note">Sector only. Which organisations are formally designated as CII owners is not public.</p></div>
+</div>
+<p class="foot">Based on public disclosures as at 27 Dec 2026, 1.30pm SGT. Sector and organisation-type tags are this tracker's own classification from public information. Island outline: Natural Earth (public domain).</p>
+<div class="pn"><b>3 / 3</b></div>
+</div></body></html>

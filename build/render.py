@@ -9,7 +9,7 @@ parts = []
 with sync_playwright() as p:
     b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
     pg = b.new_page(viewport={"width": 1440, "height": 900})
-    for n in ("p1", "p2"):
+    for n in ("p1", "p2", "p3"):
         pg.goto((D / f"{n}.html").as_uri())
         pg.wait_for_timeout(300)
         h = pg.evaluate("document.querySelector('.page').getBoundingClientRect().height")

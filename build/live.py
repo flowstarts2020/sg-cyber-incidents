@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Combine p1.html and p2.html (made by gen.py) into one live web page: live.html.
+"""Combine p1.html, p2.html and p3.html (made by gen.py) into one live web page: live.html.
 Scales the fixed 1440px design to fit any screen width."""
 import pathlib, re, datetime
 
@@ -30,6 +30,8 @@ html,body{{margin:0;background:#070b18;overflow-x:hidden}}
 {body("p1")}
 <div class="gap"></div>
 {body("p2")}
+<div class="gap"></div>
+{body("p3")}
 </div>
 <script>
 {{

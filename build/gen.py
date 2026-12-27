@@ -151,7 +151,7 @@ p1 = f'''
 <div class="sh"><h3>DECEMBER</h3><span class="badge">29 incidents</span><em></em></div>
 <div class="grid">{''.join(card(c) for c in DEC)}</div>
 {LEGEND}{FOOT}
-<div class="pn"><b>1 / 2</b> &middot; Continued: largest counts and October&ndash;November incidents &rarr;</div>
+<div class="pn"><b>1 / 3</b> &middot; Continued: largest counts and October&ndash;November incidents &rarr;</div>
 '''
 
 p2 = f'''
@@ -168,9 +168,119 @@ p2 = f'''
 <div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Changes on 27 Dec</div><div class="rs">Since the 26 Dec, 1pm SGT edition</div><p>Added Wego (disclosed 27 Dec): a hotel booking system flaw exploited on 22 Dec exposed booking records incl. names, contacts, nationality and last four card digits; no count given. Now 42 organisations. No status changes; Mount Alvernia Hospital still under investigation.</p></div></div>
 </div>
 {LEGEND}{FOOT}
-<div class="pn"><b>2 / 2</b></div>
+<div class="pn"><b>2 / 3</b> &middot; Continued: who was hit, by sector &rarr;</div>
+'''
+
+# ---------- Page 3: sector map ----------
+# Every organisation on pages 1-2 must be classified here (the build fails otherwise).
+# full name (as in DEC / OCTNOV): (sector, short label, org type, in a CII sector)
+# Org types: L = large enterprise / MNC, S = SME, SU = start-up, P = public sector, NP = non-profit
+ORGS = {
+ "NHG Health":("hc","NHG Health","P",1), "Alliance Medinet":("hc","Alliance Medinet","S",0),
+ "Fullerton Health":("hc","Fullerton Health","L",0), "Doctor Anywhere":("hc","Doctor Anywhere","SU",0),
+ "Minmed Group":("hc","Minmed","S",0), "Agency for Integrated Care":("hc","AIC","P",0),
+ "Dementia Singapore":("hc","Dementia SG","NP",0), "Mount Alvernia Hospital":("hc","Mount Alvernia","NP",0),
+ "UOB-Kay Hian":("fsi","UOB-Kay Hian","L",1), "Azalea Investment Mgmt":("fsi","Azalea","L",0),
+ "Moneysmart":("fsi","Moneysmart","SU",0), "Seedly":("fsi","Seedly","SU",0),
+ "Nium (Instarem)":("fsi","Nium (Instarem)","SU",0), "iChange (Intraco)":("fsi","iChange","S",0),
+ "MoneyMax":("fsi","MoneyMax","L",0), "Aspial Lifestyle":("fsi","Aspial Lifestyle","L",0),
+ "M1":("tel","M1","L",1), "MyRepublic":("tel","MyRepublic","L",1), "Zero1":("tel","Zero1","S",0), "SPH Media":("tel","SPH Media","L",1),
+ "Our Second Nature":("ret","Our Second Nature","S",0), "Koufu (EAT app)":("ret","Koufu","L",0),
+ "Swee Lee":("ret","Swee Lee","S",0), "Robinsons":("ret","Robinsons","L",0), "Drinkies.sg":("ret","Drinkies.sg","L",0),
+ "Beyond The Vines":("ret","Beyond The Vines","S",0), "Angra Wine &amp; Spirit":("ret","Angra Wine","S",0),
+ "IKEA Singapore":("ret","IKEA","L",0), "Rolex Singapore":("ret","Rolex","L",0),
+ "Singapore Airlines":("avi","SIA","L",1), "SATS":("avi","SATS","L",1),
+ "Changi Airport Group":("avi","Changi Airport","L",1), "Parking.sg":("avi","Parking.sg","P",0),
+ "Atlas Kitchen":("dig","Atlas Kitchen","SU",0), "Sgcarmart / MyCarForum":("dig","Sgcarmart","SU",0),
+ "CapitaStar (CapitaLand)":("dig","CapitaStar","L",0),
+ "The Assembly Place":("trv","Assembly Place","S",0), "Chan Brothers":("trv","Chan Brothers","L",0), "Wego":("trv","Wego","SU",0),
+ "Secura Group":("corp","Secura Group","S",0),
+ "YMCA":("edu","YMCA","NP",0), "James Cook University":("edu","JCU Singapore","L",0),
+}
+# key: (label, short name for the lede, colour, x, y, column widths) - x/y are positions on the 1304 x 666 island
+ZONES = {
+ "hc":("Healthcare &amp; care","healthcare","#ff5d82",195,120,[160,160,160,160]),
+ "fsi":("Financial services","financial services","#6fd04f",150,222,[160,160,160,160]),
+ "tel":("Telcos &amp; media","telcos and media","#b07cff",830,222,[160,160]),
+ "ret":("Retail, F&amp;B &amp; brands","retail","#ff9a3d",82,324,[172,136,172]),
+ "avi":("Aviation &amp; transport","aviation and transport","#5c9dff",600,324,[164,150]),
+ "dig":("Digital platforms","digital platforms","#ff6fc0",950,324,[184]),
+ "trv":("Travel &amp; hospitality","travel","#2fd6c3",305,449,[160,160,160]),
+ "corp":("Security services","security services","#9aa6c4",520,44,[184]),
+ "edu":("Education &amp; NGOs","education and NGOs","#c3cbe0",550,528,[184]),
+}
+TYPES = [("L","Large enterprise / MNC"),("S","SME"),("SU","Start-up"),("P","Public sector"),("NP","Non-profit")]
+ESTIMATED = "Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers and JCU Singapore"
+
+import json, re
+STATUS = {c[0]:(c[7], c[9]) for c in DEC}
+STATUS.update({r[1]:(r[3], 0) for r in OCTNOV})
+missing = set(STATUS) - set(ORGS); extra = set(ORGS) - set(STATUS)
+assert not missing and not extra, ("classify on page 3", missing, extra)
+
+COLW, ROWH, HEAD, PAD = 160, 25, 30, 12
+def zone_html(k):
+    label, _, col, x, y, colw = ZONES[k]; ncol = len(colw)
+    items = [(n,)+v for n,v in ORGS.items() if v[0]==k]
+    nrow = -(-len(items)//ncol)
+    w, h = PAD*2 + sum(colw), HEAD + nrow*ROWH + PAD
+    chips = []
+    for n,_,short,t,cii in items:
+        st, new = STATUS[n]
+        chips.append(f'<div class="chip{" cnew" if new else ""}"><i class="sd {st}"></i><span>{short}</span><em class="tt t{t}">{t}</em>{"<b class=cii>&#9670;</b>" if cii else ""}</div>')
+    return (x, y, w, h), f'<div class="zone" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;--zc:{col}"><div class="zh"><span>{label}</span><b>{len(items)}</b></div><div class="zg" style="grid-template-columns:{' '.join(f'{c}px' for c in colw)}">{"".join(chips)}</div></div>'
+
+OUTL = json.loads((OUT/"sg_outline.json").read_text())
+def smooth(pts):
+    n=len(pts); d=f"M{pts[0][0]},{pts[0][1]}"
+    for i in range(n):
+        p0,p1,p2,p3=pts[i-1],pts[i],pts[(i+1)%n],pts[(i+2)%n]
+        c1=(p1[0]+(p2[0]-p0[0])/6, p1[1]+(p2[1]-p0[1])/6); c2=(p2[0]-(p3[0]-p1[0])/6, p2[1]-(p3[1]-p1[1])/6)
+        d+=f" C{c1[0]:.1f},{c1[1]:.1f} {c2[0]:.1f},{c2[1]:.1f} {p2[0]},{p2[1]}"
+    return d+"Z"
+def inside(x,y,P=OUTL["pts"]):
+    c=False
+    for i in range(len(P)):
+        (x1,y1),(x2,y2)=P[i-1],P[i]
+        if (y1>y)!=(y2>y) and x < x1+(y-y1)*(x2-x1)/(y2-y1): c=not c
+    return c
+boxes, zhtml = [], []
+for k in ZONES:
+    b, h = zone_html(k); boxes.append((k,b)); zhtml.append(h)
+for k,(x,y,w,h) in boxes:   # layout check: zones stay on the island and don't overlap
+    for cx,cy in ((x,y),(x+w,y),(x,y+h),(x+w,y+h)):
+        assert inside(cx,cy), ("zone off island", k, cx, cy)
+for i,(k1,a) in enumerate(boxes):
+    for k2,b in boxes[i+1:]:
+        assert a[0]+a[2]<=b[0] or b[0]+b[2]<=a[0] or a[1]+a[3]<=b[1] or b[1]+b[3]<=a[1], ("zones overlap",k1,k2)
+
+tcount = {t:sum(1 for v in ORGS.values() if v[2]==t) for t,_ in TYPES}
+ciis = [v[1] for v in ORGS.values() if v[3]]
+mx = max(tcount.values())
+tbars = "".join(f'<div class="tb"><div class="tl"><em class="tt t{t}">{t}</em>{lab}</div><div class="bt"><div class="bar" style="width:{tcount[t]/mx*100}%"></div></div><div class="bv">{tcount[t]}</div></div>' for t,lab in TYPES)
+nsec = len(ZONES)
+big3 = sorted(ZONES, key=lambda k: -sum(1 for v in ORGS.values() if v[0]==k))[:3]
+big3n = sum(1 for v in ORGS.values() if v[0] in big3)
+ASAT = re.search(r"as at (.+? SGT)", FOOT).group(1)
+KICK = re.search(r'<div class="kicker">.*?</div>', p1, re.S).group(0)
+
+p3 = f'''
+{KICK}
+<h1 class="h1b"><span class="r">WHO WAS HIT,</span> BY SECTOR</h1>
+<p class="lede">All {len(ORGS)} organisations, grouped into {nsec} sectors on a map of Singapore. {ZONES[big3[0]][1].capitalize()}, {ZONES[big3[1]][1]} and {ZONES[big3[2]][1]} account for {big3n} of them. Dot colour shows incident status; the tag shows organisation type.</p>
+<div class="mapwrap"><svg class="isl" viewBox="0 0 {OUTL["w"]} {OUTL["h"]}" width="{OUTL["w"]}" height="{OUTL["h"]}"><defs><filter id="gl" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="14"/></filter></defs><path d="{smooth(OUTL["pts"])}" fill="#2d63d6" opacity=".35" filter="url(#gl)"/><path d="{smooth(OUTL["pts"])}" fill="#0e1937" stroke="#4d8dff" stroke-width="2.5"/></svg>
+{"".join(zhtml)}
+<div class="mapnote">Zones group organisations by sector; they do not show where incidents happened.</div></div>
+<div class="mkey"><div><i class="sd red"></i>Confirmed unauthorised access</div><div><i class="sd yel"></i>Confirmed / exfiltrated data</div><div><i class="sd blu"></i>Still under investigation</div><div><b class="cii">&#9670;</b>In a CII sector</div><div><span class="cnew kx">Name</span>Added this update</div></div>
+<div class="p3g">
+<div class="panel"><div class="ph">BY ORGANISATION TYPE</div>{tbars}<p class="note">SME: annual revenue up to S$100M or up to 200 staff (Enterprise Singapore). Size is estimated where not published: {ESTIMATED}.</p></div>
+<div class="panel ciip"><div class="ph">CRITICAL INFORMATION INFRASTRUCTURE</div><div class="cb2"><b>{len(ciis)}</b><span>organisations operate in CII sectors: aviation, healthcare, telecoms, media, and banking &amp; finance.</span></div><p>{", ".join(ciis)}.</p><p class="ot"><b>0</b> reported any operational technology (OT) impact. Every one of these incidents hit IT systems such as booking platforms, CRM and customer databases.</p><p class="note">Sector only. Which organisations are formally designated as CII owners is not public.</p></div>
+</div>
+<p class="foot">Based on public disclosures as at {ASAT}. Sector and organisation-type tags are this tracker's own classification from public information. Island outline: Natural Earth (public domain).</p>
+<div class="pn"><b>3 / 3</b></div>
 '''
 
 (OUT/"p1.html").write_text(page(p1))
 (OUT/"p2.html").write_text(page(p2))
+(OUT/"p3.html").write_text(page(p3))
 print("total K", total)
