@@ -71,7 +71,7 @@ DEC = [
  ("CapitaStar (CapitaLand)","Mall &amp; workspace rewards app","22 DEC","g-teal","star",None,None,"red","Unauthorised app access found 20 Dec; app taken offline 21 Dec, members emailed 22 Dec. Names, emails and mobile numbers accessed; eCapitaVouchers redeemed from some accounts, balances being restored. No card data or credentials affected.",0,0),
  ("NHG Health","Public healthcare cluster (with Synapxe)","24 DEC","g-pink","health","~1.1M","people","red","CRM system accessed on three occasions in Aug&ndash;Sep via an Internet-facing feedback survey app; found 22 Dec. Names, contact details, NRIC, age and chronic disease admin codes. No medical records, card or bank data; no evidence of download so far.",0,0),
  ("Mount Alvernia Hospital","Private hospital","26 DEC","g-pink","health",None,None,"blu","Said in a Facebook post on 26 Dec that it is managing an IT security incident and investigating. No details yet on the nature of the incident, data affected or patient services.",0,0),
- ("Wego","Travel booking platform (hotel bookings)","27 DEC","g-blue","case",None,None,"red","Emailed customers that a flaw in its hotel booking system was exploited on 22 Dec to view booking records: contact and guest names, emails, phones, nationality, hotel and stay dates and last four card digits. Flaw fixed; no passwords or full card numbers.",1,0),
+ ("Wego","Travel booking platform (hotel bookings)","27 DEC","g-blue","case",None,None,"red","Emailed customers that a flaw in its hotel booking system was exploited on 22 Dec to view booking records: contact and guest names, emails, phones, nationality, hotel and stay dates and last four card digits. Flaw fixed; no passwords or full card numbers.",0,0),
 ]
 
 def card(c):
@@ -91,6 +91,7 @@ def card(c):
 
 OCTNOV = [
  ("24 OCT","Alliance Medinet","110K","red","Healthcare (Alliance Healthcare)","Membership database: names, personal ID, contact and policy details potentially exposed."),
+ ("26 OCT","DCS Card Centre","22K","yel","Credit &amp; charge card issuer","Disclosed via PDPC undertaking. Card system APIs left exposed were exploited on 19 Feb: names, ID/passport numbers, contacts, birth dates; for some, income and full card numbers (no CVV).",1),
  ("03 NOV","Moneysmart",None,"yel","Personal finance portal","Internal IT systems breached; Singapore and Hong Kong customers' data impacted."),
  ("04 NOV","Singapore Airlines","46K","yel","Aviation","Third-party access to Amadeus platform exposed booking records; SIA's own systems not compromised."),
  ("06 NOV","Doctor Anywhere",None,"yel","Telemedicine","Unknown third party leaked customers' personal data; no clinical records affected."),
@@ -103,18 +104,20 @@ OCTNOV = [
  ("12 NOV","Agency for Integrated Care","4K+","yel","Aged care agency","Advance Care Planning system: data of public health and community care staff exposed."),
  ("13 NOV","Our Second Nature",None,"yel","Apparel retailer","Backend sales records system breached; customer data exposed, no card details."),
  ("21 NOV","YMCA","13K+","yel","Youth for Causes portal","Participants' names, dates of birth, contacts and schools affected."),
+ ("25 NOV","GMP Recruitment Services",None,"yel","Recruitment agency","Disclosed via PDPC undertaking. Ransomware encrypted, and likely exfiltrated, personal data on its server. Count not stated in public summary.",1),
 ]
 
 def row(r):
-    d, n, cnt, st, sec, desc = r
+    d, n, cnt, st, sec, desc = r[:6]; new = r[6] if len(r) > 6 else 0
     c = f' <span class="cnt {st}">{cnt}</span>' if cnt else ''
-    return f'<div class="row {st}"><div class="rd">{d}</div><div><div class="rn">{n}{c}</div><div class="rs">{sec}</div><p>{desc}</p></div></div>'
+    nb = ' <span class="new sm">NEW</span>' if new else ''
+    return f'<div class="row {st}"><div class="rd">{d}</div><div><div class="rn">{n}{c}{nb}</div><div class="rs">{sec}</div><p>{desc}</p></div></div>'
 
 BARS = [("Changi Airport Group",1700),("NHG Health",1100),("Atlas Kitchen",340),("Fullerton Health",140),("Alliance Medinet",110),
         ("UOB-Kay Hian",95),("Azalea Investment",87),("Chan Brothers",80),("Parking.sg",47.8),("Singapore Airlines",46),
-        ("Drinkies.sg",38),("YMCA",13),("Agency for Integrated Care",4),("Secura Group",1.506)]
+        ("Drinkies.sg",38),("DCS Card Centre",22.076),("YMCA",13),("Agency for Integrated Care",4),("Secura Group",1.506)]
 def fmt(k): return f"{k/1000:.1f}M" if k>=1000 else (f"{k:.1f}K" if k<10 and k!=int(k) else f"{round(k)}K")
-NEWB=set()
+NEWB={"DCS Card Centre"}
 def bars():
     out=[]
     for n,k in BARS:
@@ -130,7 +133,7 @@ assert 3800 < total < 3900, total
 LEGEND = f'''<div class="legend"><div><span class="dot red">!</span>Confirmed<br>unauthorised access</div>
 <div><span class="dot yel">!</span>Confirmed /<br>exfiltrated data</div><div><span class="dot blu">i</span>Still under investigation<br>data impact</div></div>'''
 
-FOOT = '''<p class="foot">Based on public disclosures as at 27 Dec 2026, 1.30pm SGT. Updated 27 Dec 2026: Wego (customer email on a hotel booking system flaw exploited on 22 Dec) added from AsiaOne's report of 27 Dec. 26 Dec: Mount Alvernia Hospital (Facebook statement of 26 Dec on an IT security incident under investigation) added from Straits Times, CNA and Mothership reports of 26 Dec. 25 Dec: no new disclosures; Standard Chartered (online banking suspended 5&ndash;6 Dec after &ldquo;unusual but limited activity&rdquo;) briefly added and then removed, as no breach or data exposure has been confirmed. 24 Dec: NHG Health (joint NHG Health and Synapxe statement of 24 Dec, with Health Minister Ong Ye Kung's Facebook post) added from CNA's live report of 24 Dec. 23 Dec, 9pm: Secura Group (SGX-listed; shareholder register leaked via former scrutineer Reliance Advisory Services, disclosed in its SGX announcement of 4 Dec) added from that filing as reported by TipRanks and the Star Labs SG Incident Monitor (disclosed 4 Dec; found late). 23 Dec, 4pm: CapitaStar (CapitaLand rewards app; members emailed 22 Dec, PDPC notified 22 Dec) added from Straits Times, CNA and Business Times reports of 23 Dec. 22 Dec: UOB-Kay Hian count raised to ~95,000 (from ~85,000) per its 22 Dec SGX filing; Nium (Instarem) entry corrected from its 18 Dec founder note. Rolex Singapore (customer email, 20 Dec) from Lianhe Zaobao and 8world/See Hua, with WatchPro on the wider Rolex breach. Earlier December additions (Parking.sg, Robinsons, Drinkies.sg, MyRepublic, MoneyMax, Beyond The Vines, Angra Wine &amp; Spirit, Nium (Instarem), Seedly, IKEA Singapore, Aspial Lifestyle) from Straits Times, Business Times, AsiaOne, CNA, OGP and SGX disclosures. Oct&ndash;Nov entries and most other December entries from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee (sources: Straits Times, CNA, AsiaOne, Business Times, Lianhe Zaobao, regulatory notices). Dates are disclosure dates, not intrusion dates. Figures are organisation-reported estimates; "not disclosed" means no public count stated. Parking.sg is a government-built app.</p>'''
+FOOT = '''<p class="foot">Based on public disclosures as at 27 Dec 2026, 9pm SGT. Updated 27 Dec 2026, 9pm: added late DCS Card Centre (disclosed 26 Oct; found late) and GMP Recruitment Services (disclosed 25 Nov; found late) from PDPC voluntary undertakings published on those dates, with MediaNama&rsquo;s report of 31 Oct for DCS details; leads from the cyberg7 and sgai.sg breach lists. 27 Dec, 1.30pm: Wego (customer email on a hotel booking system flaw exploited on 22 Dec) added from AsiaOne's report of 27 Dec. 26 Dec: Mount Alvernia Hospital (Facebook statement of 26 Dec on an IT security incident under investigation) added from Straits Times, CNA and Mothership reports of 26 Dec. 25 Dec: no new disclosures; Standard Chartered (online banking suspended 5&ndash;6 Dec after &ldquo;unusual but limited activity&rdquo;) briefly added and then removed, as no breach or data exposure has been confirmed. 24 Dec: NHG Health (joint NHG Health and Synapxe statement of 24 Dec, with Health Minister Ong Ye Kung's Facebook post) added from CNA's live report of 24 Dec. 23 Dec, 9pm: Secura Group (SGX-listed; shareholder register leaked via former scrutineer Reliance Advisory Services, disclosed in its SGX announcement of 4 Dec) added from that filing as reported by TipRanks and the Star Labs SG Incident Monitor (disclosed 4 Dec; found late). 23 Dec, 4pm: CapitaStar (CapitaLand rewards app; members emailed 22 Dec, PDPC notified 22 Dec) added from Straits Times, CNA and Business Times reports of 23 Dec. 22 Dec: UOB-Kay Hian count raised to ~95,000 (from ~85,000) per its 22 Dec SGX filing; Nium (Instarem) entry corrected from its 18 Dec founder note. Rolex Singapore (customer email, 20 Dec) from Lianhe Zaobao and 8world/See Hua, with WatchPro on the wider Rolex breach. Earlier December additions (Parking.sg, Robinsons, Drinkies.sg, MyRepublic, MoneyMax, Beyond The Vines, Angra Wine &amp; Spirit, Nium (Instarem), Seedly, IKEA Singapore, Aspial Lifestyle) from Straits Times, Business Times, AsiaOne, CNA, OGP and SGX disclosures. Oct&ndash;Nov entries and most other December entries from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee (sources: Straits Times, CNA, AsiaOne, Business Times, Lianhe Zaobao, regulatory notices). Dates are disclosure dates, not intrusion dates. Figures are organisation-reported estimates; "not disclosed" means no public count stated. Parking.sg is a government-built app.</p>'''
 
 CSS = (OUT/"style.css").read_text()
 
@@ -139,12 +142,12 @@ def page(body):
 
 p1 = f'''
 <div class="kicker"><span>SINGAPORE</span><i></i><span>24 OCT &ndash; 27 DEC 2026</span><em></em></div>
-<h1><span class="r">42 ORGANISATIONS.</span><br>3.8M+ RECORDS.</h1>
+<h1><span class="r">44 ORGANISATIONS.</span><br>3.8M+ RECORDS.</h1>
 <h2>Two months of disclosed cyber incidents in Singapore.</h2>
-<p class="lede">Healthcare, finance and fintech, telcos, aviation, retail, consumer apps and a government app all reported breaches. Changi Airport Group's 1.7 million passenger records and NHG Health's 1.1 million patients and residents make up nearly three-quarters of everything quantified.</p>
+<p class="lede">Healthcare, finance and fintech, a card issuer, a recruitment agency, telcos, aviation, retail, consumer apps and a government app all reported breaches. Changi Airport Group's 1.7 million passenger records and NHG Health's 1.1 million patients and residents make up nearly three-quarters of everything quantified.</p>
 <div class="stats">
- <div class="stat"><b>42</b><span>organisations disclosed incidents</span></div>
- <div class="stat"><b>3.8M+</b><span>records across the 14 disclosures that gave a count</span></div>
+ <div class="stat"><b>44</b><span>organisations disclosed incidents</span></div>
+ <div class="stat"><b>3.8M+</b><span>records across the 15 disclosures that gave a count</span></div>
  <div class="stat"><b>8</b><span>healthcare &amp; care organisations hit: six in Oct&ndash;Nov, then NHG Health (24 Dec) and Mount Alvernia (26 Dec)</span></div>
  <div class="stat"><b>9</b><span>traced to third-party providers (SIA, SATS, Koufu, Secura, Swee Lee, Chan Brothers, and Robinsons, Beyond The Vines and IKEA via Yotpo)</span></div>
 </div>
@@ -157,15 +160,15 @@ p1 = f'''
 p2 = f'''
 <div class="kicker"><span>SINGAPORE</span><i></i><span>24 OCT &ndash; 27 DEC 2026</span><em></em></div>
 <h1 class="h1b"><span class="r">THE SCALE &amp;</span> THE BUILD-UP</h1>
-<p class="lede">How the counts compare, and the 13 incidents that came before December.</p>
+<p class="lede">How the counts compare, and the 15 incidents that came before December.</p>
 <div class="sh"><h3>LARGEST DISCLOSED COUNTS</h3><em></em></div>
 <div class="panel">{bars()}<p class="note">Organisation-reported counts on a linear scale. Records are not unique individuals; one person may appear in several breaches.</p></div>
 <div class="pattern"><div><div class="pk">DECEMBER PATTERN</div><div class="pb">11 of 29</div></div>
 <div><h4>December disclosures involved NRIC, passport or other identity numbers.</h4>
 <p>Changi, Azalea, UOB-Kay Hian, Zero1, Secura Group (shareholder ID numbers), James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (partial NRIC), Rolex Singapore (partial ID numbers) and NHG Health. Identity data can't be reset like a password, so expect it to resurface in scams.</p></div></div>
-<div class="sh"><h3>OCTOBER &ndash; NOVEMBER</h3><span class="badge">13 incidents</span><em></em></div>
+<div class="sh"><h3>OCTOBER &ndash; NOVEMBER</h3><span class="badge">15 incidents</span><em></em></div>
 <div class="rows">{''.join(row(r) for r in OCTNOV)}
-<div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Changes on 27 Dec</div><div class="rs">Since the 26 Dec, 1pm SGT edition</div><p>Added Wego (disclosed 27 Dec): a hotel booking system flaw exploited on 22 Dec exposed booking records incl. names, contacts, nationality and last four card digits; no count given. Now 42 organisations. No status changes; Mount Alvernia Hospital still under investigation.</p></div></div>
+<div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Changes on 27 Dec, 9pm</div><div class="rs">Since the 27 Dec, 1.30pm SGT edition</div><p>Added late: DCS Card Centre (disclosed 26 Oct; found late), ~22,000 people per PDPC undertaking, and GMP Recruitment Services (disclosed 25 Nov; found late), ransomware per PDPC undertaking. Both incidents took place months before these disclosures. Now 44 organisations. No status changes; Mount Alvernia Hospital still under investigation.</p></div></div>
 </div>
 {LEGEND}{FOOT}
 <div class="pn"><b>2 / 3</b> &middot; Continued: who was hit, by sector &rarr;</div>
@@ -184,6 +187,7 @@ ORGS = {
  "Moneysmart":("fsi","Moneysmart","SU",0), "Seedly":("fsi","Seedly","SU",0),
  "Nium (Instarem)":("fsi","Nium (Instarem)","SU",0), "iChange (Intraco)":("fsi","iChange","S",0),
  "MoneyMax":("fsi","MoneyMax","L",0), "Aspial Lifestyle":("fsi","Aspial Lifestyle","L",0),
+ "DCS Card Centre":("fsi","DCS Card Centre","S",0),
  "M1":("tel","M1","L",1), "MyRepublic":("tel","MyRepublic","L",1), "Zero1":("tel","Zero1","S",0), "SPH Media":("tel","SPH Media","L",1),
  "Our Second Nature":("ret","Our Second Nature","S",0), "Koufu (EAT app)":("ret","Koufu","L",0),
  "Swee Lee":("ret","Swee Lee","S",0), "Robinsons":("ret","Robinsons","L",0), "Drinkies.sg":("ret","Drinkies.sg","L",0),
@@ -194,7 +198,7 @@ ORGS = {
  "Atlas Kitchen":("dig","Atlas Kitchen","SU",0), "Sgcarmart / MyCarForum":("dig","Sgcarmart","SU",0),
  "CapitaStar (CapitaLand)":("dig","CapitaStar","L",0),
  "The Assembly Place":("trv","Assembly Place","S",0), "Chan Brothers":("trv","Chan Brothers","L",0), "Wego":("trv","Wego","SU",0),
- "Secura Group":("corp","Secura Group","S",0),
+ "Secura Group":("corp","Secura Group","S",0), "GMP Recruitment Services":("corp","GMP Recruitment","S",0),
  "YMCA":("edu","YMCA","NP",0), "James Cook University":("edu","JCU Singapore","L",0),
 }
 # key: (label, short name for the lede, colour, x, y, column widths) - x/y are pixel positions on the 1440px-wide map (see sg_outline.json)
@@ -204,17 +208,17 @@ ZONES = {
  "fsi":("Financial services","financial services","#7ad65a",170,299,[150,100,130,146]),
  "tel":("Telcos &amp; media","telcos and media","#b48bff",756,299,[80,134]),
  "edu":("Education &amp; NGOs","education and NGOs","#c9d1e6",1014,299,[160]),
- "ret":("Retail, F&amp;B &amp; brands","retail","#ffa04d",108,393,[170,112,100,112,118]),
+ "ret":("Retail, F&amp;B &amp; brands","retail","#ffa04d",108,408,[170,112,100,112,118]),
  "avi":("Aviation &amp; transport","aviation and transport","#6aa6ff",788,393,[154,116]),
- "corp":("Security services","security services","#a3aecb",1102,393,[160]),
- "trv":("Travel &amp; hospitality","travel","#3fdcc9",500,486,[140,136,84]),
+ "corp":("Business services","business services","#a3aecb",1102,393,[160]),
+ "trv":("Travel &amp; hospitality","travel","#3fdcc9",500,500,[140,136,84]),
 }
 TYPES = [("L","Large enterprise / MNC"),("S","SME"),("SU","Start-up"),("P","Public sector"),("NP","Non-profit")]
-ESTIMATED = "Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers and JCU Singapore"
+ESTIMATED = "Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre and GMP Recruitment"
 
 import json, re
 STATUS = {c[0]:(c[7], c[9]) for c in DEC}
-STATUS.update({r[1]:(r[3], 0) for r in OCTNOV})
+STATUS.update({r[1]:(r[3], r[6] if len(r) > 6 else 0) for r in OCTNOV})
 missing = set(STATUS) - set(ORGS); extra = set(ORGS) - set(STATUS)
 assert not missing and not extra, ("classify on page 3", missing, extra)
 

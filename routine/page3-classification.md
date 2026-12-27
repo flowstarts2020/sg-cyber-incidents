@@ -18,7 +18,7 @@ Sector (what the organisation does) and organisation type (how big it is, or who
 | `dig` | Digital platforms | Online marketplaces, apps and software platforms whose main business is the platform itself |
 | `trv` | Travel & hospitality | Travel agencies, booking sites, hotels, hostels and co-living |
 | `edu` | Education & NGOs | Schools, universities, youth and community organisations |
-| `corp` | Security services | Security and other business services firms |
+| `corp` | Business services | Security, recruitment and other business services firms |
 
 Decide by the business the incident hit, not the parent group. Example: Drinkies.sg sits in retail, though Asia Pacific Breweries owns it. Add a new sector only when none of these fits, and say so in the update.
 
@@ -42,7 +42,7 @@ Flag an organisation (`1`) only when it is a major operator in one of Singapore'
 
 Keep labels to about 16 characters; column widths are set per zone in `ZONES`, so widen a column if a label is cut off. Drop "Singapore" where the context makes it obvious (SIA, IKEA, Rolex) and use common short names (AIC, JCU Singapore).
 
-## Current classification (42 organisations)
+## Current classification (44 organisations)
 
 | Organisation | Sector | Key | Label | Type | CII sector |
 |---|---|---|---|---|---|
@@ -62,6 +62,7 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | iChange (Intraco) | Financial services | `fsi` | iChange | SME (`S`) (estimated) |  |
 | MoneyMax | Financial services | `fsi` | MoneyMax | Large enterprise / MNC (`L`) |  |
 | Aspial Lifestyle | Financial services | `fsi` | Aspial Lifestyle | Large enterprise / MNC (`L`) |  |
+| DCS Card Centre | Financial services | `fsi` | DCS Card Centre | SME (`S`) (estimated) |  |
 | M1 | Telcos & media | `tel` | M1 | Large enterprise / MNC (`L`) | Yes |
 | MyRepublic | Telcos & media | `tel` | MyRepublic | Large enterprise / MNC (`L`) (estimated) | Yes |
 | Zero1 | Telcos & media | `tel` | Zero1 | SME (`S`) (estimated) |  |
@@ -85,8 +86,9 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | The Assembly Place | Travel & hospitality | `trv` | Assembly Place | SME (`S`) (estimated) |  |
 | Chan Brothers | Travel & hospitality | `trv` | Chan Brothers | Large enterprise / MNC (`L`) (estimated) |  |
 | Wego | Travel & hospitality | `trv` | Wego | Start-up (`SU`) |  |
-| Secura Group | Security services | `corp` | Secura Group | SME (`S`) (estimated) |  |
+| Secura Group | Business services | `corp` | Secura Group | SME (`S`) (estimated) |  |
+| GMP Recruitment Services | Business services | `corp` | GMP Recruitment | SME (`S`) (estimated) |  |
 | YMCA | Education & NGOs | `edu` | YMCA | Non-profit (`NP`) |  |
 | James Cook University | Education & NGOs | `edu` | JCU Singapore | Large enterprise / MNC (`L`) (estimated) |  |
 
-Estimated sizes: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers and JCU Singapore.
+Estimated sizes: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre and GMP Recruitment.
