@@ -17,6 +17,7 @@ A live, auto-updating infographic of cyber incidents and data breaches publicly 
 - **Third-party providers:** unchanged at 9. **Healthcare:** unchanged at 8.
 - **Sector map:** DCS Card Centre added to financial services (now 9); GMP Recruitment Services added to the former "Security services" zone, renamed "Business services" (now 2). SMEs now 12. CII count unchanged at 8.
 - **No change** to MoneyMax, Nium (Instarem), Aspial Lifestyle, iChange or Mount Alvernia Hospital, which are still under investigation or have no confirmed customer count.
+- **Label:** the page-2 subtitle and the footnote now say the tracker includes incidents first made public through PDPC decisions, which took place months before disclosure.
 - **Checked, not added:** X Star Financial Services (PDPC undertaking of 26 Oct; incident details found only on aggregator sites so far) and Visa Asia-Pacific (vendor incident with no confirmed Singapore-specific impact).
 - Previous update (27 Dec, 1.30pm): added Wego (hotel booking system flaw); page 3 sector map added later that afternoon.
 - Edition: [`editions/Singapore Cyber Incidents 27 Dec 2026.pdf`](editions/Singapore%20Cyber%20Incidents%2027%20Dec%202026.pdf)
