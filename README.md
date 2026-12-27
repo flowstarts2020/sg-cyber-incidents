@@ -37,6 +37,8 @@ A scheduled AI agent (Claude) runs every evening, Singapore time. It:
 
 Nothing is pushed on days with no new disclosures.
 
+The agent's full instructions are versioned in [`routine/daily-update-prompt.md`](routine/daily-update-prompt.md), and the rules for placing each organisation on the sector map are in [`routine/page3-classification.md`](routine/page3-classification.md). New organisations must be given a sector and type before the page will build, so none can be left off the map.
+
 ## Repo layout
 
 | Path | What it is |
@@ -48,6 +50,8 @@ Nothing is pushed on days with no new disclosures.
 | `build/style.css` | Visual design |
 | `build/render.py` | Renders all three pages to PDF (Playwright + Chrome) |
 | `build/live.py` | Combines the pages into the responsive live page |
+| `routine/daily-update-prompt.md` | The scheduled agent's instructions (Drive and live page IDs left out) |
+| `routine/page3-classification.md` | Sector, organisation-type and CII rules for page 3, with the current classification of every organisation |
 
 Rebuild locally: `cd build && python3 gen.py && python3 render.py out.pdf && python3 live.py`
 
