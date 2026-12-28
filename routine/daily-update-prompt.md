@@ -30,7 +30,7 @@ Good sources: Straits Times, CNA, Business Times, AsiaOne, Lianhe Zaobao, Reuter
 Inclusion rules: organisation in Singapore (or Singapore operations/customers specifically affected); government-built apps ARE included (Parking.sg precedent); dates are DISCLOSURE dates (when only a news report dates it, use the report's date); counts are organisation-reported; "Number not disclosed" when no count. Status colours: red = confirmed unauthorised access; yellow = confirmed / exfiltrated data; blue = still under investigation. Third-party provider breaches (e.g. Yotpo, Secura Group via its former scrutineer) count toward the third-party stat.
 
 ## 3. If there is nothing new and no changes
-Do not rebuild or push anything. Send a short message: "No new Singapore incidents found since <date>; the tracker stands." with the GitHub Pages link, and mention whether Paul Lee's timeline and the SGX / catch-up lists were checked. Stop.
+Do not rebuild or push anything. Send a short message: "No new Singapore incidents found since <date>; the tracker stands." with the GitHub Pages link, and mention whether Paul Lee's timeline and the SGX / catch-up lists were checked. Then do step 10 (LinkedIn post) and stop.
 
 ## 4. If there are new items or changes, edit build/gen.py and README.md
 Pages 1 and 2:
@@ -60,3 +60,18 @@ The Drive connector cannot replace a file's content, so upload new files: the ne
 
 ## 9. Report
 Send a concise summary message: new incidents added (organisation, disclosure date, count, status, sector and organisation type, one-line what happened, source), clearly marking any late finds as "disclosed <date>; found late", changes to existing entries, organisations on Paul Lee's timeline or the catch-up lists that are still not added and why, new totals (including any change to the sector map counts), which outputs were updated (GitHub push with commit hash, README, Claude live page, Drive), and links: https://flowstarts2020.github.io/sg-cyber-incidents/ , the Claude live page link and the Drive PDF. Neutral, factual tone.
+
+## 10. LinkedIn post (every run)
+Write a LinkedIn post Alan can paste as is, dated with this run's check time (SGT), and attach the page-3 sector map. In this order:
+- A bold hook line: the organisation count and the most notable development (a new incident, money lost, a big count).
+- "Update for Build #5 of my build-in-public series, the Singapore Cyber Incidents Tracker, as at <time> SGT, <date>."
+- An emoji-headed section (e.g. "🏦 What happened at <org>") for each new addition or notable change: what happened, count, money or data involved, status. If nothing is new, cover the latest entry instead.
+- "📊 The picture from 24 Oct to <date>": organisations and records, incidents this month, top-3 sectors with counts, third-party count, identity-number count, CII count with examples.
+- "🔍 Why it keeps happening" only when there is a sourced official statement or clear pattern (name the source and date).
+- "✅ What you can do this week": two or three practical tips.
+- "The sector map "Who was hit, by sector" is attached. The full tracker, with every incident and its source, is here:" plus the GitHub Pages link.
+- One sources line crediting Paul Lee's Singapore Cyber Incidents Timeline and the outlets used.
+- Closing line: "I'll keep updating the tracker every other day. Organisations are added only once they're confirmed by the media, a regulator or the organisation itself."
+- Hashtags: #CyberSecurity #Singapore #DataBreach #DataProtection #PDPA #CyberAttack #InfoSec #RiskManagement #BuildInPublic, plus two or three for this update (an organisation or sector, e.g. #Maybank #FinTech #AI).
+Rules: no question to readers at the end; don't say whether a check found nothing or whether items were late finds; never name unconfirmed organisations, rumours or leads not added; only numbers that are in gen.py; plain wording with no em dashes, no litotes and no irony.
+Attachment: make sure build/p3.png reflects this run (when step 3 applies, run gen.py and render.py in a scratch copy of build/ with the footnote "as at" set to this run's check time, and don't commit it), copy it to "SG Cyber Incidents sector map <date>.png" in the outputs folder, and send it with SendUserFile. Send the post text with SendUserMessage, and put the hook line in the notification.
