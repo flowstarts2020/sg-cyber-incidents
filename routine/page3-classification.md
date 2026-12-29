@@ -53,6 +53,7 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | Minmed Group | Healthcare & care | `hc` | Minmed | SME (`S`) (estimated) |  |
 | Agency for Integrated Care | Healthcare & care | `hc` | AIC | Public sector (`P`) |  |
 | Dementia Singapore | Healthcare & care | `hc` | Dementia SG | Non-profit (`NP`) |  |
+| Parkway Pantai (IHH) | Healthcare & care | `hc` | Parkway Pantai | Large enterprise / MNC (`L`) |  |
 | Mount Alvernia Hospital | Healthcare & care | `hc` | Mount Alvernia | Non-profit (`NP`) |  |
 | UOB-Kay Hian | Financial services | `fsi` | UOB-Kay Hian | Large enterprise / MNC (`L`) | Yes |
 | Azalea Investment Mgmt | Financial services | `fsi` | Azalea | Large enterprise / MNC (`L`) |  |
