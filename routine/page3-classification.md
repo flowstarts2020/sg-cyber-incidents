@@ -91,6 +91,7 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | Secura Group | Business services | `corp` | Secura Group | SME (`S`) (estimated) |  |
 | GMP Recruitment Services | Business services | `corp` | GMP Recruitment | SME (`S`) (estimated) |  |
 | YMCA | Education & NGOs | `edu` | YMCA | Non-profit (`NP`) |  |
+| NTUC LearningHub | Education & NGOs | `edu` | NTUC LearningHub | Large enterprise / MNC (`L`) (estimated) |  |
 | James Cook University | Education & NGOs | `edu` | JCU Singapore | Large enterprise / MNC (`L`) (estimated) |  |
 
 Estimated sizes: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre and GMP Recruitment.

@@ -73,7 +73,8 @@ DEC = [
  ("Mount Alvernia Hospital","Private hospital","26 DEC","g-pink","health","~12,300","patients","red","Unauthorised access to an online services portal found 24 Dec; first disclosed 26 Dec. Names, phone numbers, encrypted NRIC and dates of birth possibly accessed. No evidence medical records or financial data were accessed; patient care unaffected. CSA, PDPC, police and MOH notified.",0,0),
  ("Wego","Travel booking platform (hotel bookings)","27 DEC","g-blue","case",None,None,"red","Emailed customers that a flaw in its hotel booking system was exploited on 22 Dec to view booking records: contact and guest names, emails, phones, nationality, hotel and stay dates and last four card digits. Flaw fixed; no passwords or full card numbers.",0,0),
  ("Maybank Singapore","Bank (Maybank2u SG Web banking)","27 DEC","g-green","bank","~1,160","customers","red","Unusual activity on Web banking detected 24 Dec; access suspended. 138 customers had unauthorised transfers totalling S$227,000, which Maybank will reimburse. Transfer limits cut; app, card and ATM services unaffected. Working with MAS, CSA and police.",0,0),
- ("Endowus","Digital wealth platform (via vendor Nightfall)","29 DEC","g-green","wallet",None,None,"yel","An unauthorised party used the access of vendor Nightfall to download files from internal document storage on 24 Dec. Names, emails, broker account numbers, amounts invested or deposited, residency status, funding sources and account status. No access to client accounts, investments or cash found; no passwords or OTPs in the files.",1,0),
+ ("Endowus","Digital wealth platform (via vendor Nightfall)","29 DEC","g-green","wallet",None,None,"yel","An unauthorised party used the access of vendor Nightfall to download files from internal document storage on 24 Dec. Names, emails, broker account numbers, amounts invested or deposited, residency status, funding sources and account status. No access to client accounts, investments or cash found; no passwords or OTPs in the files.",0,0),
+ ("NTUC LearningHub","Training provider (via a third-party provider)","29 DEC","g-pink","cap",None,None,"blu","A letter to learners says a third-party provider&rsquo;s employee account was accessed without authorisation and copies of database backups, logs and support documents may have been taken: learners&rsquo; names and course details. LearningHub&rsquo;s own systems not involved. Confirmed it reported the incident to PDPC; investigating.",1,0),
 ]
 
 def card(c):
@@ -135,7 +136,7 @@ assert 3800 < total < 3900, total
 LEGEND = f'''<div class="legend"><div><span class="dot red">!</span>Confirmed<br>unauthorised access</div>
 <div><span class="dot yel">!</span>Confirmed /<br>exfiltrated data</div><div><span class="dot blu">i</span>Still under investigation<br>data impact</div></div>'''
 
-FOOT = '''<p class="foot">Based on public disclosures as at 29 Dec 2026, 11.30am SGT. Updated 29 Dec 2026, 11.30am: Endowus (client email of 29 Dec; files downloaded via vendor Nightfall&rsquo;s access on 24 Dec; MAS and PDPC notified) added from The Business Times and CNA reports of 29 Dec. 28 Dec, 10pm: Mount Alvernia Hospital count (~12,300 patients) and status (confirmed unauthorised access to an online services portal; names, phone numbers, encrypted NRIC and dates of birth) from AsiaOne and CNA reports of 28 Dec. 9pm: no new disclosures since Maybank Singapore. Updated 27 Dec 2026, 11.30pm: Maybank Singapore (Web banking incident; unauthorised transfers of S$227,000) added from The Business Times report of 27 Dec. 9pm: added late DCS Card Centre (disclosed 26 Oct; found late) and GMP Recruitment Services (disclosed 25 Nov; found late) from PDPC voluntary undertakings published on those dates, with MediaNama&rsquo;s report of 31 Oct for DCS details; leads from the cyberg7 and sgai.sg breach lists. 27 Dec, 1.30pm: Wego (customer email on a hotel booking system flaw exploited on 22 Dec) added from AsiaOne's report of 27 Dec. 26 Dec: Mount Alvernia Hospital (Facebook statement of 26 Dec on an IT security incident under investigation) added from Straits Times, CNA and Mothership reports of 26 Dec. 25 Dec: no new disclosures; Standard Chartered (online banking suspended 5&ndash;6 Dec after &ldquo;unusual but limited activity&rdquo;) briefly added and then removed, as no breach or data exposure has been confirmed. 24 Dec: NHG Health (joint NHG Health and Synapxe statement of 24 Dec, with Health Minister Ong Ye Kung's Facebook post) added from CNA's live report of 24 Dec. 23 Dec, 9pm: Secura Group (SGX-listed; shareholder register leaked via former scrutineer Reliance Advisory Services, disclosed in its SGX announcement of 4 Dec) added from that filing as reported by TipRanks and the Star Labs SG Incident Monitor (disclosed 4 Dec; found late). 23 Dec, 4pm: CapitaStar (CapitaLand rewards app; members emailed 22 Dec, PDPC notified 22 Dec) added from Straits Times, CNA and Business Times reports of 23 Dec. 22 Dec: UOB-Kay Hian count raised to ~95,000 (from ~85,000) per its 22 Dec SGX filing; Nium (Instarem) entry corrected from its 18 Dec founder note. Rolex Singapore (customer email, 20 Dec) from Lianhe Zaobao and 8world/See Hua, with WatchPro on the wider Rolex breach. Earlier December additions (Parking.sg, Robinsons, Drinkies.sg, MyRepublic, MoneyMax, Beyond The Vines, Angra Wine &amp; Spirit, Nium (Instarem), Seedly, IKEA Singapore, Aspial Lifestyle) from Straits Times, Business Times, AsiaOne, CNA, OGP and SGX disclosures. Oct&ndash;Nov entries and most other December entries from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee (sources: Straits Times, CNA, AsiaOne, Business Times, Lianhe Zaobao, regulatory notices). Dates are disclosure dates, not intrusion dates. The tracker includes incidents first made public through PDPC decisions (DCS Card Centre, GMP Recruitment Services); these took place months before disclosure. Figures are organisation-reported estimates; "not disclosed" means no public count stated. Parking.sg is a government-built app.</p>'''
+FOOT = '''<p class="foot">Based on public disclosures as at 29 Dec 2026, 1.30pm SGT. Updated 29 Dec 2026, 1.30pm: NTUC LearningHub (letter to learners on a third-party provider incident, first shared online 27 Dec; LearningHub confirmed the incident and its PDPC report to AsiaOne) added from AsiaOne&rsquo;s report of 29 Dec. 11.30am: Endowus (client email of 29 Dec; files downloaded via vendor Nightfall&rsquo;s access on 24 Dec; MAS and PDPC notified) added from The Business Times and CNA reports of 29 Dec. 28 Dec, 10pm: Mount Alvernia Hospital count (~12,300 patients) and status (confirmed unauthorised access to an online services portal; names, phone numbers, encrypted NRIC and dates of birth) from AsiaOne and CNA reports of 28 Dec. 9pm: no new disclosures since Maybank Singapore. Updated 27 Dec 2026, 11.30pm: Maybank Singapore (Web banking incident; unauthorised transfers of S$227,000) added from The Business Times report of 27 Dec. 9pm: added late DCS Card Centre (disclosed 26 Oct; found late) and GMP Recruitment Services (disclosed 25 Nov; found late) from PDPC voluntary undertakings published on those dates, with MediaNama&rsquo;s report of 31 Oct for DCS details; leads from the cyberg7 and sgai.sg breach lists. 27 Dec, 1.30pm: Wego (customer email on a hotel booking system flaw exploited on 22 Dec) added from AsiaOne's report of 27 Dec. 26 Dec: Mount Alvernia Hospital (Facebook statement of 26 Dec on an IT security incident under investigation) added from Straits Times, CNA and Mothership reports of 26 Dec. 25 Dec: no new disclosures; Standard Chartered (online banking suspended 5&ndash;6 Dec after &ldquo;unusual but limited activity&rdquo;) briefly added and then removed, as no breach or data exposure has been confirmed. 24 Dec: NHG Health (joint NHG Health and Synapxe statement of 24 Dec, with Health Minister Ong Ye Kung's Facebook post) added from CNA's live report of 24 Dec. 23 Dec, 9pm: Secura Group (SGX-listed; shareholder register leaked via former scrutineer Reliance Advisory Services, disclosed in its SGX announcement of 4 Dec) added from that filing as reported by TipRanks and the Star Labs SG Incident Monitor (disclosed 4 Dec; found late). 23 Dec, 4pm: CapitaStar (CapitaLand rewards app; members emailed 22 Dec, PDPC notified 22 Dec) added from Straits Times, CNA and Business Times reports of 23 Dec. 22 Dec: UOB-Kay Hian count raised to ~95,000 (from ~85,000) per its 22 Dec SGX filing; Nium (Instarem) entry corrected from its 18 Dec founder note. Rolex Singapore (customer email, 20 Dec) from Lianhe Zaobao and 8world/See Hua, with WatchPro on the wider Rolex breach. Earlier December additions (Parking.sg, Robinsons, Drinkies.sg, MyRepublic, MoneyMax, Beyond The Vines, Angra Wine &amp; Spirit, Nium (Instarem), Seedly, IKEA Singapore, Aspial Lifestyle) from Straits Times, Business Times, AsiaOne, CNA, OGP and SGX disclosures. Oct&ndash;Nov entries and most other December entries from the "Singapore Cyber Incidents Timeline 2026" compiled by Paul Lee (sources: Straits Times, CNA, AsiaOne, Business Times, Lianhe Zaobao, regulatory notices). Dates are disclosure dates, not intrusion dates. The tracker includes incidents first made public through PDPC decisions (DCS Card Centre, GMP Recruitment Services); these took place months before disclosure. Figures are organisation-reported estimates; "not disclosed" means no public count stated. Parking.sg is a government-built app.</p>'''
 
 CSS = (OUT/"style.css").read_text()
 
@@ -144,16 +145,16 @@ def page(body):
 
 p1 = f'''
 <div class="kicker"><span>SINGAPORE</span><i></i><span>24 OCT &ndash; 29 DEC 2026</span><em></em></div>
-<h1><span class="r">46 ORGANISATIONS.</span><br>3.8M+ RECORDS.</h1>
+<h1><span class="r">47 ORGANISATIONS.</span><br>3.8M+ RECORDS.</h1>
 <h2>Two months of disclosed cyber incidents in Singapore.</h2>
 <p class="lede">Healthcare, finance and fintech, a card issuer, a recruitment agency, telcos, aviation, retail, consumer apps and a government app all reported breaches. Changi Airport Group's 1.7 million passenger records and NHG Health's 1.1 million patients and residents make up nearly three-quarters of everything quantified.</p>
 <div class="stats">
- <div class="stat"><b>46</b><span>organisations disclosed incidents</span></div>
+ <div class="stat"><b>47</b><span>organisations disclosed incidents</span></div>
  <div class="stat"><b>3.8M+</b><span>records across the 17 disclosures that gave a count</span></div>
  <div class="stat"><b>8</b><span>healthcare &amp; care organisations hit: six in Oct&ndash;Nov, then NHG Health (24 Dec) and Mount Alvernia (26 Dec)</span></div>
- <div class="stat"><b>10</b><span>traced to third-party providers (SIA, SATS, Koufu, Secura, Swee Lee, Chan Brothers, Endowus via Nightfall, and Robinsons, Beyond The Vines and IKEA via Yotpo)</span></div>
+ <div class="stat"><b>11</b><span>traced to third-party providers (SIA, SATS, Koufu, Secura, Swee Lee, Chan Brothers, NTUC LearningHub, Endowus via Nightfall, and Robinsons, Beyond The Vines and IKEA via Yotpo)</span></div>
 </div>
-<div class="sh"><h3>DECEMBER</h3><span class="badge">31 incidents</span><em></em></div>
+<div class="sh"><h3>DECEMBER</h3><span class="badge">32 incidents</span><em></em></div>
 <div class="grid">{''.join(card(c) for c in DEC)}</div>
 {LEGEND}{FOOT}
 <div class="pn"><b>1 / 3</b> &middot; Continued: largest counts and October&ndash;November incidents &rarr;</div>
@@ -165,12 +166,12 @@ p2 = f'''
 <p class="lede">How the counts compare, and the 15 incidents that came before December, two of them made public through PDPC decisions.</p>
 <div class="sh"><h3>LARGEST DISCLOSED COUNTS</h3><em></em></div>
 <div class="panel">{bars()}<p class="note">Organisation-reported counts on a linear scale. Records are not unique individuals; one person may appear in several breaches.</p></div>
-<div class="pattern"><div><div class="pk">DECEMBER PATTERN</div><div class="pb">12 of 31</div></div>
+<div class="pattern"><div><div class="pk">DECEMBER PATTERN</div><div class="pb">12 of 32</div></div>
 <div><h4>December disclosures involved NRIC, passport or other identity numbers.</h4>
 <p>Changi, Azalea, UOB-Kay Hian, Zero1, Secura Group (shareholder ID numbers), James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (partial NRIC), Rolex Singapore (partial ID numbers), NHG Health and Mount Alvernia Hospital (encrypted NRIC). Identity data can't be reset like a password, so expect it to resurface in scams.</p></div></div>
 <div class="sh"><h3>OCTOBER &ndash; NOVEMBER</h3><span class="badge">15 incidents</span><em></em></div>
 <div class="rows">{''.join(row(r) for r in OCTNOV)}
-<div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Changes on 29 Dec, 11.30am</div><div class="rs">Since the 28 Dec, 10pm SGT edition</div><p>Added Endowus (disclosed 29 Dec): an unauthorised party used vendor Nightfall&rsquo;s access to download files with client names, emails, broker account numbers and investment amounts. Now 46 organisations and 10 third-party cases. 28 Dec, 10pm: Mount Alvernia Hospital updated to ~12,300 patients, confirmed unauthorised access.</p></div></div>
+<div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Changes on 29 Dec, 1.30pm</div><div class="rs">Since the 29 Dec, 11.30am SGT edition</div><p>Added NTUC LearningHub (disclosed 29 Dec): a third-party provider&rsquo;s account was accessed and learners&rsquo; names and course details may have been copied; reported to PDPC, under investigation. Now 47 organisations and 11 third-party cases. 11.30am: added Endowus (via vendor Nightfall).</p></div></div>
 </div>
 {LEGEND}{FOOT}
 <div class="pn"><b>2 / 3</b> &middot; Continued: who was hit, by sector &rarr;</div>
@@ -201,7 +202,7 @@ ORGS = {
  "CapitaStar (CapitaLand)":("dig","CapitaStar","L",0),
  "The Assembly Place":("trv","Assembly Place","S",0), "Chan Brothers":("trv","Chan Brothers","L",0), "Wego":("trv","Wego","SU",0),
  "Secura Group":("corp","Secura Group","S",0), "GMP Recruitment Services":("corp","GMP Recruitment","S",0),
- "YMCA":("edu","YMCA","NP",0), "James Cook University":("edu","JCU Singapore","L",0),
+ "YMCA":("edu","YMCA","NP",0), "NTUC LearningHub":("edu","NTUC LearningHub","L",0), "James Cook University":("edu","JCU Singapore","L",0),
 }
 # key: (label, short name for the lede, colour, x, y, column widths) - x/y are pixel positions on the 1440px-wide map (see sg_outline.json)
 ZONES = {
@@ -209,14 +210,14 @@ ZONES = {
  "hc":("Healthcare &amp; care","healthcare","#ff6b8b",215,205,[140,150,150,158]),
  "fsi":("Financial services","financial services","#7ad65a",166,299,[150,112,140,138]),
  "tel":("Telcos &amp; media","telcos and media","#b48bff",756,299,[80,134]),
- "edu":("Education &amp; NGOs","education and NGOs","#c9d1e6",1014,299,[160]),
+ "edu":("Education &amp; NGOs","education and NGOs","#c9d1e6",1092,386,[160]),
  "ret":("Retail, F&amp;B &amp; brands","retail","#ffa04d",108,408,[170,112,100,112,118]),
  "avi":("Aviation &amp; transport","aviation and transport","#6aa6ff",788,393,[154,116]),
- "corp":("Business services","business services","#a3aecb",1102,393,[160]),
+ "corp":("Business services","business services","#a3aecb",1068,298,[160]),
  "trv":("Travel &amp; hospitality","travel","#3fdcc9",500,500,[140,136,84]),
 }
 TYPES = [("L","Large enterprise / MNC"),("S","SME"),("SU","Start-up"),("P","Public sector"),("NP","Non-profit")]
-ESTIMATED = "Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre and GMP Recruitment"
+ESTIMATED = "Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment and NTUC LearningHub"
 
 import json, re
 STATUS = {c[0]:(c[7], c[9]) for c in DEC}
