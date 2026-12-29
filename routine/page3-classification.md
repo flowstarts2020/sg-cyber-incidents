@@ -64,6 +64,7 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | Aspial Lifestyle | Financial services | `fsi` | Aspial Lifestyle | Large enterprise / MNC (`L`) |  |
 | Maybank Singapore | Financial services | `fsi` | Maybank SG | Large enterprise / MNC (`L`) | Yes |
 | DCS Card Centre | Financial services | `fsi` | DCS Card Centre | SME (`S`) (estimated) |  |
+| Endowus | Financial services | `fsi` | Endowus | Start-up (`SU`) |  |
 | M1 | Telcos & media | `tel` | M1 | Large enterprise / MNC (`L`) | Yes |
 | MyRepublic | Telcos & media | `tel` | MyRepublic | Large enterprise / MNC (`L`) (estimated) | Yes |
 | Zero1 | Telcos & media | `tel` | Zero1 | SME (`S`) (estimated) |  |
