@@ -40,14 +40,14 @@ A live, auto-updating infographic of cyber incidents and data breaches publicly 
 
 ## How it updates
 
-A scheduled AI agent (Claude) runs every evening, Singapore time. It:
+A scheduled AI agent (Claude) runs four times a day, at 9am, 12pm, 6pm and 9pm Singapore time. It:
 
 1. Searches Singapore news sources, SGX filings and company and agency statements for new disclosures and for updates to existing ones
 2. Verifies each item against at least one reputable source
 3. Updates the incident data, recalculates the totals and rebuilds the page and a dated PDF
 4. Commits the result here, so the commit history doubles as an audit trail of the tracker itself
 
-Nothing is pushed on days with no new disclosures.
+On runs with no new disclosures, only the "as at" time is refreshed, so the page always shows when it was last checked.
 
 The agent's full instructions are versioned in [`routine/daily-update-prompt.md`](routine/daily-update-prompt.md), and the rules for placing each organisation on the sector map are in [`routine/page3-classification.md`](routine/page3-classification.md). New organisations must be given a sector and type before the page will build, so none can be left off the map.
 
