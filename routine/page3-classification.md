@@ -79,6 +79,7 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | Angra Wine & Spirit | Retail, F&B & brands | `ret` | Angra Wine | SME (`S`) |  |
 | IKEA Singapore | Retail, F&B & brands | `ret` | IKEA | Large enterprise / MNC (`L`) |  |
 | Rolex Singapore | Retail, F&B & brands | `ret` | Rolex | Large enterprise / MNC (`L`) |  |
+| Singapore Pools | Retail, F&B & brands (consumer lottery and betting) | `ret` | Singapore Pools | Public sector (`P`) (owned by the Tote Board, a statutory board) |  |
 | Singapore Airlines | Aviation & transport | `avi` | SIA | Large enterprise / MNC (`L`) | Yes |
 | SATS | Aviation & transport | `avi` | SATS | Large enterprise / MNC (`L`) | Yes |
 | Changi Airport Group | Aviation & transport | `avi` | Changi Airport | Large enterprise / MNC (`L`) | Yes |
