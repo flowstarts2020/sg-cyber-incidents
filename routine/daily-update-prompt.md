@@ -69,9 +69,11 @@ Write a LinkedIn post Alan can paste as is, dated with this run's check time (SG
 - "📊 The picture from 24 Oct to <date>": organisations and records, incidents this month, top-3 sectors with counts, third-party count, identity-number count, CII count with examples.
 - "🔍 Why it keeps happening" only when there is a sourced official statement or clear pattern (name the source and date).
 - "✅ What you can do this week": two or three practical tips.
-- "The sector map "Who was hit, by sector" is attached. The full tracker, with every incident and its source, is here:" plus the GitHub Pages link.
-- One sources line crediting Paul Lee's Singapore Cyber Incidents Timeline and the outlets used.
-- Closing line: "I'll keep updating the tracker every other day. Organisations are added only once they're confirmed by the media, a regulator or the organisation itself."
+- "The full tracker, with every incident and its source, is here:" plus the GitHub Pages link.
+- The sources line, exactly in this form: "Cross-checked with Paul Lee's Singapore Cyber Incidents Timeline. Sources: <outlets used>, SGX filings and the organisations' own statements."
+- "The tracker is updated every other day, with due diligence on every entry. An organisation is added only once the media, a regulator or the organisation itself has confirmed the incident."
+- A short sign-off thanking the teams working on these incidents, suited to the time of day.
+- "Leaving you with the "Who was hit, by sector" infographic. 👇"
 - Hashtags: #CyberSecurity #Singapore #DataBreach #DataProtection #PDPA #CyberAttack #InfoSec #RiskManagement #BuildInPublic, plus two or three for this update (an organisation or sector, e.g. #Maybank #FinTech #AI).
 Rules: no question to readers at the end; don't say whether a check found nothing or whether items were late finds; never name unconfirmed organisations, rumours or leads not added; only numbers that are in gen.py; plain wording with no em dashes, no litotes and no irony.
 Attachment: make sure build/p3.png reflects this run (when step 3 applies, run gen.py and render.py in a scratch copy of build/ with the footnote "as at" set to this run's check time, and don't commit it), copy it to "SG Cyber Incidents sector map <date>.png" in the outputs folder, and send it with SendUserFile. Send the post text with SendUserMessage, and put the hook line in the notification.
