@@ -268,9 +268,9 @@ TR = {
   ("12月27日在脸书上警告，其WhatsApp号码发出标题为“Travel Agency Latest Deals”、附有可能含恶意文件的垃圾信息；已就疑似账户被盗用报警。未说明顾客资料是否受影响。",
    "Memberi amaran di Facebook pada 27 Dis bahawa mesej WhatsApp spam bertajuk &ldquo;Travel Agency Latest Deals&rdquo; dengan fail yang mungkin berniat jahat dihantar daripada nombor WhatsAppnya; laporan polis dibuat atas syak akaun dirampas. Kesan terhadap data pelanggan tidak dinyatakan."),
  "Lottery &amp; betting operator (owned by the Tote Board)": ("彩票与博彩业者（新加坡赛马博彩管理局属下）", "Pengendali loteri &amp; pertaruhan (milik Tote Board)"),
- "The Straits Times reported on 29 Dec that the personal data of almost 500,000 Singapore Pools customers was compromised in a data breach. Details of the data involved and how the breach happened to be added as they are confirmed.":
-  ("《海峡时报》12月29日报道，Singapore Pools近50万名顾客的个人资料在一宗数据外泄事件中遭泄露。涉及的资料及事发经过将在获得确认后补充。",
-   "The Straits Times melaporkan pada 29 Dis bahawa data peribadi hampir 500,000 pelanggan Singapore Pools terjejas dalam satu pencerobohan data. Butiran data terlibat dan cara pencerobohan berlaku akan ditambah apabila disahkan."),
+ "Personal data of about 494,000 people compromised: names, identification numbers, residential addresses, dates of birth and nationalities. Reported by The Straits Times and The Business Times on 29 Dec.":
+  ("约49万4000人的个人资料遭泄露：姓名、身份号码、住址、出生日期及国籍。《海峡时报》和《商业时报》于12月29日报道。",
+   "Data peribadi kira-kira 494,000 orang terjejas: nama, nombor pengenalan, alamat kediaman, tarikh lahir dan kewarganegaraan. Dilaporkan oleh The Straits Times dan The Business Times pada 29 Dis."),
  # page 2
  "THE SCALE &amp;": ("规模与", "SKALA &amp;"),
  "THE BUILD-UP": ("演变", "PERKEMBANGAN"),
@@ -281,9 +281,9 @@ TR = {
   ("机构公布的数字，按线性比例显示。记录不等于个人；同一人可能出现在多宗事件中。", "Jumlah yang dilaporkan organisasi pada skala linear. Rekod bukan individu unik; seseorang mungkin muncul dalam beberapa pencerobohan."),
  "DECEMBER PATTERN": ("十二月规律", "CORAK DISEMBER"),
  "December disclosures involved NRIC, passport or other identity numbers.": ("十二月的披露涉及身份证、护照或其他身份号码。", "Pendedahan Disember melibatkan nombor NRIC, pasport atau nombor pengenalan lain."),
- "Changi, Azalea, UOB-Kay Hian, Zero1, Secura Group (shareholder ID numbers), James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (partial NRIC), Rolex Singapore (partial ID numbers), NHG Health and Mount Alvernia Hospital (encrypted NRIC). Identity data can't be reset like a password, so expect it to resurface in scams.":
-  ("樟宜、Azalea、UOB-Kay Hian、Zero1、Secura Group（股东身份号码）、James Cook University、Chan Brothers、MyRepublic、Drinkies.sg（部分身份证号码）、Rolex Singapore（部分身份号码）、NHG Health及Mount Alvernia Hospital（加密身份证号码）。身份资料无法像密码一样重设，预料会在诈骗中再次出现。",
-   "Changi, Azalea, UOB-Kay Hian, Zero1, Secura Group (nombor ID pemegang saham), James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (NRIC separa), Rolex Singapore (nombor ID separa), NHG Health dan Mount Alvernia Hospital (NRIC disulitkan). Data pengenalan tidak boleh ditukar seperti kata laluan, jadi ia dijangka muncul semula dalam penipuan."),
+ "Changi, Azalea, UOB-Kay Hian, Zero1, Secura Group (shareholder ID numbers), James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (partial NRIC), Rolex Singapore (partial ID numbers), NHG Health, Mount Alvernia Hospital (encrypted NRIC) and Singapore Pools. Identity data can't be reset like a password, so expect it to resurface in scams.":
+  ("樟宜、Azalea、UOB-Kay Hian、Zero1、Secura Group（股东身份号码）、James Cook University、Chan Brothers、MyRepublic、Drinkies.sg（部分身份证号码）、Rolex Singapore（部分身份号码）、NHG Health、Mount Alvernia Hospital（加密身份证号码）及Singapore Pools。身份资料无法像密码一样重设，预料会在诈骗中再次出现。",
+   "Changi, Azalea, UOB-Kay Hian, Zero1, Secura Group (nombor ID pemegang saham), James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (NRIC separa), Rolex Singapore (nombor ID separa), NHG Health, Mount Alvernia Hospital (NRIC disulitkan) dan Singapore Pools. Data pengenalan tidak boleh ditukar seperti kata laluan, jadi ia dijangka muncul semula dalam penipuan."),
  "OCTOBER &ndash; NOVEMBER": ("十月 &ndash; 十一月", "OKTOBER &ndash; NOVEMBER"),
  "Healthcare (Alliance Healthcare)": ("医疗（Alliance Healthcare）", "Penjagaan kesihatan (Alliance Healthcare)"),
  "Membership database: names, personal ID, contact and policy details potentially exposed.": ("会员数据库：姓名、个人身份号码、联络及保单资料可能外泄。", "Pangkalan data keahlian: nama, ID peribadi, butiran hubungan dan polisi mungkin terdedah."),
@@ -317,9 +317,9 @@ TR = {
  "Disclosed via PDPC undertaking. Ransomware encrypted, and likely exfiltrated, personal data on its server. Count not stated in public summary.":
   ("经PDPC承诺书披露。勒索软件加密并很可能窃取了其服务器上的个人资料。公开摘要未列出人数。", "Didedahkan melalui aku janji PDPC. Perisian tebusan menyulitkan, dan mungkin mencuri, data peribadi pada pelayannya. Jumlah tidak dinyatakan dalam ringkasan awam."),
  "UPDATE": ("更新", "KEMAS KINI"),
- "Added Singapore Pools (disclosed 29 Dec): personal data of almost 500,000 customers compromised, the largest count since NHG Health. Records total now 4.3M+ across 18 quantified disclosures. Earlier today: CTC Travel (disclosed 27 Dec; found late), Parkway Pantai, NTUC LearningHub and Endowus. Now 50 organisations.":
-  ("新增Singapore Pools（12月29日披露）：近50万名顾客的个人资料遭泄露，是继NHG Health之后最大的披露人数。记录总数现为430万+，来自18宗公布人数的披露。今天较早：CTC Travel（12月27日披露；较迟发现）、Parkway Pantai、NTUC LearningHub和Endowus。现共50家机构。",
-   "Ditambah Singapore Pools (didedahkan 29 Dis): data peribadi hampir 500,000 pelanggan terjejas, jumlah terbesar sejak NHG Health. Jumlah rekod kini 4.3 juta+ daripada 18 pendedahan yang memberi jumlah. Lebih awal hari ini: CTC Travel (didedahkan 27 Dis; ditemui lewat), Parkway Pantai, NTUC LearningHub dan Endowus. Kini 50 organisasi."),
+ "Singapore Pools (disclosed 29 Dec): about 494,000 people&rsquo;s names, identification numbers, residential addresses, dates of birth and nationalities compromised, the largest count since NHG Health. Records total 4.3M+ across 18 quantified disclosures. Earlier today: CTC Travel (disclosed 27 Dec; found late), Parkway Pantai, NTUC LearningHub and Endowus. Now 50 organisations.":
+  ("Singapore Pools（12月29日披露）：约49万4000人的姓名、身份号码、住址、出生日期及国籍遭泄露，是继NHG Health之后最大的披露人数。记录总数为430万+，来自18宗公布人数的披露。今天较早：CTC Travel（12月27日披露；较迟发现）、Parkway Pantai、NTUC LearningHub和Endowus。现共50家机构。",
+   "Singapore Pools (didedahkan 29 Dis): nama, nombor pengenalan, alamat kediaman, tarikh lahir dan kewarganegaraan kira-kira 494,000 orang terjejas, jumlah terbesar sejak NHG Health. Jumlah rekod 4.3 juta+ daripada 18 pendedahan yang memberi jumlah. Lebih awal hari ini: CTC Travel (didedahkan 27 Dis; ditemui lewat), Parkway Pantai, NTUC LearningHub dan Endowus. Kini 50 organisasi."),
  "&middot; Continued: who was hit, by sector &rarr;": ("&middot; 续：受影响机构（按行业）&rarr;", "&middot; Bersambung: siapa yang terjejas, mengikut sektor &rarr;"),
  # page 3
  "WHO WAS HIT,": ("谁受影响，", "SIAPA TERJEJAS,"),
