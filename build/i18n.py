@@ -136,9 +136,13 @@ TR = {
   ("医疗、金融与金融科技、一家发卡机构、一家招聘公司、电信、航空、零售、消费应用及一个政府应用都通报了数据外泄。樟宜机场集团的170万条乘客记录和NHG Health的110万名病人及居民，占所有已量化数字近三分之二。",
    "Penjagaan kesihatan, kewangan dan fintech, sebuah pengeluar kad, sebuah agensi pengambilan pekerja, telko, penerbangan, runcit, aplikasi pengguna dan sebuah aplikasi kerajaan semuanya melaporkan pencerobohan. 1.7 juta rekod penumpang Changi Airport Group dan 1.1 juta pesakit serta penduduk NHG Health membentuk hampir dua pertiga daripada semua angka yang dikira."),
  "organisations disclosed incidents": ("家机构披露事件", "organisasi mendedahkan insiden"),
- "healthcare &amp; care organisations hit: six in Oct&ndash;Nov, then NHG Health (24 Dec), Mount Alvernia (26 Dec) and Parkway Pantai (29 Dec)":
-  ("家医疗与护理机构受影响：10至11月有六家，之后是NHG Health（12月24日）、Mount Alvernia（12月26日）和Parkway Pantai（12月29日）",
-   "organisasi penjagaan kesihatan terjejas: enam pada Okt&ndash;Nov, kemudian NHG Health (24 Dis), Mount Alvernia (26 Dis) dan Parkway Pantai (29 Dis)"),
+ "healthcare &amp; care organisations hit: six in Oct&ndash;Nov, then NHG Health (24 Dec), Mount Alvernia (26 Dec), Parkway Pantai and Action for AIDS (29 Dec)":
+  ("家医疗与护理机构受影响：10至11月有六家，之后是NHG Health（12月24日）、Mount Alvernia（12月26日）、Parkway Pantai和Action for AIDS（12月29日）",
+   "organisasi penjagaan kesihatan terjejas: enam pada Okt&ndash;Nov, kemudian NHG Health (24 Dis), Mount Alvernia (26 Dis), Parkway Pantai dan Action for AIDS (29 Dis)"),
+ "HIV &amp; STI testing charity (Anonymous Testing Service)": ("艾滋病毒与性病检测慈善团体（匿名检测服务）", "Badan amal ujian HIV &amp; STI (Perkhidmatan Ujian Tanpa Nama)"),
+ "An anonymous email on 28 Dec demanded a ransom and claimed client data was taken from its Anonymous Testing Service and Mobile Testing Service registration system. AfA is investigating whether the claim is valid, has reported it to the police, the Communicable Diseases Agency and MOH, and is notifying clients whose data may be affected.":
+  ("12月28日收到一封匿名电邮索取赎金，声称从其匿名检测服务和流动检测服务的登记系统窃取了客户资料。AfA正调查该说法是否属实，已向警方、传染病机构和卫生部报告，并正在通知资料可能受影响的客户。",
+   "E-mel tanpa nama pada 28 Dis menuntut wang tebusan dan mendakwa data pelanggan diambil daripada sistem pendaftaran Perkhidmatan Ujian Tanpa Nama dan Perkhidmatan Ujian Bergerak. AfA sedang menyiasat sama ada dakwaan itu benar, telah melaporkannya kepada polis, Agensi Penyakit Berjangkit dan MOH, dan sedang memaklumkan pelanggan yang datanya mungkin terjejas."),
  "traced to third-party providers (SIA, SATS, Koufu, Secura, Swee Lee, Chan Brothers, NTUC LearningHub, Endowus via Nightfall, and Robinsons, Beyond The Vines and IKEA via Yotpo)":
   ("宗事件源自第三方服务商（SIA、SATS、Koufu、Secura、Swee Lee、Chan Brothers、NTUC LearningHub、经Nightfall的Endowus，以及经Yotpo的Robinsons、Beyond The Vines和IKEA）",
    "dikesan kepada penyedia pihak ketiga (SIA, SATS, Koufu, Secura, Swee Lee, Chan Brothers, NTUC LearningHub, Endowus melalui Nightfall, dan Robinsons, Beyond The Vines serta IKEA melalui Yotpo)"),
@@ -317,9 +321,9 @@ TR = {
  "Disclosed via PDPC undertaking. Ransomware encrypted, and likely exfiltrated, personal data on its server. Count not stated in public summary.":
   ("经PDPC承诺书披露。勒索软件加密并很可能窃取了其服务器上的个人资料。公开摘要未列出人数。", "Didedahkan melalui aku janji PDPC. Perisian tebusan menyulitkan, dan mungkin mencuri, data peribadi pada pelayannya. Jumlah tidak dinyatakan dalam ringkasan awam."),
  "UPDATE": ("更新", "KEMAS KINI"),
- "Singapore Pools (disclosed 29 Dec): identity-verification system accessed, found 26 Dec; about 494,000 people&rsquo;s names, ID numbers, addresses, dates of birth and nationalities, plus ~500 verification documents. No evidence betting accounts or balances were compromised. Earlier today: CTC Travel (disclosed 27 Dec; found late), Parkway Pantai, NTUC LearningHub and Endowus. Now 50 organisations.":
-  ("Singapore Pools（12月29日披露）：身份验证系统遭访问，12月26日发现；约49万4000人的姓名、身份号码、地址、出生日期及国籍，另有约500份验证文件。无证据显示投注账户或余额受影响。今天较早：CTC Travel（12月27日披露；较迟发现）、Parkway Pantai、NTUC LearningHub和Endowus。现共50家机构。",
-   "Singapore Pools (didedahkan 29 Dis): sistem pengesahan identiti diakses, ditemui 26 Dis; nama, nombor ID, alamat, tarikh lahir dan kewarganegaraan kira-kira 494,000 orang, serta ~500 dokumen pengesahan. Tiada bukti akaun pertaruhan atau baki terjejas. Lebih awal hari ini: CTC Travel (didedahkan 27 Dis; ditemui lewat), Parkway Pantai, NTUC LearningHub dan Endowus. Kini 50 organisasi."),
+ "Action for AIDS (disclosed 29 Dec): an anonymous ransom email on 28 Dec claimed client data was taken from its anonymous and mobile HIV testing registration system. AfA is investigating whether the claim is valid; police, the Communicable Diseases Agency and MOH notified. Earlier today: Singapore Pools, CTC Travel (disclosed 27 Dec; found late), Parkway Pantai, NTUC LearningHub and Endowus. Now 51 organisations.":
+  ("Action for AIDS（12月29日披露）：12月28日一封匿名勒索电邮声称从其匿名及流动艾滋病毒检测登记系统窃取了客户资料。AfA正调查该说法是否属实；已通知警方、传染病机构和卫生部。今天较早：Singapore Pools、CTC Travel（12月27日披露；较迟发现）、Parkway Pantai、NTUC LearningHub和Endowus。现共51家机构。",
+   "Action for AIDS (didedahkan 29 Dis): e-mel tebusan tanpa nama pada 28 Dis mendakwa data pelanggan diambil daripada sistem pendaftaran ujian HIV tanpa nama dan bergeraknya. AfA sedang menyiasat sama ada dakwaan itu benar; polis, Agensi Penyakit Berjangkit dan MOH telah dimaklumkan. Lebih awal hari ini: Singapore Pools, CTC Travel (didedahkan 27 Dis; ditemui lewat), Parkway Pantai, NTUC LearningHub dan Endowus. Kini 51 organisasi."),
  "&middot; Continued: who was hit, by sector &rarr;": ("&middot; 续：受影响机构（按行业）&rarr;", "&middot; Bersambung: siapa yang terjejas, mengikut sektor &rarr;"),
  # page 3
  "WHO WAS HIT,": ("谁受影响，", "SIAPA TERJEJAS,"),

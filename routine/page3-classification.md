@@ -42,7 +42,7 @@ Flag an organisation (`1`) only when it is a major operator in one of Singapore'
 
 Keep labels to about 16 characters; column widths are set per zone in `ZONES`, so widen a column if a label is cut off. Drop "Singapore" where the context makes it obvious (SIA, IKEA, Rolex) and use common short names (AIC, JCU Singapore).
 
-## Current classification (45 organisations)
+## Current classification (51 organisations)
 
 | Organisation | Sector | Key | Label | Type | CII sector |
 |---|---|---|---|---|---|
@@ -55,6 +55,7 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | Dementia Singapore | Healthcare & care | `hc` | Dementia SG | Non-profit (`NP`) |  |
 | Parkway Pantai (IHH) | Healthcare & care | `hc` | Parkway Pantai | Large enterprise / MNC (`L`) |  |
 | Mount Alvernia Hospital | Healthcare & care | `hc` | Mount Alvernia | Non-profit (`NP`) |  |
+| Action for AIDS | Healthcare & care | `hc` | Action for AIDS | Non-profit (`NP`) |  |
 | UOB-Kay Hian | Financial services | `fsi` | UOB-Kay Hian | Large enterprise / MNC (`L`) | Yes |
 | Azalea Investment Mgmt | Financial services | `fsi` | Azalea | Large enterprise / MNC (`L`) |  |
 | Moneysmart | Financial services | `fsi` | Moneysmart | Start-up (`SU`) |  |
