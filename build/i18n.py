@@ -268,9 +268,9 @@ TR = {
   ("12月27日在脸书上警告，其WhatsApp号码发出标题为“Travel Agency Latest Deals”、附有可能含恶意文件的垃圾信息；已就疑似账户被盗用报警。未说明顾客资料是否受影响。",
    "Memberi amaran di Facebook pada 27 Dis bahawa mesej WhatsApp spam bertajuk &ldquo;Travel Agency Latest Deals&rdquo; dengan fail yang mungkin berniat jahat dihantar daripada nombor WhatsAppnya; laporan polis dibuat atas syak akaun dirampas. Kesan terhadap data pelanggan tidak dinyatakan."),
  "Lottery &amp; betting operator (owned by the Tote Board)": ("彩票与博彩业者（新加坡赛马博彩管理局属下）", "Pengendali loteri &amp; pertaruhan (milik Tote Board)"),
- "Personal data of about 494,000 people compromised: names, identification numbers, residential addresses, dates of birth and nationalities. Reported by The Straits Times and The Business Times on 29 Dec.":
-  ("约49万4000人的个人资料遭泄露：姓名、身份号码、住址、出生日期及国籍。《海峡时报》和《商业时报》于12月29日报道。",
-   "Data peribadi kira-kira 494,000 orang terjejas: nama, nombor pengenalan, alamat kediaman, tarikh lahir dan kewarganegaraan. Dilaporkan oleh The Straits Times dan The Business Times pada 29 Dis."),
+ "Customer identity-verification system (branch and video-call sign-ups) accessed; found 26 Dec. Names, ID numbers, addresses, dates of birth and nationalities, plus ~500 verification documents. Singpass users unaffected; no evidence betting accounts, passwords or balances were compromised. Customers to be emailed 30 Dec.":
+  ("顾客身份验证系统（门店及视频通话登记）遭访问；12月26日发现。涉及姓名、身份号码、地址、出生日期及国籍，另有约500份验证文件。使用Singpass的顾客不受影响；无证据显示投注账户、密码或余额受影响。将于12月30日电邮通知顾客。",
+   "Sistem pengesahan identiti pelanggan (pendaftaran di cawangan dan melalui panggilan video) diakses; ditemui 26 Dis. Nama, nombor ID, alamat, tarikh lahir dan kewarganegaraan, serta ~500 dokumen pengesahan. Pengguna Singpass tidak terjejas; tiada bukti akaun pertaruhan, kata laluan atau baki terjejas. Pelanggan akan dimaklumkan melalui e-mel pada 30 Dis."),
  # page 2
  "THE SCALE &amp;": ("规模与", "SKALA &amp;"),
  "THE BUILD-UP": ("演变", "PERKEMBANGAN"),
@@ -317,9 +317,9 @@ TR = {
  "Disclosed via PDPC undertaking. Ransomware encrypted, and likely exfiltrated, personal data on its server. Count not stated in public summary.":
   ("经PDPC承诺书披露。勒索软件加密并很可能窃取了其服务器上的个人资料。公开摘要未列出人数。", "Didedahkan melalui aku janji PDPC. Perisian tebusan menyulitkan, dan mungkin mencuri, data peribadi pada pelayannya. Jumlah tidak dinyatakan dalam ringkasan awam."),
  "UPDATE": ("更新", "KEMAS KINI"),
- "Singapore Pools (disclosed 29 Dec): about 494,000 people&rsquo;s names, identification numbers, residential addresses, dates of birth and nationalities compromised, the largest count since NHG Health. Records total 4.3M+ across 18 quantified disclosures. Earlier today: CTC Travel (disclosed 27 Dec; found late), Parkway Pantai, NTUC LearningHub and Endowus. Now 50 organisations.":
-  ("Singapore Pools（12月29日披露）：约49万4000人的姓名、身份号码、住址、出生日期及国籍遭泄露，是继NHG Health之后最大的披露人数。记录总数为430万+，来自18宗公布人数的披露。今天较早：CTC Travel（12月27日披露；较迟发现）、Parkway Pantai、NTUC LearningHub和Endowus。现共50家机构。",
-   "Singapore Pools (didedahkan 29 Dis): nama, nombor pengenalan, alamat kediaman, tarikh lahir dan kewarganegaraan kira-kira 494,000 orang terjejas, jumlah terbesar sejak NHG Health. Jumlah rekod 4.3 juta+ daripada 18 pendedahan yang memberi jumlah. Lebih awal hari ini: CTC Travel (didedahkan 27 Dis; ditemui lewat), Parkway Pantai, NTUC LearningHub dan Endowus. Kini 50 organisasi."),
+ "Singapore Pools (disclosed 29 Dec): identity-verification system accessed, found 26 Dec; about 494,000 people&rsquo;s names, ID numbers, addresses, dates of birth and nationalities, plus ~500 verification documents. No evidence betting accounts or balances were compromised. Earlier today: CTC Travel (disclosed 27 Dec; found late), Parkway Pantai, NTUC LearningHub and Endowus. Now 50 organisations.":
+  ("Singapore Pools（12月29日披露）：身份验证系统遭访问，12月26日发现；约49万4000人的姓名、身份号码、地址、出生日期及国籍，另有约500份验证文件。无证据显示投注账户或余额受影响。今天较早：CTC Travel（12月27日披露；较迟发现）、Parkway Pantai、NTUC LearningHub和Endowus。现共50家机构。",
+   "Singapore Pools (didedahkan 29 Dis): sistem pengesahan identiti diakses, ditemui 26 Dis; nama, nombor ID, alamat, tarikh lahir dan kewarganegaraan kira-kira 494,000 orang, serta ~500 dokumen pengesahan. Tiada bukti akaun pertaruhan atau baki terjejas. Lebih awal hari ini: CTC Travel (didedahkan 27 Dis; ditemui lewat), Parkway Pantai, NTUC LearningHub dan Endowus. Kini 50 organisasi."),
  "&middot; Continued: who was hit, by sector &rarr;": ("&middot; 续：受影响机构（按行业）&rarr;", "&middot; Bersambung: siapa yang terjejas, mengikut sektor &rarr;"),
  # page 3
  "WHO WAS HIT,": ("谁受影响，", "SIAPA TERJEJAS,"),
