@@ -147,6 +147,7 @@ TR = {
   ("宗事件源自第三方服务商（SIA、SATS、Koufu、Secura、Swee Lee、Chan Brothers、NTUC LearningHub、经Nightfall的Endowus，以及经Yotpo的Robinsons、Beyond The Vines和IKEA）",
    "dikesan kepada penyedia pihak ketiga (SIA, SATS, Koufu, Secura, Swee Lee, Chan Brothers, NTUC LearningHub, Endowus melalui Nightfall, dan Robinsons, Beyond The Vines serta IKEA melalui Yotpo)"),
  "DECEMBER": ("十二月", "DISEMBER"),
+ "ORGANISATIONS BY SECTOR": ("按行业划分的机构", "ORGANISASI MENGIKUT SEKTOR"),
  "NEW": ("新", "BARU"),
  "Confirmed / exfiltrated data": ("已确认／数据外泄", "Disahkan / data dicuri keluar"),
  "Confirmed unauthorised access": ("已确认未经授权访问", "Akses tanpa kebenaran disahkan"),

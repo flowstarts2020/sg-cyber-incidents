@@ -208,17 +208,17 @@ ORGS = {
  "Secura Group":("corp","Secura Group","S",0), "GMP Recruitment Services":("corp","GMP Recruitment","S",0),
  "YMCA":("edu","YMCA","NP",0), "NTUC LearningHub":("edu","NTUC LearningHub","L",0), "Parkway Pantai (IHH)":("hc","Parkway Pantai","L",0), "James Cook University":("edu","JCU Singapore","L",0),
 }
-# key: (label, short name for the lede, colour, x, y, column widths) - x/y are pixel positions on the 1440px-wide map (see sg_outline.json)
+# key: (label, short name for the lede, colour). Badge positions on the map are computed (see badge layout below).
 ZONES = {
- "dig":("Digital platforms","digital platforms","#ff7cc8",460,106,[136,104]),
- "hc":("Healthcare &amp; care","healthcare","#ff6b8b",208,208,[140,150,150,158,148]),
- "fsi":("Financial services","financial services","#7ad65a",166,299,[150,112,140,138]),
- "tel":("Telcos &amp; media","telcos and media","#b48bff",756,299,[80,134]),
- "edu":("Education &amp; NGOs","education and NGOs","#c9d1e6",1092,386,[160]),
- "ret":("Retail, F&amp;B &amp; brands","retail","#ffa04d",108,408,[170,112,100,112,118]),
- "avi":("Aviation &amp; transport","aviation and transport","#6aa6ff",788,393,[154,116]),
- "corp":("Business services","business services","#a3aecb",1068,298,[160]),
- "trv":("Travel &amp; hospitality","travel","#3fdcc9",518,498,[146,126]),
+ "dig":("Digital platforms","digital platforms","#ff7cc8"),
+ "hc":("Healthcare &amp; care","healthcare","#ff6b8b"),
+ "fsi":("Financial services","financial services","#7ad65a"),
+ "tel":("Telcos &amp; media","telcos and media","#b48bff"),
+ "edu":("Education &amp; NGOs","education and NGOs","#c9d1e6"),
+ "ret":("Retail, F&amp;B &amp; brands","retail","#ffa04d"),
+ "avi":("Aviation &amp; transport","aviation and transport","#6aa6ff"),
+ "corp":("Business services","business services","#a3aecb"),
+ "trv":("Travel &amp; hospitality","travel","#3fdcc9"),
 }
 TYPES = [("L","Large enterprise / MNC"),("S","SME"),("SU","Start-up"),("P","Public sector"),("NP","Non-profit")]
 ESTIMATED = "Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment, NTUC LearningHub and CTC Travel"
@@ -229,18 +229,22 @@ STATUS.update({r[1]:(r[3], r[6] if len(r) > 6 else 0) for r in OCTNOV})
 missing = set(STATUS) - set(ORGS); extra = set(ORGS) - set(STATUS)
 assert not missing and not extra, ("classify on page 3", missing, extra)
 
-ROWH, HEAD, PAD, CGAP = 23, 28, 10, 8
-def zone_html(k):
-    label, _, col, x, y, colw = ZONES[k]; ncol = len(colw)
+STORDER = {"red":0, "yel":1, "blu":2}
+def members(k):
     items = [(n,)+v for n,v in ORGS.items() if v[0]==k]
-    nrow = -(-len(items)//ncol)
-    w, h = PAD*2 + sum(colw) + CGAP*(ncol-1), HEAD + nrow*ROWH + PAD
-    chips = []
-    for n,_,short,t,cii in items:
-        st, new = STATUS[n]
-        chips.append(f'<div class="chip{" cnew" if new else ""}"><i class="sd {st}"></i><span>{short}</span><em class="tt t{t}">{t}</em>{"<b class=cii>&#9670;</b>" if cii else ""}</div>')
-    return (x, y, w, h), f'<div class="zone" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;--zc:{col}"><div class="zh"><span>{label}</span><b>{len(items)}</b></div><div class="zg" style="grid-template-columns:{' '.join(f'{c}px' for c in colw)}">{"".join(chips)}</div></div>'
-
+    return sorted(items, key=lambda it: (STORDER[STATUS[it[0]][0]], it[2].lower()))
+def chip(it):
+    n,_,short,t,cii = it; st, new = STATUS[n]
+    return f'<div class="chip{" cnew" if new else ""}"><i class="sd {st}"></i><span>{short}</span>{"<b class=cii>&#9670;</b>" if cii else ""}<em class="tt t{t}">{t}</em></div>'
+def plain(h): return re.sub(r"&\w+;", "&", h)
+BH = 40
+def badge_w(k): return round(len(plain(ZONES[k][0]))*9.8 + 72)
+def badge_html(k, x, y):
+    label, _, col = ZONES[k]
+    return f'<div class="zbadge" style="left:{x}px;top:{y}px;width:{badge_w(k)}px;--zc:{col}"><span>{label}</span><b>{len(members(k))}</b></div>'
+def seccard(k):
+    label, _, col = ZONES[k]; its = members(k)
+    return f'<div class="sc" style="--zc:{col}"><div class="sch"><span>{label}</span><b>{len(its)}</b></div><div class="scl" style="grid-template-rows:repeat({-(-len(its)//2)},29px)">{"".join(chip(i) for i in its)}</div></div>'
 OUTL = json.loads((OUT/"sg_outline.json").read_text())
 def path(pts): return "M"+"L".join(f"{x},{y}" for x,y in pts)+"Z"
 LANDD = path(OUTL["pts"]) + "".join(path(i) for i in OUTL["islands"])
@@ -280,9 +284,17 @@ def inside(x,y,P=OUTL["pts"]):
         (x1,y1),(x2,y2)=P[i-1],P[i]
         if (y1>y)!=(y2>y) and x < x1+(y-y1)*(x2-x1)/(y2-y1): c=not c
     return c
+# badge layout: three rows of three on the island, widest badges on the widest (southern) row, spaced evenly
+ROWS = [(200, 204, 996, 3), (300, 160, 1248, 3), (400, 100, 1308, 3)]   # (top y, left x, right x, badges) of each row's usable band
+bysize = sorted(ZONES, key=badge_w)
 boxes, zhtml = [], []
-for k in ZONES:
-    b, h = zone_html(k); boxes.append((k,b)); zhtml.append(h)
+i0 = 0
+for y,x0,x1,nb in ROWS:
+    ks = bysize[i0:i0+nb]; i0 += nb
+    gap = (x1 - x0 - sum(badge_w(k) for k in ks)) / (len(ks)+1)
+    x = x0 + gap
+    for k in ks:
+        boxes.append((k,(round(x),y,badge_w(k),BH))); zhtml.append(badge_html(k, round(x), y)); x += badge_w(k) + gap
 for k,(x,y,w,h) in boxes:   # layout check: zones stay on the island and don't overlap
     edge = [(x+d,y) for d in range(0,w+1,6)]+[(x+d,y+h) for d in range(0,w+1,6)]+[(x,y+d) for d in range(0,h+1,6)]+[(x+w,y+d) for d in range(0,h+1,6)]
     for cx,cy in edge:
@@ -308,6 +320,8 @@ p3 = f'''
 <div class="mapwrap" style="height:{OUTL["h"]}px">{mapsvg()}
 {"".join(zhtml)}
 <div class="mapnote">Zones group organisations by sector; they do not show where incidents happened.</div></div>
+<div class="sh"><h3>ORGANISATIONS BY SECTOR</h3><em></em></div>
+<div class="scg">{"".join(seccard(k) for k in sorted(ZONES, key=lambda k: -len(members(k))))}</div>
 <div class="mkey"><div><i class="sd red"></i>Confirmed unauthorised access</div><div><i class="sd yel"></i>Confirmed / exfiltrated data</div><div><i class="sd blu"></i>Still under investigation</div><div><b class="cii">&#9670;</b>In a CII sector</div><div><span class="cnew kx">Name</span>Added this update</div></div>
 <div class="p3g">
 <div class="panel"><div class="ph">BY ORGANISATION TYPE</div>{tbars}<p class="note">SME: annual revenue up to S$100M or up to 200 staff (Enterprise Singapore). Size is estimated where not published: {ESTIMATED}.</p></div>
