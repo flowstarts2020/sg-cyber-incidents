@@ -1,0 +1,396 @@
+#!/usr/bin/env python3
+"""Chinese (zh) and Malay (ms) versions of the tracker pages for the live page's language buttons.
+
+How it works
+- translate(html, lang) swaps each text node of a generated page (p1/p2/p3.html) for its translation.
+- Fixed text is looked up in TR: {English text exactly as it appears in the HTML: (Chinese, Malay)}.
+  Keys keep HTML entities as gen.py writes them (&amp; &ndash; &rsquo; ...).
+- Text that changes every run (counts, dates, times, the "as at" footnotes, the page-3 lede, the
+  page-2 UPDATE box headings) is handled by the pattern rules in rule().
+- Organisation names stay in English in every language.
+- Anything not found falls back to English and is listed by missing(), so each update run can add
+  the new card text, update box text and any changed stat text to TR.
+"""
+import re
+
+MON = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+MS_MON = ["JAN", "FEB", "MAC", "APR", "MEI", "JUN", "JUL", "OGO", "SEP", "OKT", "NOV", "DIS"]
+
+def _m(mon):
+    return MON.index(mon[:3].upper()) + 1
+
+def tm(t, lang):
+    """'1.45pm' / '9pm' / '11.30am' -> 下午1时45分 / 1.45 petang."""
+    m = re.fullmatch(r"(\d{1,2})(?:\.(\d{2}))?(am|pm)", t.strip())
+    if not m:
+        return t
+    h, mi, ap = int(m.group(1)), m.group(2), m.group(3)
+    if lang == "zh":
+        return f"{'上午' if ap == 'am' else '下午' if h < 6 or h == 12 else '晚上'}{h}时" + (f"{int(mi)}分" if mi and mi != "00" else "")
+    part = "pagi" if ap == "am" else ("tengah hari" if h == 12 else "petang" if h < 7 else "malam")
+    return f"{h}{'.' + mi if mi else ''} {part}"
+
+def dt(d, lang, year=True):
+    """'29 Dec 2026' or '29 Dec' -> 2026年12月29日 / 29 Dis 2026."""
+    m = re.fullmatch(r"(\d{1,2}) ([A-Za-z]{3})(?: (\d{4}))?", d.strip())
+    if not m:
+        return d
+    day, mon, yr = int(m.group(1)), _m(m.group(2)), m.group(3)
+    if lang == "zh":
+        return (f"{yr}年" if yr and year else "") + f"{mon}月{day}日"
+    return f"{day} {MS_MON[mon - 1].title()}" + (f" {yr}" if yr and year else "")
+
+def asat(s, lang):
+    """'29 Dec 2026, 1.45pm SGT' -> 2026年12月29日下午1时45分（新加坡时间） / 29 Dis 2026, 1.45 petang (waktu Singapura)."""
+    m = re.fullmatch(r"(.+?), (\S+?)(?: SGT)?", s.strip())
+    if not m:
+        return s
+    if lang == "zh":
+        return f"{dt(m.group(1), 'zh')}{tm(m.group(2), 'zh')}（新加坡时间）"
+    return f"{dt(m.group(1), 'ms')}, {tm(m.group(2), 'ms')} (waktu Singapura)"
+
+SECT = {  # page-3 lede short sector names (ZONES[k][1] in gen.py)
+    "financial services": ("金融服务", "perkhidmatan kewangan"), "healthcare": ("医疗", "penjagaan kesihatan"),
+    "retail": ("零售", "runcit"), "digital platforms": ("数码平台", "platform digital"),
+    "telcos and media": ("电信与媒体", "telko dan media"), "education and NGOs": ("教育与非政府组织", "pendidikan dan NGO"),
+    "aviation and transport": ("航空与交通", "penerbangan dan pengangkutan"), "business services": ("商业服务", "perkhidmatan perniagaan"),
+    "travel": ("旅游", "pelancongan"),
+}
+
+FOOT_ZH = ("根据截至{a}的公开披露。日期为披露日期，而非入侵日期。数字为机构公布的估计；“未披露”表示没有公开人数。"
+           "本追踪表包括经个人资料保护委员会（PDPC）裁决首次公开的事件，这些事件发生于披露前数月。"
+           "条目与Paul Lee整理的《2026年新加坡网络安全事件时间表》交叉核对（来源：《海峡时报》、亚洲新闻台、《商业时报》、AsiaOne、《联合早报》、监管通告）。"
+           "Parking.sg为政府开发的应用。完整更新记录（英文）请切换至English。")
+FOOT_MS = ("Berdasarkan pendedahan awam setakat {a}. Tarikh ialah tarikh pendedahan, bukan tarikh pencerobohan. "
+           "Angka ialah anggaran yang dilaporkan organisasi; &ldquo;tidak didedahkan&rdquo; bermakna tiada jumlah awam dinyatakan. "
+           "Penjejak ini termasuk insiden yang mula didedahkan melalui keputusan PDPC, yang berlaku beberapa bulan sebelum didedahkan. "
+           "Entri disemak silang dengan &ldquo;Singapore Cyber Incidents Timeline 2026&rdquo; susunan Paul Lee (sumber: Straits Times, CNA, AsiaOne, "
+           "Business Times, Lianhe Zaobao, notis kawal selia). Parking.sg ialah aplikasi yang dibina kerajaan. "
+           "Log kemas kini penuh (Bahasa Inggeris): tukar ke English.")
+FOOT3_ZH = ("根据截至{a}的公开披露。行业及机构类型标签为本追踪表根据公开资料自行分类。"
+            "地图：包含来自data.gov.sg的2014年总蓝图分区边界（网络版）资料，依据新加坡开放数据许可证1.0版使用。")
+FOOT3_MS = ("Berdasarkan pendedahan awam setakat {a}. Tag sektor dan jenis organisasi ialah klasifikasi penjejak ini sendiri daripada maklumat awam. "
+            "Peta: mengandungi maklumat daripada Master Plan 2014 Subzone Boundary (Web) dari data.gov.sg, digunakan di bawah Singapore Open Data Licence versi 1.0.")
+
+def rule(t, lang):
+    """Pattern translations for text that changes from run to run. Returns None if no rule applies."""
+    z = lang == "zh"
+    m = re.fullmatch(r"(\d{2}) ([A-Z]{3})", t)                                   # card / row date
+    if m:
+        return f"{_m(m.group(2))}月{int(m.group(1))}日" if z else f"{m.group(1)} {MS_MON[_m(m.group(2)) - 1]}"
+    m = re.fullmatch(r"(\d{1,2}) ([A-Z]{3}) &ndash; (\d{1,2}) ([A-Z]{3}) (\d{4})", t)   # kicker range
+    if m:
+        a, b, c, d, y = m.groups()
+        if z:
+            return f"{y}年{_m(b)}月{int(a)}日 &ndash; {_m(d)}月{int(c)}日"
+        return f"{a} {MS_MON[_m(b) - 1]} &ndash; {c} {MS_MON[_m(d) - 1]} {y}"
+    m = re.fullmatch(r"(\d+) ORGANISATIONS\.", t)
+    if m:
+        return f"{m.group(1)}家机构。" if z else f"{m.group(1)} ORGANISASI."
+    m = re.fullmatch(r"([\d.]+)M\+ RECORDS\.", t)
+    if m:
+        return f"{float(m.group(1)) * 100:g}万+条记录。" if z else f"{m.group(1)} JUTA+ REKOD."
+    m = re.fullmatch(r"([\d.]+)M\+", t)                                            # stat card total
+    if m:
+        return f"{float(m.group(1)) * 100:g}万+" if z else f"{m.group(1)} juta+"
+    m = re.fullmatch(r"records across the (\d+) disclosures that gave a count", t)
+    if m:
+        return f"条记录，来自{m.group(1)}宗公布人数的披露" if z else f"rekod daripada {m.group(1)} pendedahan yang memberi jumlah"
+    m = re.fullmatch(r"(\d+) incidents", t)
+    if m:
+        return f"{m.group(1)}宗事件" if z else f"{m.group(1)} insiden"
+    m = re.fullmatch(r"(\d+) of (\d+)", t)
+    if m:
+        return f"{m.group(1)} / {m.group(2)}" if z else f"{m.group(1)} daripada {m.group(2)}"
+    m = re.fullmatch(r"Changes on (\d{1,2} \w{3}), (\S+)", t)
+    if m:
+        return f"{dt(m.group(1), 'zh')}{tm(m.group(2), 'zh')}的更新" if z else f"Perubahan pada {dt(m.group(1), 'ms')}, {tm(m.group(2), 'ms')}"
+    m = re.fullmatch(r"Since the (\d{1,2} \w{3}), (\S+) SGT edition", t)
+    if m:
+        return f"自{dt(m.group(1), 'zh')}{tm(m.group(2), 'zh')}版本以来" if z else f"Sejak edisi {dt(m.group(1), 'ms')}, {tm(m.group(2), 'ms')}"
+    m = re.fullmatch(r"All (\d+) organisations, grouped into (\d+) sectors on a map of Singapore\. (.+) account for (\d+) of them\. "
+                     r"Dot colour shows incident status; the tag shows organisation type\.", t)
+    if m:
+        n, k, secs, c = m.groups()
+        parts = [p.strip() for p in re.split(r",| and ", secs) if p.strip()]
+        names = [SECT.get(p.lower(), (p, p))[0 if z else 1] for p in parts]
+        if z:
+            return f"全部{n}家机构按{k}个行业分布在新加坡地图上。{'、'.join(names[:-1])}和{names[-1]}占其中{c}家。圆点颜色代表事件状态；标签代表机构类型。"
+        s = ", ".join(names[:-1]) + " dan " + names[-1]
+        return (f"Kesemua {n} organisasi, dikumpulkan kepada {k} sektor pada peta Singapura. {s[0].upper() + s[1:]} membentuk {c} daripadanya. "
+                "Warna titik menunjukkan status insiden; tag menunjukkan jenis organisasi.")
+    m = re.match(r"Based on public disclosures as at (.+? SGT)\.", t)
+    if m:
+        a = asat(m.group(1), lang)
+        if "Sector and organisation-type tags" in t:
+            return (FOOT3_ZH if z else FOOT3_MS).format(a=a)
+        return (FOOT_ZH if z else FOOT_MS).format(a=a)
+    return None
+
+# English text exactly as in the HTML: (Chinese, Malay)
+TR = {
+ # page 1: heading, stats, legend
+ "SINGAPORE": ("新加坡", "SINGAPURA"),
+ "Two months of disclosed cyber incidents in Singapore.": ("新加坡两个月来已披露的网络安全事件。", "Dua bulan insiden siber yang didedahkan di Singapura."),
+ "Healthcare, finance and fintech, a card issuer, a recruitment agency, telcos, aviation, retail, consumer apps and a government app all reported breaches. Changi Airport Group's 1.7 million passenger records and NHG Health's 1.1 million patients and residents make up nearly three-quarters of everything quantified.":
+  ("医疗、金融与金融科技、一家发卡机构、一家招聘公司、电信、航空、零售、消费应用及一个政府应用都通报了数据外泄。樟宜机场集团的170万条乘客记录和NHG Health的110万名病人及居民，占所有已量化数字近四分之三。",
+   "Penjagaan kesihatan, kewangan dan fintech, sebuah pengeluar kad, sebuah agensi pengambilan pekerja, telko, penerbangan, runcit, aplikasi pengguna dan sebuah aplikasi kerajaan semuanya melaporkan pencerobohan. 1.7 juta rekod penumpang Changi Airport Group dan 1.1 juta pesakit serta penduduk NHG Health membentuk hampir tiga suku daripada semua angka yang dikira."),
+ "organisations disclosed incidents": ("家机构披露事件", "organisasi mendedahkan insiden"),
+ "healthcare &amp; care organisations hit: six in Oct&ndash;Nov, then NHG Health (24 Dec), Mount Alvernia (26 Dec) and Parkway Pantai (29 Dec)":
+  ("家医疗与护理机构受影响：10至11月有六家，之后是NHG Health（12月24日）、Mount Alvernia（12月26日）和Parkway Pantai（12月29日）",
+   "organisasi penjagaan kesihatan terjejas: enam pada Okt&ndash;Nov, kemudian NHG Health (24 Dis), Mount Alvernia (26 Dis) dan Parkway Pantai (29 Dis)"),
+ "traced to third-party providers (SIA, SATS, Koufu, Secura, Swee Lee, Chan Brothers, NTUC LearningHub, Endowus via Nightfall, and Robinsons, Beyond The Vines and IKEA via Yotpo)":
+  ("宗事件源自第三方服务商（SIA、SATS、Koufu、Secura、Swee Lee、Chan Brothers、NTUC LearningHub、经Nightfall的Endowus，以及经Yotpo的Robinsons、Beyond The Vines和IKEA）",
+   "dikesan kepada penyedia pihak ketiga (SIA, SATS, Koufu, Secura, Swee Lee, Chan Brothers, NTUC LearningHub, Endowus melalui Nightfall, dan Robinsons, Beyond The Vines serta IKEA melalui Yotpo)"),
+ "DECEMBER": ("十二月", "DISEMBER"),
+ "NEW": ("新", "BARU"),
+ "Confirmed / exfiltrated data": ("已确认／数据外泄", "Disahkan / data dicuri keluar"),
+ "Confirmed unauthorised access": ("已确认未经授权访问", "Akses tanpa kebenaran disahkan"),
+ "Still under investigation": ("仍在调查中", "Masih disiasat"),
+ "Number not disclosed": ("未披露人数", "Jumlah tidak didedahkan"),
+ "Impact under investigation": ("影响仍在调查", "Kesan masih disiasat"),
+ "Confirmed": ("已确认", "Disahkan"),
+ "unauthorised access": ("未经授权访问", "akses tanpa kebenaran"),
+ "Confirmed /": ("已确认／", "Disahkan /"),
+ "exfiltrated data": ("数据外泄", "data dicuri keluar"),
+ "data impact": ("（数据影响）", "(kesan data)"),
+ "&middot; Continued: largest counts and October&ndash;November incidents &rarr;": ("&middot; 续：最大披露数字及10至11月事件 &rarr;", "&middot; Bersambung: jumlah terbesar dan insiden Oktober&ndash;November &rarr;"),
+ # card units
+ "investors &amp; bondholders": ("名投资者与债券持有人", "pelabur &amp; pemegang bon"),
+ "clients": ("名客户", "pelanggan"), "shareholders": ("名股东", "pemegang saham"), "diners": ("名食客", "pengunjung restoran"),
+ "passengers": ("名乘客", "penumpang"), "parking records": ("条停车记录", "rekod letak kereta"), "customers": ("名顾客", "pelanggan"),
+ "people": ("人", "orang"), "patients": ("名病人", "pesakit"),
+ # card subtitles
+ "Private equity investment": ("私募股权投资", "Pelaburan ekuiti persendirian"),
+ "Brokerage": ("证券经纪", "Broker saham"),
+ "Telecommunications operator": ("电信业者", "Pengendali telekomunikasi"),
+ "Co-living operator": ("共居业者", "Pengendali penginapan bersama"),
+ "Security services (SGX Catalist-listed)": ("保安服务（新交所凯利板上市）", "Perkhidmatan keselamatan (tersenarai di SGX Catalist)"),
+ "Electronic payment services": ("电子支付服务", "Perkhidmatan pembayaran elektronik"),
+ "F&amp;B operations platform": ("餐饮营运平台", "Platform operasi F&amp;B"),
+ "Aviation &amp; air cargo hub": ("航空与空运枢纽", "Hab penerbangan &amp; kargo udara"),
+ "Private education (SG campus)": ("私立教育（新加坡校区）", "Pendidikan swasta (kampus SG)"),
+ "Online automotive platform": ("网上汽车平台", "Platform automotif dalam talian"),
+ "Government parking app (Open Government Products)": ("政府停车应用（开放政府产品署）", "Aplikasi letak kereta kerajaan (Open Government Products)"),
+ "F&amp;B / food court operator": ("餐饮／美食阁业者", "Pengendali F&amp;B / medan selera"),
+ "Music instruments retailer": ("乐器零售商", "Peruncit alat muzik"),
+ "Travel agency (incl. Chan's World Holidays)": ("旅行社（包括Chan's World Holidays）", "Agensi pelancongan (termasuk Chan's World Holidays)"),
+ "Department store (Yotpo loyalty platform)": ("百货公司（Yotpo会员积分平台）", "Gedung beli-belah (platform kesetiaan Yotpo)"),
+ "Online drinks delivery (Asia Pacific Breweries)": ("网上饮料配送（亚太酿酒厂）", "Penghantaran minuman dalam talian (Asia Pacific Breweries)"),
+ "Pawnbroker (SGX-listed)": ("当铺（新交所上市）", "Pajak gadai (tersenarai di SGX)"),
+ "Fashion brand (Yotpo loyalty platform)": ("时尚品牌（Yotpo会员积分平台）", "Jenama fesyen (platform kesetiaan Yotpo)"),
+ "Wine &amp; spirits wholesaler": ("葡萄酒与烈酒批发商", "Pemborong wain &amp; minuman keras"),
+ "Cross-border payments (fintech)": ("跨境支付（金融科技）", "Pembayaran rentas sempadan (fintech)"),
+ "Personal finance platform": ("个人理财平台", "Platform kewangan peribadi"),
+ "Home furnishing retailer (Yotpo reviews platform)": ("家居零售商（Yotpo评论平台）", "Peruncit perabot rumah (platform ulasan Yotpo)"),
+ "Luxury watchmaker (Singapore customers)": ("名表制造商（新加坡顾客）", "Pembuat jam tangan mewah (pelanggan Singapura)"),
+ "Pawnbroking &amp; jewellery (Maxi-Cash, Lee Hwa, Goldheart)": ("典当与珠宝（Maxi-Cash、利华、Goldheart）", "Pajak gadai &amp; barang kemas (Maxi-Cash, Lee Hwa, Goldheart)"),
+ "Mall &amp; workspace rewards app": ("商场与办公空间奖励应用", "Aplikasi ganjaran pusat beli-belah &amp; ruang kerja"),
+ "Public healthcare cluster (with Synapxe)": ("公共医疗集群（与Synapxe）", "Kluster kesihatan awam (bersama Synapxe)"),
+ "Private hospital": ("私立医院", "Hospital swasta"),
+ "Travel booking platform (hotel bookings)": ("旅游预订平台（酒店预订）", "Platform tempahan pelancongan (tempahan hotel)"),
+ "Bank (Maybank2u SG Web banking)": ("银行（Maybank2u SG网上银行）", "Bank (perbankan web Maybank2u SG)"),
+ "Digital wealth platform (via vendor Nightfall)": ("数码理财平台（经供应商Nightfall）", "Platform kekayaan digital (melalui vendor Nightfall)"),
+ "Training provider (via a third-party provider)": ("培训机构（经第三方服务商）", "Penyedia latihan (melalui penyedia pihak ketiga)"),
+ "Private hospitals (Gleneagles, Mount Elizabeth, Novena, Parkway East)": ("私立医院（鹰阁、伊丽莎白、诺维娜、百汇东海岸）", "Hospital swasta (Gleneagles, Mount Elizabeth, Novena, Parkway East)"),
+ # card descriptions (December)
+ "Names, emails, contact details, NRIC and passport numbers accessed without authorisation.":
+  ("姓名、电邮、联络资料、身份证及护照号码遭未经授权访问。", "Nama, e-mel, butiran hubungan, nombor NRIC dan pasport diakses tanpa kebenaran."),
+ "Count raised from ~85,000 on 22 Dec after review of its account opening service. NRIC/FIN, passport, contact, trading account and employment details. MAS said assets were safe; no unauthorised transactions found.":
+  ("12月22日检讨开户服务后，人数从约8万5000人上调。涉及身份证／准证、护照、联络、交易账户及就业资料。金管局表示资产安全，未发现未经授权交易。",
+   "Jumlah dinaikkan daripada ~85,000 pada 22 Dis selepas semakan perkhidmatan pembukaan akaun. NRIC/FIN, pasport, butiran hubungan, akaun dagangan dan pekerjaan. MAS berkata aset selamat; tiada transaksi tanpa kebenaran ditemui."),
+ "Breach detected 25 Nov. Subscribers' names, NRIC, contact details and residential addresses compromised.":
+  ("11月25日发现入侵。用户姓名、身份证号码、联络资料及住址遭泄露。", "Pencerobohan dikesan 25 Nov. Nama, NRIC, butiran hubungan dan alamat kediaman pelanggan terjejas."),
+ "Unauthorised third-party access to its Campus student hostel website. No highly sensitive personal data reported.":
+  ("第三方未经授权访问其Campus学生宿舍网站。未报告涉及高度敏感个人资料。", "Akses tanpa kebenaran oleh pihak ketiga ke laman web asrama pelajar Campus. Tiada data peribadi yang sangat sensitif dilaporkan."),
+ "Former scrutineering provider Reliance Advisory Services had its Microsoft 365 accessed; documents incl. a 2023 shareholder register with names, ID numbers, addresses and shareholdings were extracted and published. Secura's own systems not involved.":
+  ("前监票服务商Reliance Advisory Services的Microsoft 365遭入侵；包括2023年股东名册（含姓名、身份号码、地址及持股）在内的文件被窃取并公开。Secura本身系统未受影响。",
+   "Microsoft 365 bekas penyedia pemeriksa undi Reliance Advisory Services diceroboh; dokumen termasuk daftar pemegang saham 2023 dengan nama, nombor ID, alamat dan pegangan saham dicuri dan diterbitkan. Sistem Secura sendiri tidak terlibat."),
+ "Unauthorised server access disrupted online services, later partly restored. Whether customer data was accessed is not yet established.":
+  ("服务器遭未经授权访问，导致网上服务中断，后来部分恢复。顾客资料是否被访问尚未确定。", "Akses tanpa kebenaran ke pelayan mengganggu perkhidmatan dalam talian, kemudian dipulihkan sebahagiannya. Sama ada data pelanggan diakses masih belum dipastikan."),
+ "Order records compromised across 74 merchant accounts using the platform.":
+  ("使用该平台的74个商家账户的订单记录遭泄露。", "Rekod pesanan terjejas merentasi 74 akaun peniaga yang menggunakan platform itu."),
+ "Cloud support environment breached; flight-booking data incl. passport information exfiltrated. Airport operations unaffected.":
+  ("云端支持环境遭入侵；包括护照资料在内的航班预订数据被窃取。机场运作未受影响。", "Persekitaran sokongan awan diceroboh; data tempahan penerbangan termasuk maklumat pasport dicuri. Operasi lapangan terbang tidak terjejas."),
+ "Current and former students' contact, residential and identification details exposed from Singapore systems.":
+  ("新加坡系统中现有及前学生的联络、住址及身份资料外泄。", "Butiran hubungan, kediaman dan pengenalan pelajar semasa dan bekas terdedah daripada sistem Singapura."),
+ "Shared membership records: names, email, mobile, date of birth, address and vehicle registration possibly accessed. Passwords reset.":
+  ("共用会员记录：姓名、电邮、手机号码、出生日期、地址及车牌号码可能遭访问。密码已重设。", "Rekod keahlian dikongsi: nama, e-mel, nombor telefon bimbit, tarikh lahir, alamat dan nombor pendaftaran kenderaan mungkin diakses. Kata laluan ditetapkan semula."),
+ "Accessed on 12 Dec via a misconfigured third-party login service: licence plates, parking locations, times and amounts paid. No names, NRIC or card data.":
+  ("12月12日经配置错误的第三方登录服务遭访问：车牌、停车地点、时间及缴付金额。不涉及姓名、身份证或银行卡资料。", "Diakses pada 12 Dis melalui perkhidmatan log masuk pihak ketiga yang salah konfigurasi: nombor plat, lokasi letak kereta, masa dan jumlah dibayar. Tiada nama, NRIC atau data kad."),
+ "Archived backup at a former IT vendor accessed: names, email, mobile, encrypted passwords up to Apr 2022. No card details. Occurred May 2026.":
+  ("前IT供应商存放的存档备份遭访问：截至2022年4月的姓名、电邮、手机号码及加密密码。不涉及银行卡资料。事发于2026年5月。", "Sandaran arkib di bekas vendor IT diakses: nama, e-mel, nombor telefon bimbit, kata laluan disulitkan sehingga Apr 2022. Tiada butiran kad. Berlaku Mei 2026."),
+ "Service provider confirmed on 13 Dec that customers' names, emails and/or phone numbers were downloaded. No payment data or passwords affected.":
+  ("服务商于12月13日确认，顾客的姓名、电邮及／或电话号码被下载。付款资料及密码未受影响。", "Penyedia perkhidmatan mengesahkan pada 13 Dis bahawa nama, e-mel dan/atau nombor telefon pelanggan dimuat turun. Tiada data pembayaran atau kata laluan terjejas."),
+ "Third-party server supporting booking systems accessed on 10 Dec: passport details, emails and contact numbers. No card or bank data.":
+  ("支持订票系统的第三方服务器于12月10日遭访问：护照资料、电邮及联络号码。不涉及银行卡或银行资料。", "Pelayan pihak ketiga yang menyokong sistem tempahan diakses pada 10 Dis: butiran pasport, e-mel dan nombor hubungan. Tiada data kad atau bank."),
+ "Yotpo confirmed on 13 Dec that a third party downloaded merchant data: names, emails, mobile numbers and order details. No payment data held.":
+  ("Yotpo于12月13日确认，第三方下载了商家数据：姓名、电邮、手机号码及订单资料。未存有付款资料。", "Yotpo mengesahkan pada 13 Dis bahawa pihak ketiga memuat turun data peniaga: nama, e-mel, nombor telefon bimbit dan butiran pesanan. Tiada data pembayaran disimpan."),
+ "Cloud storage accessed, flagged by internal alert on 4 Dec. Names, partial NRIC, contact details and transaction records; download not ruled out.":
+  ("云端存储遭访问，12月4日由内部警报发现。涉及姓名、部分身份证号码、联络资料及交易记录；不排除已被下载。", "Storan awan diakses, dikesan melalui amaran dalaman pada 4 Dis. Nama, NRIC separa, butiran hubungan dan rekod transaksi; muat turun tidak diketepikan."),
+ "Customer support system accessed on 14 Dec: names, NRIC/FIN, phone and email of past and present customers. Under 20 uploaded documents leaked. No payment data or passwords.":
+  ("客服系统于12月14日遭访问：现有及前顾客的姓名、身份证／准证号码、电话及电邮。少于20份上传文件外泄。不涉及付款资料或密码。", "Sistem sokongan pelanggan diakses pada 14 Dis: nama, NRIC/FIN, telefon dan e-mel pelanggan lama dan semasa. Kurang 20 dokumen yang dimuat naik bocor. Tiada data pembayaran atau kata laluan."),
+ "Unauthorised access on certain servers detected 16 Dec; servers isolated. Still establishing whether personal data stored on them was accessed.":
+  ("12月16日发现部分服务器遭未经授权访问；服务器已隔离。仍在确定其中的个人资料是否遭访问。", "Akses tanpa kebenaran pada beberapa pelayan dikesan 16 Dis; pelayan diasingkan. Masih menentukan sama ada data peribadi di dalamnya diakses."),
+ "Alerted by Yotpo on 11 Dec: customer emails and, where held, names, phone numbers and order details compromised. Own website, stores and systems not affected.":
+  ("12月11日接获Yotpo通知：顾客电邮，以及（如有存储）姓名、电话号码及订单资料遭泄露。本身网站、门店及系统未受影响。", "Dimaklumkan oleh Yotpo pada 11 Dis: e-mel pelanggan dan, jika disimpan, nama, nombor telefon dan butiran pesanan terjejas. Laman web, kedai dan sistem sendiri tidak terjejas."),
+ "Company WhatsApp account taken over and used to send customers a message with a ZIP file. Account since recovered; customer data impact not stated.":
+  ("公司WhatsApp账户被盗用，向顾客发送附有ZIP文件的信息。账户已恢复；未说明顾客资料是否受影响。", "Akaun WhatsApp syarikat diambil alih dan digunakan untuk menghantar mesej dengan fail ZIP kepada pelanggan. Akaun telah dipulihkan; kesan terhadap data pelanggan tidak dinyatakan."),
+ '"Irregular activity" detected 2 Dec, later linked to a cybersecurity incident; platform taken offline. Consumer business and Amaze card to close 31 Jan 2027. Company says no customer funds or personal data compromised.':
+  ("12月2日发现“异常活动”，后来证实与网络安全事件有关；平台下线。消费者业务及Amaze卡将于2027年1月31日停止。公司表示顾客资金或个人资料未受影响。",
+   '"Aktiviti luar biasa" dikesan 2 Dis, kemudian dikaitkan dengan insiden keselamatan siber; platform ditutup. Perniagaan pengguna dan kad Amaze akan ditutup pada 31 Jan 2027. Syarikat berkata tiada dana atau data peribadi pelanggan terjejas.'),
+ "Unauthorised access found 15 Dec. Personal data, plus linked account balances, transactions, account numbers and masked card numbers for former expense-tracker users. No passwords.":
+  ("12月15日发现未经授权访问。涉及个人资料，以及前记账功能用户的关联账户余额、交易、账号及部分隐藏的卡号。不涉及密码。", "Akses tanpa kebenaran ditemui 15 Dis. Data peribadi, serta baki akaun berpaut, transaksi, nombor akaun dan nombor kad bertopeng bagi bekas pengguna penjejak perbelanjaan. Tiada kata laluan."),
+ "Notified by Yotpo on 14 Dec: reviewers' first names and surname initial, emails, country, reviews, ratings, order numbers and dates downloaded. No payment data or passwords.":
+  ("12月14日接获Yotpo通知：评论者的名字和姓氏首字母、电邮、国家、评论、评分、订单号码及日期被下载。不涉及付款资料或密码。", "Dimaklumkan oleh Yotpo pada 14 Dis: nama pertama dan huruf awal nama keluarga pengulas, e-mel, negara, ulasan, penarafan, nombor dan tarikh pesanan dimuat turun. Tiada data pembayaran atau kata laluan."),
+ "Emailed customers on 20 Dec: a third party accessed systems run by its Swiss head office in early Dec and exported data incl. names, phones, emails and partial ID numbers. No passwords or bank details.":
+  ("12月20日电邮通知顾客：第三方于12月初访问其瑞士总部管理的系统，并导出姓名、电话、电邮及部分身份号码等资料。不涉及密码或银行资料。", "Menghantar e-mel kepada pelanggan pada 20 Dis: pihak ketiga mengakses sistem yang dikendalikan ibu pejabat Switzerland pada awal Dis dan mengeksport data termasuk nama, telefon, e-mel dan nombor ID separa. Tiada kata laluan atau butiran bank."),
+ "Irregularities around 12 Dec pointed to unauthorised access to IT systems; findings on 17 Dec confirmed app-related and app user information was extracted. Whether customers' personal data was included is still being established.":
+  ("12月12日左右的异常显示IT系统遭未经授权访问；12月17日的调查结果确认应用相关资料及应用用户资料被窃取。顾客个人资料是否包括在内仍在确定中。", "Ketidakaturan sekitar 12 Dis menunjukkan akses tanpa kebenaran ke sistem IT; dapatan pada 17 Dis mengesahkan maklumat berkaitan aplikasi dan pengguna aplikasi dicuri. Sama ada data peribadi pelanggan termasuk masih ditentukan."),
+ "Unauthorised app access found 20 Dec; app taken offline 21 Dec, members emailed 22 Dec. Names, emails and mobile numbers accessed; eCapitaVouchers redeemed from some accounts, balances being restored. No card data or credentials affected.":
+  ("12月20日发现应用遭未经授权访问；应用于12月21日下线，12月22日电邮通知会员。姓名、电邮及手机号码遭访问；部分账户的eCapitaVouchers被兑换，余额正在恢复。不涉及银行卡资料或登录凭证。", "Akses tanpa kebenaran ke aplikasi ditemui 20 Dis; aplikasi ditutup 21 Dis, ahli dihantar e-mel 22 Dis. Nama, e-mel dan nombor telefon bimbit diakses; eCapitaVouchers ditebus daripada beberapa akaun, baki sedang dipulihkan. Tiada data kad atau kelayakan log masuk terjejas."),
+ "CRM system accessed on three occasions in Aug&ndash;Sep via an Internet-facing feedback survey app; found 22 Dec. Names, contact details, NRIC, age and chronic disease admin codes. No medical records, card or bank data; no evidence of download so far.":
+  ("客户关系管理（CRM）系统在8月至9月间经一个面向互联网的反馈调查应用被访问三次；12月22日发现。涉及姓名、联络资料、身份证号码、年龄及慢性病行政代码。不涉及医疗记录、银行卡或银行资料；目前无证据显示资料被下载。", "Sistem CRM diakses tiga kali pada Ogo&ndash;Sep melalui aplikasi tinjauan maklum balas yang terdedah ke Internet; ditemui 22 Dis. Nama, butiran hubungan, NRIC, umur dan kod pentadbiran penyakit kronik. Tiada rekod perubatan, data kad atau bank; tiada bukti muat turun setakat ini."),
+ "Unauthorised access to an online services portal found 24 Dec; first disclosed 26 Dec. Names, phone numbers, encrypted NRIC and dates of birth possibly accessed. No evidence medical records or financial data were accessed; patient care unaffected. CSA, PDPC, police and MOH notified.":
+  ("12月24日发现网上服务门户遭未经授权访问；12月26日首次披露。姓名、电话号码、加密身份证号码及出生日期可能遭访问。无证据显示医疗记录或财务资料被访问；病人护理未受影响。已通知网络安全局、PDPC、警方及卫生部。", "Akses tanpa kebenaran ke portal perkhidmatan dalam talian ditemui 24 Dis; mula didedahkan 26 Dis. Nama, nombor telefon, NRIC disulitkan dan tarikh lahir mungkin diakses. Tiada bukti rekod perubatan atau data kewangan diakses; penjagaan pesakit tidak terjejas. CSA, PDPC, polis dan MOH dimaklumkan."),
+ "Emailed customers that a flaw in its hotel booking system was exploited on 22 Dec to view booking records: contact and guest names, emails, phones, nationality, hotel and stay dates and last four card digits. Flaw fixed; no passwords or full card numbers.":
+  ("电邮通知顾客，其酒店预订系统的漏洞于12月22日被利用以查看预订记录：联系人及住客姓名、电邮、电话、国籍、酒店及住宿日期，以及银行卡最后四位数字。漏洞已修复；不涉及密码或完整卡号。", "Menghantar e-mel kepada pelanggan bahawa kelemahan dalam sistem tempahan hotelnya dieksploitasi pada 22 Dis untuk melihat rekod tempahan: nama hubungan dan tetamu, e-mel, telefon, kewarganegaraan, hotel dan tarikh penginapan serta empat digit terakhir kad. Kelemahan dibaiki; tiada kata laluan atau nombor kad penuh."),
+ "Unusual activity on Web banking detected 24 Dec; access suspended. 138 customers had unauthorised transfers totalling S$227,000, which Maybank will reimburse. Transfer limits cut; app, card and ATM services unaffected. Working with MAS, CSA and police.":
+  ("12月24日发现网上银行出现异常活动；访问被暂停。138名顾客遭未经授权转账，共22万7000新元，Maybank将偿还。转账限额已下调；手机应用、银行卡及提款机服务未受影响。正与金管局、网络安全局及警方合作。", "Aktiviti luar biasa pada perbankan web dikesan 24 Dis; akses digantung. 138 pelanggan mengalami pemindahan tanpa kebenaran berjumlah S$227,000, yang akan dibayar balik oleh Maybank. Had pemindahan dikurangkan; perkhidmatan aplikasi, kad dan ATM tidak terjejas. Bekerjasama dengan MAS, CSA dan polis."),
+ "An unauthorised party used the access of vendor Nightfall to download files from internal document storage on 24 Dec. Names, emails, broker account numbers, amounts invested or deposited, residency status, funding sources and account status. No access to client accounts, investments or cash found; no passwords or OTPs in the files.":
+  ("未经授权方利用供应商Nightfall的访问权限，于12月24日从内部文件存储下载文件。涉及姓名、电邮、经纪账号、投资或存入金额、居民身份、资金来源及账户状态。未发现客户账户、投资或现金遭访问；文件中无密码或一次性密码。", "Pihak tanpa kebenaran menggunakan akses vendor Nightfall untuk memuat turun fail daripada storan dokumen dalaman pada 24 Dis. Nama, e-mel, nombor akaun broker, jumlah dilabur atau didepositkan, status kediaman, sumber dana dan status akaun. Tiada akses ke akaun pelanggan, pelaburan atau wang tunai ditemui; tiada kata laluan atau OTP dalam fail."),
+ "A letter to learners says a third-party provider&rsquo;s employee account was accessed without authorisation and copies of database backups, logs and support documents may have been taken: learners&rsquo; names and course details. LearningHub&rsquo;s own systems not involved. Confirmed it reported the incident to PDPC; investigating.":
+  ("致学员的信函指出，第三方服务商一名员工的账户遭未经授权访问，数据库备份、日志及支持文件的副本可能被取走：涉及学员姓名及课程资料。LearningHub本身系统未受影响。已确认向PDPC报告事件；调查中。", "Surat kepada pelajar menyatakan akaun pekerja penyedia pihak ketiga diakses tanpa kebenaran dan salinan sandaran pangkalan data, log dan dokumen sokongan mungkin telah diambil: nama pelajar dan butiran kursus. Sistem LearningHub sendiri tidak terlibat. Mengesahkan ia telah melaporkan insiden kepada PDPC; sedang disiasat."),
+ "A security review found unauthorised access to some group websites. Information submitted through website contact and feedback forms involved. Online booking, enquiry and feedback services down since 25 Dec; clinical operations and patient care continue. Authorities and affected people notified.":
+  ("安全检查发现集团部分网站遭未经授权访问。涉及通过网站联络及反馈表格提交的资料。网上预约、查询及反馈服务自12月25日起暂停；临床运作及病人护理照常。已通知有关当局及受影响人士。", "Semakan keselamatan menemui akses tanpa kebenaran ke beberapa laman web kumpulan. Maklumat yang dihantar melalui borang hubungan dan maklum balas laman web terlibat. Perkhidmatan tempahan, pertanyaan dan maklum balas dalam talian terhenti sejak 25 Dis; operasi klinikal dan penjagaan pesakit diteruskan. Pihak berkuasa dan individu terjejas dimaklumkan."),
+ # page 2
+ "THE SCALE &amp;": ("规模与", "SKALA &amp;"),
+ "THE BUILD-UP": ("演变", "PERKEMBANGAN"),
+ "How the counts compare, and the 15 incidents that came before December, two of them made public through PDPC decisions.":
+  ("各数字的比较，以及12月之前的15宗事件，其中两宗经个人资料保护委员会（PDPC）裁决公开。", "Perbandingan jumlah, dan 15 insiden sebelum Disember, dua daripadanya didedahkan melalui keputusan PDPC."),
+ "LARGEST DISCLOSED COUNTS": ("最大披露数字", "JUMLAH TERBESAR DIDEDAHKAN"),
+ "Organisation-reported counts on a linear scale. Records are not unique individuals; one person may appear in several breaches.":
+  ("机构公布的数字，按线性比例显示。记录不等于个人；同一人可能出现在多宗事件中。", "Jumlah yang dilaporkan organisasi pada skala linear. Rekod bukan individu unik; seseorang mungkin muncul dalam beberapa pencerobohan."),
+ "DECEMBER PATTERN": ("十二月规律", "CORAK DISEMBER"),
+ "December disclosures involved NRIC, passport or other identity numbers.": ("十二月的披露涉及身份证、护照或其他身份号码。", "Pendedahan Disember melibatkan nombor NRIC, pasport atau nombor pengenalan lain."),
+ "Changi, Azalea, UOB-Kay Hian, Zero1, Secura Group (shareholder ID numbers), James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (partial NRIC), Rolex Singapore (partial ID numbers), NHG Health and Mount Alvernia Hospital (encrypted NRIC). Identity data can't be reset like a password, so expect it to resurface in scams.":
+  ("樟宜、Azalea、UOB-Kay Hian、Zero1、Secura Group（股东身份号码）、James Cook University、Chan Brothers、MyRepublic、Drinkies.sg（部分身份证号码）、Rolex Singapore（部分身份号码）、NHG Health及Mount Alvernia Hospital（加密身份证号码）。身份资料无法像密码一样重设，预料会在诈骗中再次出现。",
+   "Changi, Azalea, UOB-Kay Hian, Zero1, Secura Group (nombor ID pemegang saham), James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (NRIC separa), Rolex Singapore (nombor ID separa), NHG Health dan Mount Alvernia Hospital (NRIC disulitkan). Data pengenalan tidak boleh ditukar seperti kata laluan, jadi ia dijangka muncul semula dalam penipuan."),
+ "OCTOBER &ndash; NOVEMBER": ("十月 &ndash; 十一月", "OKTOBER &ndash; NOVEMBER"),
+ "Healthcare (Alliance Healthcare)": ("医疗（Alliance Healthcare）", "Penjagaan kesihatan (Alliance Healthcare)"),
+ "Membership database: names, personal ID, contact and policy details potentially exposed.": ("会员数据库：姓名、个人身份号码、联络及保单资料可能外泄。", "Pangkalan data keahlian: nama, ID peribadi, butiran hubungan dan polisi mungkin terdedah."),
+ "Credit &amp; charge card issuer": ("信用卡与签账卡发行商", "Pengeluar kad kredit &amp; caj"),
+ "Disclosed via PDPC undertaking. Card system APIs left exposed were exploited on 19 Feb: names, ID/passport numbers, contacts, birth dates; for some, income and full card numbers (no CVV).":
+  ("经PDPC承诺书披露。暴露在外的发卡系统API于2月19日被利用：姓名、身份证／护照号码、联络资料、出生日期；部分人还涉及收入及完整卡号（无CVV）。", "Didedahkan melalui aku janji PDPC. API sistem kad yang terdedah dieksploitasi pada 19 Feb: nama, nombor ID/pasport, butiran hubungan, tarikh lahir; bagi sesetengah, pendapatan dan nombor kad penuh (tanpa CVV)."),
+ "Personal finance portal": ("个人理财网站", "Portal kewangan peribadi"),
+ "Internal IT systems breached; Singapore and Hong Kong customers' data impacted.": ("内部IT系统遭入侵；新加坡和香港顾客的资料受影响。", "Sistem IT dalaman diceroboh; data pelanggan Singapura dan Hong Kong terjejas."),
+ "Aviation": ("航空", "Penerbangan"),
+ "Third-party access to Amadeus platform exposed booking records; SIA's own systems not compromised.": ("第三方入侵Amadeus平台，导致订票记录外泄；新航本身系统未受影响。", "Akses pihak ketiga ke platform Amadeus mendedahkan rekod tempahan; sistem SIA sendiri tidak terjejas."),
+ "Telemedicine": ("远程医疗", "Teleperubatan"),
+ "Unknown third party leaked customers' personal data; no clinical records affected.": ("不明第三方泄露顾客个人资料；临床记录未受影响。", "Pihak ketiga yang tidak dikenali membocorkan data peribadi pelanggan; rekod klinikal tidak terjejas."),
+ "Telecommunications": ("电信", "Telekomunikasi"),
+ "Discovered 30 Oct: names, ID card, contact details and addresses leaked; no card details.": ("10月30日发现：姓名、身份证、联络资料及地址外泄；无银行卡资料。", "Ditemui 30 Okt: nama, kad pengenalan, butiran hubungan dan alamat bocor; tiada butiran kad."),
+ "Healthcare": ("医疗", "Penjagaan kesihatan"),
+ "Migrant worker Primary Care Plan server: work pass holder records compromised.": ("客工基本医疗计划服务器：工作准证持有人记录遭泄露。", "Pelayan Pelan Penjagaan Primer pekerja asing: rekod pemegang pas kerja terjejas."),
+ "Air cargo &amp; inflight catering": ("空运与机上餐饮", "Kargo udara &amp; katering dalam penerbangan"),
+ "Tappee meal-ordering app breached at third-party vendor; SATS infrastructure not compromised.": ("第三方供应商的Tappee订餐应用遭入侵；SATS基础设施未受影响。", "Aplikasi pesanan makanan Tappee diceroboh di vendor pihak ketiga; infrastruktur SATS tidak terjejas."),
+ "Media &amp; publishing": ("媒体与出版", "Media &amp; penerbitan"),
+ "Five systems attacked, 9% of database affected: mostly emails, some names and addresses.": ("五个系统遭攻击，9%数据库受影响：主要为电邮，部分姓名和地址。", "Lima sistem diserang, 9% pangkalan data terjejas: kebanyakannya e-mel, sebahagian nama dan alamat."),
+ "Social service agency": ("社会服务机构", "Agensi perkhidmatan sosial"),
+ "CARA SG app: names, emails, phone numbers and membership IDs potentially exposed.": ("CARA SG应用：姓名、电邮、电话号码及会员编号可能外泄。", "Aplikasi CARA SG: nama, e-mel, nombor telefon dan ID keahlian mungkin terdedah."),
+ "Teleconsultation and health screening systems hit; clinical records unaffected.": ("远程问诊及健康检查系统受影响；临床记录未受影响。", "Sistem perundingan jarak jauh dan saringan kesihatan terjejas; rekod klinikal tidak terjejas."),
+ "Aged care agency": ("乐龄护理机构", "Agensi penjagaan warga emas"),
+ "Advance Care Planning system: data of public health and community care staff exposed.": ("预先护理计划系统：公共医疗和社区护理人员的资料外泄。", "Sistem Perancangan Penjagaan Awal: data kakitangan kesihatan awam dan penjagaan komuniti terdedah."),
+ "Apparel retailer": ("服装零售商", "Peruncit pakaian"),
+ "Backend sales records system breached; customer data exposed, no card details.": ("后台销售记录系统遭入侵；顾客资料外泄，无银行卡资料。", "Sistem rekod jualan belakang diceroboh; data pelanggan terdedah, tiada butiran kad."),
+ "Youth for Causes portal": ("Youth for Causes网站", "Portal Youth for Causes"),
+ "Participants' names, dates of birth, contacts and schools affected.": ("参与者的姓名、出生日期、联络资料及学校受影响。", "Nama, tarikh lahir, butiran hubungan dan sekolah peserta terjejas."),
+ "Recruitment agency": ("招聘公司", "Agensi pengambilan pekerja"),
+ "Disclosed via PDPC undertaking. Ransomware encrypted, and likely exfiltrated, personal data on its server. Count not stated in public summary.":
+  ("经PDPC承诺书披露。勒索软件加密并很可能窃取了其服务器上的个人资料。公开摘要未列出人数。", "Didedahkan melalui aku janji PDPC. Perisian tebusan menyulitkan, dan mungkin mencuri, data peribadi pada pelayannya. Jumlah tidak dinyatakan dalam ringkasan awam."),
+ "UPDATE": ("更新", "KEMAS KINI"),
+ "Added Parkway Pantai (IHH; disclosed 29 Dec): unauthorised access to some websites of Gleneagles, Mount Elizabeth, Mount Elizabeth Novena and Parkway East; contact and feedback form data involved. Earlier today: NTUC LearningHub (1.30pm) and Endowus (11.30am). Now 48 organisations.":
+  ("新增Parkway Pantai（IHH；12月29日披露）：鹰阁、伊丽莎白、伊丽莎白诺维娜及百汇东海岸医院部分网站遭未经授权访问；涉及联络及反馈表格资料。今天较早：NTUC LearningHub（下午1时30分）和Endowus（上午11时30分）。现共48家机构。",
+   "Ditambah Parkway Pantai (IHH; didedahkan 29 Dis): akses tanpa kebenaran ke beberapa laman web Gleneagles, Mount Elizabeth, Mount Elizabeth Novena dan Parkway East; data borang hubungan dan maklum balas terlibat. Lebih awal hari ini: NTUC LearningHub (1.30 petang) dan Endowus (11.30 pagi). Kini 48 organisasi."),
+ "&middot; Continued: who was hit, by sector &rarr;": ("&middot; 续：受影响机构（按行业）&rarr;", "&middot; Bersambung: siapa yang terjejas, mengikut sektor &rarr;"),
+ # page 3
+ "WHO WAS HIT,": ("谁受影响，", "SIAPA TERJEJAS,"),
+ "BY SECTOR": ("按行业分", "MENGIKUT SEKTOR"),
+ "STRAITS OF JOHOR": ("柔佛海峡", "SELAT JOHOR"),
+ "SINGAPORE STRAIT": ("新加坡海峡", "SELAT SINGAPURA"),
+ "Pulau Ubin": ("乌敏岛", "Pulau Ubin"), "Pulau Tekong": ("德光岛", "Pulau Tekong"),
+ "Digital platforms": ("数码平台", "Platform digital"),
+ "Healthcare &amp; care": ("医疗与护理", "Kesihatan &amp; penjagaan"),
+ "Financial services": ("金融服务", "Kewangan"),
+ "Telcos &amp; media": ("电信与媒体", "Telko &amp; media"),
+ "Education &amp; NGOs": ("教育与非政府组织", "Pendidikan &amp; NGO"),
+ "Retail, F&amp;B &amp; brands": ("零售、餐饮与品牌", "Runcit, F&amp;B &amp; jenama"),
+ "Aviation &amp; transport": ("航空与交通", "Penerbangan &amp; pengangkutan"),
+ "Business services": ("商业服务", "Perniagaan"),
+ "Travel &amp; hospitality": ("旅游与酒店", "Pelancongan &amp; hospitaliti"),
+ "Zones group organisations by sector; they do not show where incidents happened.": ("区块按行业归类机构，不代表事件发生地点。", "Zon mengumpulkan organisasi mengikut sektor; ia tidak menunjukkan lokasi insiden."),
+ "In a CII sector": ("属关键信息基础设施行业", "Dalam sektor CII"),
+ "Name": ("名称", "Nama"),
+ "Added this update": ("本次更新新增", "Ditambah dalam kemas kini ini"),
+ "BY ORGANISATION TYPE": ("按机构类型", "MENGIKUT JENIS ORGANISASI"),
+ "Large enterprise / MNC": ("大企业／跨国公司", "Syarikat besar / MNC"),
+ "SME": ("中小企业", "PKS"),
+ "Start-up": ("初创企业", "Syarikat permulaan"),
+ "Public sector": ("公共部门", "Sektor awam"),
+ "Non-profit": ("非营利组织", "Bukan untung"),
+ "SME: annual revenue up to S$100M or up to 200 staff (Enterprise Singapore). Size is estimated where not published: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment and NTUC LearningHub.":
+  ("中小企业：年营业额不超过1亿新元或员工不超过200人（新加坡企业发展局）。未公布规模者为估计：Alliance Medinet、Minmed、iChange、Zero1、The Assembly Place、Secura Group、MyRepublic、Chan Brothers、JCU Singapore、DCS Card Centre、GMP Recruitment及NTUC LearningHub。",
+   "PKS: hasil tahunan sehingga S$100 juta atau sehingga 200 kakitangan (Enterprise Singapore). Saiz dianggarkan jika tidak diterbitkan: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment dan NTUC LearningHub."),
+ "CRITICAL INFORMATION INFRASTRUCTURE": ("关键信息基础设施", "INFRASTRUKTUR MAKLUMAT KRITIKAL"),
+ "organisations operate in CII sectors: aviation, healthcare, telecoms, media, and banking &amp; finance.": ("家机构属关键信息基础设施（CII）行业：航空、医疗、电信、媒体及银行与金融。", "organisasi beroperasi dalam sektor CII: penerbangan, penjagaan kesihatan, telekomunikasi, media, serta perbankan &amp; kewangan."),
+ "reported any operational technology (OT) impact. Every one of these incidents hit IT systems such as booking platforms, CRM and customer databases.":
+  ("家报告运营技术（OT）受影响。所有事件都影响IT系统，例如预订平台、CRM及顾客数据库。", "melaporkan sebarang kesan teknologi operasi (OT). Setiap insiden ini melibatkan sistem IT seperti platform tempahan, CRM dan pangkalan data pelanggan."),
+ "Sector only. Which organisations are formally designated as CII owners is not public.": ("仅指行业。哪些机构被正式列为CII拥有者并未公开。", "Sektor sahaja. Organisasi yang ditetapkan secara rasmi sebagai pemilik CII tidak didedahkan kepada umum."),
+}
+
+UI = {  # live-page banner (live.py)
+ "en": ("Live page &middot; refreshed {s} SGT &middot; updated automatically when new Singapore disclosures are found"),
+ "zh": ("实时页面 &middot; 更新于{s}（新加坡时间）&middot; 发现新的新加坡披露时自动更新"),
+ "ms": ("Halaman langsung &middot; dikemas kini {s} &middot; dikemas kini secara automatik apabila ada pendedahan baharu"),
+}
+
+_missing = {}
+
+def tr(t, lang):
+    s = t.strip()
+    if not s:
+        return t
+    r = rule(s, lang)
+    if r is None and s in TR:
+        r = TR[s][0 if lang == "zh" else 1]
+    if r is None:
+        # names and numbers stay as they are; flag only sentence-like English text
+        if len(re.findall(r"\b[a-z]{3,}\b", s)) >= 3:
+            _missing.setdefault(s, set()).add(lang)
+        return t
+    lead = t[: len(t) - len(t.lstrip())]
+    trail = t[len(t.rstrip()):]
+    return lead + r + trail
+
+def translate(html, lang):
+    if lang == "en":
+        return html
+    def sub(m):
+        return ">" + tr(m.group(1), lang) + "<"
+    return re.sub(r">([^<>]+)<", sub, html)
+
+def missing():
+    return {k: sorted(v) for k, v in _missing.items()}
+
+if __name__ == "__main__":
+    import pathlib
+    D = pathlib.Path(__file__).parent
+    for n in ("p1", "p2", "p3"):
+        h = (D / f"{n}.html").read_text()
+        h = re.sub(r"<style>.*?</style>", "", h, flags=re.S)
+        for l in ("zh", "ms"):
+            translate(h, l)
+    m = missing()
+    print(f"{len(m)} untranslated text(s)")
+    for k in m:
+        print(" -", k[:140])

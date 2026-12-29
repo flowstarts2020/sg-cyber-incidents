@@ -4,7 +4,7 @@
 
 A live, auto-updating infographic of cyber incidents and data breaches publicly disclosed by organisations in Singapore since 24 October 2026.
 
-**Live page:** https://flowstarts2020.github.io/sg-cyber-incidents/
+**Live page:** https://flowstarts2020.github.io/sg-cyber-incidents/ (English, 中文 and Bahasa Melayu: use the buttons at the top, or add `?lang=zh` or `?lang=ms` to the link)
 
 ## Latest update: as at 1.45pm SGT, 29 Dec 2026
 
