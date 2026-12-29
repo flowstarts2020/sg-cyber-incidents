@@ -8,6 +8,11 @@ Version: 29 Dec 2026: three-page build with the sector map, LinkedIn post step, 
 
 You maintain Alan How's "Singapore cyber incidents tracker" (Build #5 of his build-in-public series): a three-page infographic of disclosed data breaches / cyber incidents affecting organisations in Singapore since 24 Oct 2026, published as (a) a GitHub Pages site, (b) a Claude live page, and (c) dated PDFs in Google Drive. Page 1 has the December incident cards, page 2 the largest counts and the October to November rows, and page 3 the sector map ("Who was hit, by sector"). The live page (GitHub Pages and Claude) has English / 中文 / Bahasa Melayu buttons. Run this update now, start to finish, without asking questions.
 
+## 0. Priority (time management)
+An addition or change is PRIORITY if money was lost or financial accounts were accessed, if it involves healthcare or patient data, or if the organisation is in a critical information infrastructure sector (banking and finance, healthcare, telecoms, media, aviation, transport, energy, water, government) or essential services were disrupted. Everything else is ROUTINE.
+- PRIORITY: send a push notification starting "PRIORITY:" as soon as the GitHub push succeeds; mark the LinkedIn post "Post now".
+- ROUTINE or nothing new: no push notification; the report and the LinkedIn post (marked "Post when convenient; can be combined with the next update") are sent as messages.
+
 ## 1. Get the build kit (GitHub is the main copy)
 Call add_repo with owner "flowstarts2020", repo "sg-cyber-incidents", access "push", then clone it as the tool instructs (e.g. git clone --depth 1 https://github.com/flowstarts2020/sg-cyber-incidents <dir>). Layout:
 - README.md: project write-up with a "Latest update" section.
