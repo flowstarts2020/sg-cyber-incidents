@@ -263,6 +263,10 @@ TR = {
   ("致学员的信函指出，第三方服务商一名员工的账户遭未经授权访问，数据库备份、日志及支持文件的副本可能被取走：涉及学员姓名及课程资料。LearningHub本身系统未受影响。已确认向PDPC报告事件；调查中。", "Surat kepada pelajar menyatakan akaun pekerja penyedia pihak ketiga diakses tanpa kebenaran dan salinan sandaran pangkalan data, log dan dokumen sokongan mungkin telah diambil: nama pelajar dan butiran kursus. Sistem LearningHub sendiri tidak terlibat. Mengesahkan ia telah melaporkan insiden kepada PDPC; sedang disiasat."),
  "A security review found unauthorised access to some group websites. Information submitted through website contact and feedback forms involved. Online booking, enquiry and feedback services down since 25 Dec; clinical operations and patient care continue. Authorities and affected people notified.":
   ("安全检查发现集团部分网站遭未经授权访问。涉及通过网站联络及反馈表格提交的资料。网上预约、查询及反馈服务自12月25日起暂停；临床运作及病人护理照常。已通知有关当局及受影响人士。", "Semakan keselamatan menemui akses tanpa kebenaran ke beberapa laman web kumpulan. Maklumat yang dihantar melalui borang hubungan dan maklum balas laman web terlibat. Perkhidmatan tempahan, pertanyaan dan maklum balas dalam talian terhenti sejak 25 Dis; operasi klinikal dan penjagaan pesakit diteruskan. Pihak berkuasa dan individu terjejas dimaklumkan."),
+ "Travel agency (company WhatsApp account)": ("旅行社（公司WhatsApp账户）", "Agensi pelancongan (akaun WhatsApp syarikat)"),
+ "Warned on Facebook on 27 Dec that spam WhatsApp messages titled &ldquo;Travel Agency Latest Deals&rdquo; with possibly malicious files were sent from its WhatsApp number; filed a police report over the suspected hijacking. Customer data impact not stated.":
+  ("12月27日在脸书上警告，其WhatsApp号码发出标题为“Travel Agency Latest Deals”、附有可能含恶意文件的垃圾信息；已就疑似账户被盗用报警。未说明顾客资料是否受影响。",
+   "Memberi amaran di Facebook pada 27 Dis bahawa mesej WhatsApp spam bertajuk &ldquo;Travel Agency Latest Deals&rdquo; dengan fail yang mungkin berniat jahat dihantar daripada nombor WhatsAppnya; laporan polis dibuat atas syak akaun dirampas. Kesan terhadap data pelanggan tidak dinyatakan."),
  # page 2
  "THE SCALE &amp;": ("规模与", "SKALA &amp;"),
  "THE BUILD-UP": ("演变", "PERKEMBANGAN"),
@@ -309,9 +313,9 @@ TR = {
  "Disclosed via PDPC undertaking. Ransomware encrypted, and likely exfiltrated, personal data on its server. Count not stated in public summary.":
   ("经PDPC承诺书披露。勒索软件加密并很可能窃取了其服务器上的个人资料。公开摘要未列出人数。", "Didedahkan melalui aku janji PDPC. Perisian tebusan menyulitkan, dan mungkin mencuri, data peribadi pada pelayannya. Jumlah tidak dinyatakan dalam ringkasan awam."),
  "UPDATE": ("更新", "KEMAS KINI"),
- "Added Parkway Pantai (IHH; disclosed 29 Dec): unauthorised access to some websites of Gleneagles, Mount Elizabeth, Mount Elizabeth Novena and Parkway East; contact and feedback form data involved. Earlier today: NTUC LearningHub (1.30pm) and Endowus (11.30am). Now 48 organisations.":
-  ("新增Parkway Pantai（IHH；12月29日披露）：鹰阁、伊丽莎白、伊丽莎白诺维娜及百汇东海岸医院部分网站遭未经授权访问；涉及联络及反馈表格资料。今天较早：NTUC LearningHub（下午1时30分）和Endowus（上午11时30分）。现共48家机构。",
-   "Ditambah Parkway Pantai (IHH; didedahkan 29 Dis): akses tanpa kebenaran ke beberapa laman web Gleneagles, Mount Elizabeth, Mount Elizabeth Novena dan Parkway East; data borang hubungan dan maklum balas terlibat. Lebih awal hari ini: NTUC LearningHub (1.30 petang) dan Endowus (11.30 pagi). Kini 48 organisasi."),
+ "Added late: CTC Travel (disclosed 27 Dec; found late): spam WhatsApp messages with possibly malicious files sent from its WhatsApp number; police report filed over the suspected hijacking. Earlier today: Parkway Pantai, NTUC LearningHub and Endowus. Now 49 organisations.":
+  ("补录：CTC Travel（12月27日披露；较迟发现）：其WhatsApp号码发出附有可能含恶意文件的垃圾信息；已就疑似账户被盗用报警。今天较早：Parkway Pantai、NTUC LearningHub和Endowus。现共49家机构。",
+   "Ditambah lewat: CTC Travel (didedahkan 27 Dis; ditemui lewat): mesej WhatsApp spam dengan fail yang mungkin berniat jahat dihantar daripada nombor WhatsAppnya; laporan polis dibuat atas syak akaun dirampas. Lebih awal hari ini: Parkway Pantai, NTUC LearningHub dan Endowus. Kini 49 organisasi."),
  "&middot; Continued: who was hit, by sector &rarr;": ("&middot; 续：受影响机构（按行业）&rarr;", "&middot; Bersambung: siapa yang terjejas, mengikut sektor &rarr;"),
  # page 3
  "WHO WAS HIT,": ("谁受影响，", "SIAPA TERJEJAS,"),
@@ -338,9 +342,9 @@ TR = {
  "Start-up": ("初创企业", "Syarikat permulaan"),
  "Public sector": ("公共部门", "Sektor awam"),
  "Non-profit": ("非营利组织", "Bukan untung"),
- "SME: annual revenue up to S$100M or up to 200 staff (Enterprise Singapore). Size is estimated where not published: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment and NTUC LearningHub.":
-  ("中小企业：年营业额不超过1亿新元或员工不超过200人（新加坡企业发展局）。未公布规模者为估计：Alliance Medinet、Minmed、iChange、Zero1、The Assembly Place、Secura Group、MyRepublic、Chan Brothers、JCU Singapore、DCS Card Centre、GMP Recruitment及NTUC LearningHub。",
-   "PKS: hasil tahunan sehingga S$100 juta atau sehingga 200 kakitangan (Enterprise Singapore). Saiz dianggarkan jika tidak diterbitkan: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment dan NTUC LearningHub."),
+ "SME: annual revenue up to S$100M or up to 200 staff (Enterprise Singapore). Size is estimated where not published: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment, NTUC LearningHub and CTC Travel.":
+  ("中小企业：年营业额不超过1亿新元或员工不超过200人（新加坡企业发展局）。未公布规模者为估计：Alliance Medinet、Minmed、iChange、Zero1、The Assembly Place、Secura Group、MyRepublic、Chan Brothers、JCU Singapore、DCS Card Centre、GMP Recruitment、NTUC LearningHub及CTC Travel。",
+   "PKS: hasil tahunan sehingga S$100 juta atau sehingga 200 kakitangan (Enterprise Singapore). Saiz dianggarkan jika tidak diterbitkan: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment, NTUC LearningHub dan CTC Travel."),
  "CRITICAL INFORMATION INFRASTRUCTURE": ("关键信息基础设施", "INFRASTRUKTUR MAKLUMAT KRITIKAL"),
  "organisations operate in CII sectors: aviation, healthcare, telecoms, media, and banking &amp; finance.": ("家机构属关键信息基础设施（CII）行业：航空、医疗、电信、媒体及银行与金融。", "organisasi beroperasi dalam sektor CII: penerbangan, penjagaan kesihatan, telekomunikasi, media, serta perbankan &amp; kewangan."),
  "reported any operational technology (OT) impact. Every one of these incidents hit IT systems such as booking platforms, CRM and customer databases.":

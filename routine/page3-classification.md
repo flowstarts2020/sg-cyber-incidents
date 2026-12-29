@@ -88,6 +88,7 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | CapitaStar (CapitaLand) | Digital platforms | `dig` | CapitaStar | Large enterprise / MNC (`L`) |  |
 | The Assembly Place | Travel & hospitality | `trv` | Assembly Place | SME (`S`) (estimated) |  |
 | Chan Brothers | Travel & hospitality | `trv` | Chan Brothers | Large enterprise / MNC (`L`) (estimated) |  |
+| CTC Travel | Travel & hospitality | `trv` | CTC Travel | Large enterprise / MNC (`L`) (estimated) |  |
 | Wego | Travel & hospitality | `trv` | Wego | Start-up (`SU`) |  |
 | Secura Group | Business services | `corp` | Secura Group | SME (`S`) (estimated) |  |
 | GMP Recruitment Services | Business services | `corp` | GMP Recruitment | SME (`S`) (estimated) |  |
