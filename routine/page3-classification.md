@@ -19,6 +19,7 @@ Sector (what the organisation does) and organisation type (how big it is, or who
 | `trv` | Travel & hospitality | Travel agencies, booking sites, hotels, hostels and co-living |
 | `edu` | Education & NGOs | Schools, universities, youth and community organisations |
 | `corp` | Business services | Security, recruitment, law, accounting and other business services firms |
+| `gov` | Government | Ministries, the police and other government agencies hit directly (government-built consumer apps such as Parking.sg stay in the sector they serve). Added 30 Dec 2026 for the Singapore Police Force |
 
 Decide by the business the incident hit, not the parent group. Example: Drinkies.sg sits in retail, though Asia Pacific Breweries owns it. Add a new sector only when none of these fits, and say so in the update.
 
@@ -99,6 +100,7 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | Advancer Global | Business services | `corp` | Advancer Global | SME (`S`) (estimated) |  |
 | KLP LLP | Business services | `corp` | KLP LLP | SME (`S`) (estimated) |  |
 | Rajah & Tann Singapore | Business services | `corp` | Rajah & Tann | Large enterprise / MNC (`L`) |  |
+| Singapore Police Force | Government | `gov` | Police (SPF) | Public sector (`P`) | Yes |
 | YMCA | Education & NGOs | `edu` | YMCA | Non-profit (`NP`) |  |
 | NTUC LearningHub | Education & NGOs | `edu` | NTUC LearningHub | Large enterprise / MNC (`L`) (estimated) |  |
 | James Cook University | Education & NGOs | `edu` | JCU Singapore | Large enterprise / MNC (`L`) (estimated) |  |
