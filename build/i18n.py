@@ -136,9 +136,9 @@ TR = {
   ("医疗、金融与金融科技、一家发卡机构、零售商、律师及审计事务所、一家招聘公司、电信、航空、消费应用、一个政府应用及警方都通报了数据外泄。樟宜机场集团的170万条乘客记录和NHG Health的110万名病人及居民，占所有已量化数字近一半。",
    "Penjagaan kesihatan, kewangan dan fintech, sebuah pengeluar kad, peruncit, firma guaman dan audit, sebuah agensi pengambilan pekerja, telko, penerbangan, aplikasi pengguna, sebuah aplikasi kerajaan dan pihak polis semuanya melaporkan pencerobohan. 1.7 juta rekod penumpang Changi Airport Group dan 1.1 juta pesakit serta penduduk NHG Health membentuk hampir separuh daripada semua angka yang dikira."),
  "organisations disclosed incidents": ("家机构披露事件", "organisasi mendedahkan insiden"),
- "healthcare &amp; care organisations hit: six in Oct&ndash;Nov, then NHG Health (24 Dec), Mount Alvernia (26 Dec), Parkway Pantai and Action for AIDS (29 Dec), and NTUC Health (30 Dec)":
-  ("家医疗与护理机构受影响：10至11月有六家，之后是NHG Health（12月24日）、Mount Alvernia（12月26日）、Parkway Pantai和Action for AIDS（12月29日），以及NTUC Health（12月30日）",
-   "organisasi penjagaan kesihatan terjejas: enam pada Okt&ndash;Nov, kemudian NHG Health (24 Dis), Mount Alvernia (26 Dis), Parkway Pantai dan Action for AIDS (29 Dis), serta NTUC Health (30 Dis)"),
+ "healthcare &amp; care organisations hit: six in Oct&ndash;Nov, then NHG Health (24 Dec), Mount Alvernia (26 Dec), Parkway Pantai and Action for AIDS (29 Dec), and NTUC Health and Thomson Medical (30 Dec)":
+  ("家医疗与护理机构受影响：10至11月有六家，之后是NHG Health（12月24日）、Mount Alvernia（12月26日）、Parkway Pantai和Action for AIDS（12月29日），以及NTUC Health和Thomson Medical（12月30日）",
+   "organisasi penjagaan kesihatan terjejas: enam pada Okt&ndash;Nov, kemudian NHG Health (24 Dis), Mount Alvernia (26 Dis), Parkway Pantai dan Action for AIDS (29 Dis), serta NTUC Health dan Thomson Medical (30 Dis)"),
  "HIV &amp; STI testing charity (Anonymous Testing Service)": ("艾滋病毒与性病检测慈善团体（匿名检测服务）", "Badan amal ujian HIV &amp; STI (Perkhidmatan Ujian Tanpa Nama)"),
  "An anonymous email on 28 Dec demanded a ransom and claimed client data was taken from its Anonymous Testing Service and Mobile Testing Service registration system. AfA is investigating whether the claim is valid, has reported it to the police, the Communicable Diseases Agency and MOH, and is notifying clients whose data may be affected.":
   ("12月28日收到一封匿名电邮索取赎金，声称从其匿名检测服务和流动检测服务的登记系统窃取了客户资料。AfA正调查该说法是否属实，已向警方、传染病机构和卫生部报告，并正在通知资料可能受影响的客户。",
@@ -337,9 +337,9 @@ TR = {
   ("经PDPC裁决披露。2023年7月，攻击者利用一家海外成员事务所被盗用的登录账户入侵并窃取文件；监控警报连续三天被忽视。最多143,756人的身份证/护照、联系方式、银行、薪资及保险资料受影响。罚款24万7000新元。",
    "Didedahkan melalui keputusan PDPC. Pada Jul 2023 penyerang menggunakan log masuk yang dikompromi daripada firma ahli di luar negara dan mengambil fail; amaran pemantauan diabaikan selama tiga hari. Data NRIC/pasport, hubungan, bank, gaji dan insurans sehingga 143,756 orang. Didenda S$247,000."),
  "UPDATE": ("更新", "KEMAS KINI"),
- "Added the Singapore Police Force (disclosed 30 Dec). A system vendor&rsquo;s misconfiguration let unauthorised parties access its EDDIES and SONAR e-services; personal data of more than 200 people, including NRIC/FIN numbers and driving records, was compromised. Flaw fixed; affected people being contacted. Now 57 organisations.":
-  ("新增Singapore Police Force（12月30日披露）。系统供应商的配置错误导致未经授权者访问其EDDIES及SONAR电子服务；超过200人的个人资料外泄，包括身份证/准证号码及驾驶记录。漏洞已修复；正联系受影响者。现共57家机构。",
-   "Ditambah Singapore Police Force (didedahkan 30 Dis). Salah konfigurasi oleh vendor sistem membolehkan pihak tanpa kebenaran mengakses e-perkhidmatan EDDIES dan SONAR; data peribadi lebih 200 orang, termasuk nombor NRIC/FIN dan rekod pemanduan, terjejas. Kelemahan telah dibaiki; mereka yang terjejas sedang dihubungi. Kini 57 organisasi."),
+ "Added Thomson Medical (disclosed 30 Dec). The private hospital group was alerted to unauthorised access to its IT systems; the data involved and the number affected are not yet known. Hospital operations and patient care unaffected; authorities informed; still under investigation. Now 58 organisations.":
+  ("新增Thomson Medical（12月30日披露）。这家私人医院集团获悉其IT系统遭未经授权访问；涉及的资料及受影响人数尚未公布。医院运作及病人护理未受影响；已通知有关当局；仍在调查中。现共58家机构。",
+   "Ditambah Thomson Medical (didedahkan 30 Dis). Kumpulan hospital swasta itu dimaklumkan tentang akses tanpa kebenaran ke sistem ITnya; data yang terlibat dan jumlah yang terjejas belum diketahui. Operasi hospital dan penjagaan pesakit tidak terjejas; pihak berkuasa dimaklumkan; masih disiasat. Kini 58 organisasi."),
  "Eldercare &amp; nursing homes (social enterprise)": ("乐龄护理及疗养院（社会企业）", "Penjagaan warga emas &amp; rumah jagaan (perusahaan sosial)"),
  "Unauthorised access to the visitor management system used for site access and registration at six nursing homes (with co-located day rehab and senior care centres); aware since 18 Dec. Names, NRIC, phone numbers and dates of birth of clients, visitors and staff may be exposed. System separate from care systems; no clinical, medical or financial records held. Self-registration portal offline; MOH, CSA and PDPC notified.":
   ("六家疗养院（及同址的日间康复中心和乐龄护理中心）用于出入及登记的访客管理系统遭未经授权访问；12月18日起已知悉。客户、访客及员工的姓名、身份证号码、电话号码及出生日期可能外泄。该系统与护理系统分开，不存储临床、医疗或财务记录。自助登记网站已下线；已通知卫生部、网络安全局及个人资料保护委员会。",
@@ -365,6 +365,12 @@ TR = {
  "Retail, F&amp;B &amp; brands": ("零售、餐饮与品牌", "Runcit, F&amp;B &amp; jenama"),
  "Aviation &amp; transport": ("航空与交通", "Penerbangan &amp; pengangkutan"),
  "Business services": ("商业服务", "Perniagaan"),
+ "Private hospital group (SGX-listed)":
+  ("私人医院集团（新交所上市）",
+   "Kumpulan hospital swasta (tersenarai di SGX)"),
+ "Alerted to unauthorised access to its IT systems; disclosed in a statement and SGX filing late on 30 Dec. When it happened, what data was involved and how many people are affected not yet stated. Hospital operations and patient care unaffected. Authorities informed; investigation under way.":
+  ("获悉其IT系统遭未经授权访问；于12月30日深夜通过声明及新交所文件披露。事件发生时间、涉及资料及受影响人数尚未公布。医院运作及病人护理未受影响。已通知有关当局；调查正在进行。",
+   "Dimaklumkan tentang akses tanpa kebenaran ke sistem ITnya; didedahkan melalui kenyataan dan pemfailan SGX lewat 30 Dis. Bila ia berlaku, data yang terlibat dan jumlah yang terjejas belum dinyatakan. Operasi hospital dan penjagaan pesakit tidak terjejas. Pihak berkuasa dimaklumkan; siasatan sedang dijalankan."),
  "Police e-services EDDIES &amp; SONAR (via system vendor)":
   ("警察电子服务EDDIES及SONAR（经系统供应商）",
    "E-perkhidmatan polis EDDIES &amp; SONAR (melalui vendor sistem)"),
