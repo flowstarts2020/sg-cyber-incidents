@@ -119,6 +119,24 @@ OCTNOV = [
  ("25 NOV","Rajah &amp; Tann Singapore","144K","yel","Law firm","Disclosed via PDPC decision. In Jul 2023 an attacker used a compromised login from an overseas member firm and took files; monitoring alerts were dismissed for three days. NRIC/passport, contact, bank, salary and insurance data of up to 143,756 people. Fined S$247,000.",1),
 ]
 
+def compact(big):
+    """'~87,000' -> '87K', '1.7M' -> '1.7M', '47,800+' -> '47.8K+', '~1,160' -> '1.2K'; None if no count."""
+    import re as _re
+    if not big: return None
+    m = _re.fullmatch(r"~?([\d,.]+)(M|K)?(\+)?", big.strip())
+    if not m: return None
+    v = float(m.group(1).replace(",", "")); plus = m.group(3) or ""
+    if m.group(2) == "M": return f"{v:g}M{plus}"
+    if m.group(2) == "K": v *= 1000
+    if v >= 1e6: return f"{v/1e6:.1f}M{plus}"
+    if v >= 1e4: return f"{round(v/1000)}K{plus}"
+    return f"{v/1000:.1f}".rstrip("0").rstrip(".") + f"K{plus}"
+
+def dec_row(c):
+    name, sec, date, col, ic, big, unit, st, desc, new, hi = c
+    cnt = compact(big)
+    return row((date, name, cnt, st, sec, desc, new)).replace('class="row ', 'class="row hi ' if hi else 'class="row ', 1)
+
 def row(r):
     d, n, cnt, st, sec, desc = r[:6]; new = r[6] if len(r) > 6 else 0
     c = f' <span class="cnt {st}">{cnt}</span>' if cnt else ''
@@ -164,7 +182,7 @@ p1 = f'''
  <div class="stat"><b>11</b><span>traced to third-party providers (SIA, SATS, Koufu, Secura, Swee Lee, Chan Brothers, NTUC LearningHub, Endowus via Nightfall, and Robinsons, Beyond The Vines and IKEA via Yotpo)</span></div>
 </div>
 <div class="sh"><h3>DECEMBER</h3><span class="badge">38 incidents</span><em></em></div>
-<div class="grid">{''.join(card(c) for c in DEC)}</div>
+<div class="rows">{''.join(dec_row(c) for c in DEC)}</div>
 {LEGEND}{FOOT}
 <div class="pn"><b>1 / 3</b> &middot; Continued: largest counts and October&ndash;November incidents &rarr;</div>
 '''

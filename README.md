@@ -24,7 +24,7 @@ A live, auto-updating infographic of cyber incidents and data breaches publicly 
 
 ## What it shows
 
-- Every disclosed incident as a card: organisation, sector, disclosure date, number affected (when stated), data involved, and status
+- Every disclosed incident as a compact row (December and October to November alike): organisation, sector, disclosure date, number affected (when stated), data involved, and status
 - Status colours: **red** = confirmed unauthorised access, **yellow** = confirmed / exfiltrated data, **blue** = still under investigation
 - The largest disclosed record counts on one scale
 - A sector map of Singapore: every organisation placed in one of 9 sector zones, tagged by organisation type (large enterprise / MNC, SME, start-up, public sector, non-profit), with critical information infrastructure (CII) sectors flagged
