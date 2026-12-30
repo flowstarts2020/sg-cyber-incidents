@@ -42,7 +42,7 @@ Flag an organisation (`1`) only when it is a major operator in one of Singapore'
 
 Keep labels to about 16 characters; column widths are set per zone in `ZONES`, so widen a column if a label is cut off. Drop "Singapore" where the context makes it obvious (SIA, IKEA, Rolex) and use common short names (AIC, JCU Singapore).
 
-## Current classification (51 organisations)
+## Current classification (52 organisations)
 
 | Organisation | Sector | Key | Label | Type | CII sector |
 |---|---|---|---|---|---|
@@ -94,6 +94,7 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | Wego | Travel & hospitality | `trv` | Wego | Start-up (`SU`) |  |
 | Secura Group | Business services | `corp` | Secura Group | SME (`S`) (estimated) |  |
 | GMP Recruitment Services | Business services | `corp` | GMP Recruitment | SME (`S`) (estimated) |  |
+| Advancer Global | Business services | `corp` | Advancer Global | SME (`S`) (estimated) |  |
 | YMCA | Education & NGOs | `edu` | YMCA | Non-profit (`NP`) |  |
 | NTUC LearningHub | Education & NGOs | `edu` | NTUC LearningHub | Large enterprise / MNC (`L`) (estimated) |  |
 | James Cook University | Education & NGOs | `edu` | JCU Singapore | Large enterprise / MNC (`L`) (estimated) |  |
