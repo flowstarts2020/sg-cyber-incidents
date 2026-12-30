@@ -95,7 +95,7 @@ def rule(t, lang):
         return f"{float(m.group(1)) * 100:g}万+" if z else f"{m.group(1)} juta+"
     m = re.fullmatch(r"records across the (\d+) disclosures that gave a count", t)
     if m:
-        return f"条记录，来自{m.group(1)}宗公布人数的披露" if z else f"rekod daripada {m.group(1)} pendedahan yang memberi jumlah"
+        return f"个人数据泄露，来自{m.group(1)}宗公布人数的披露" if z else f"rekod daripada {m.group(1)} pendedahan yang memberi jumlah"
     m = re.fullmatch(r"(\d+) incidents", t)
     if m:
         return f"{m.group(1)}宗事件" if z else f"{m.group(1)} insiden"
