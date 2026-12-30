@@ -54,18 +54,18 @@ SECT = {  # page-3 lede short sector names (ZONES[k][1] in gen.py)
     "retail": ("零售", "runcit"), "digital platforms": ("数码平台", "platform digital"),
     "telcos and media": ("电信与媒体", "telko dan media"), "education and NGOs": ("教育与非政府组织", "pendidikan dan NGO"),
     "aviation and transport": ("航空与交通", "penerbangan dan pengangkutan"), "business services": ("商业服务", "perkhidmatan perniagaan"),
-    "travel": ("旅游", "pelancongan"),
+    "travel": ("旅游", "pelancongan"), "government": ("政府", "kerajaan"),
 }
 
 FOOT_ZH = ("根据截至{a}的公开披露。日期为披露日期，而非入侵日期。数字为机构公布的估计；“未披露”表示没有公开人数。"
-           "本追踪表包括经个人资料保护委员会（PDPC）裁决首次公开的事件，这些事件发生于披露前数月。"
+           "本追踪表包括经个人资料保护委员会（PDPC）裁决首次公开的事件，这些事件发生于披露前数月甚至数年。"
            "条目与Paul Lee整理的《2026年新加坡网络安全事件时间表》交叉核对（来源：《海峡时报》、亚洲新闻台、《商业时报》、AsiaOne、《联合早报》、监管通告）。"
-           "Parking.sg为政府开发的应用。完整更新记录（英文）请切换至English。")
+           "Parking.sg（由开放政府产品署开发）及Singapore Police Force属公共机构，不受《个人资料保护法》（PDPA）管辖，而是适用《公共部门（治理）法》及政府的数据安全规定。完整更新记录（英文）请切换至English。")
 FOOT_MS = ("Berdasarkan pendedahan awam setakat {a}. Tarikh ialah tarikh pendedahan, bukan tarikh pencerobohan. "
            "Angka ialah anggaran yang dilaporkan organisasi; &ldquo;tidak didedahkan&rdquo; bermakna tiada jumlah awam dinyatakan. "
-           "Penjejak ini termasuk insiden yang mula didedahkan melalui keputusan PDPC, yang berlaku beberapa bulan sebelum didedahkan. "
+           "Penjejak ini termasuk insiden yang mula didedahkan melalui keputusan PDPC, yang berlaku beberapa bulan atau tahun sebelum didedahkan. "
            "Entri disemak silang dengan &ldquo;Singapore Cyber Incidents Timeline 2026&rdquo; susunan Paul Lee (sumber: Straits Times, CNA, AsiaOne, "
-           "Business Times, Lianhe Zaobao, notis kawal selia). Parking.sg ialah aplikasi yang dibina kerajaan. "
+           "Business Times, Lianhe Zaobao, notis kawal selia). Parking.sg (dibina oleh Open Government Products) dan Singapore Police Force ialah agensi awam yang tidak diliputi PDPA; sebaliknya Akta Sektor Awam (Tadbir Urus) dan peraturan keselamatan data Kerajaan terpakai. "
            "Log kemas kini penuh (Bahasa Inggeris): tukar ke English.")
 FOOT3_ZH = ("根据截至{a}的公开披露。行业及机构类型标签为本追踪表根据公开资料自行分类。"
             "地图：包含来自data.gov.sg的2014年总蓝图分区边界（网络版）资料，依据新加坡开放数据许可证1.0版使用。")
