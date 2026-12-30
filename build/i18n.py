@@ -89,7 +89,7 @@ def rule(t, lang):
         return f"{m.group(1)}家机构。" if z else f"{m.group(1)} ORGANISASI."
     m = re.fullmatch(r"([\d.]+)M\+ RECORDS\.", t)
     if m:
-        return f"{float(m.group(1)) * 100:g}万+条记录。" if z else f"{m.group(1)} JUTA+ REKOD."
+        return f"{float(m.group(1)) * 100:g}万+个人数据泄露。" if z else f"{m.group(1)} JUTA+ REKOD."
     m = re.fullmatch(r"([\d.]+)M\+", t)                                            # stat card total
     if m:
         return f"{float(m.group(1)) * 100:g}万+" if z else f"{m.group(1)} juta+"
@@ -136,9 +136,9 @@ TR = {
   ("医疗、金融与金融科技、一家发卡机构、一家招聘公司、电信、航空、零售、消费应用及一个政府应用都通报了数据外泄。樟宜机场集团的170万条乘客记录和NHG Health的110万名病人及居民，占所有已量化数字近三分之二。",
    "Penjagaan kesihatan, kewangan dan fintech, sebuah pengeluar kad, sebuah agensi pengambilan pekerja, telko, penerbangan, runcit, aplikasi pengguna dan sebuah aplikasi kerajaan semuanya melaporkan pencerobohan. 1.7 juta rekod penumpang Changi Airport Group dan 1.1 juta pesakit serta penduduk NHG Health membentuk hampir dua pertiga daripada semua angka yang dikira."),
  "organisations disclosed incidents": ("家机构披露事件", "organisasi mendedahkan insiden"),
- "healthcare &amp; care organisations hit: six in Oct&ndash;Nov, then NHG Health (24 Dec), Mount Alvernia (26 Dec), Parkway Pantai and Action for AIDS (29 Dec)":
-  ("家医疗与护理机构受影响：10至11月有六家，之后是NHG Health（12月24日）、Mount Alvernia（12月26日）、Parkway Pantai和Action for AIDS（12月29日）",
-   "organisasi penjagaan kesihatan terjejas: enam pada Okt&ndash;Nov, kemudian NHG Health (24 Dis), Mount Alvernia (26 Dis), Parkway Pantai dan Action for AIDS (29 Dis)"),
+ "healthcare &amp; care organisations hit: six in Oct&ndash;Nov, then NHG Health (24 Dec), Mount Alvernia (26 Dec), Parkway Pantai and Action for AIDS (29 Dec), and NTUC Health (30 Dec)":
+  ("家医疗与护理机构受影响：10至11月有六家，之后是NHG Health（12月24日）、Mount Alvernia（12月26日）、Parkway Pantai和Action for AIDS（12月29日），以及NTUC Health（12月30日）",
+   "organisasi penjagaan kesihatan terjejas: enam pada Okt&ndash;Nov, kemudian NHG Health (24 Dis), Mount Alvernia (26 Dis), Parkway Pantai dan Action for AIDS (29 Dis), serta NTUC Health (30 Dis)"),
  "HIV &amp; STI testing charity (Anonymous Testing Service)": ("艾滋病毒与性病检测慈善团体（匿名检测服务）", "Badan amal ujian HIV &amp; STI (Perkhidmatan Ujian Tanpa Nama)"),
  "An anonymous email on 28 Dec demanded a ransom and claimed client data was taken from its Anonymous Testing Service and Mobile Testing Service registration system. AfA is investigating whether the claim is valid, has reported it to the police, the Communicable Diseases Agency and MOH, and is notifying clients whose data may be affected.":
   ("12月28日收到一封匿名电邮索取赎金，声称从其匿名检测服务和流动检测服务的登记系统窃取了客户资料。AfA正调查该说法是否属实，已向警方、传染病机构和卫生部报告，并正在通知资料可能受影响的客户。",
@@ -285,9 +285,9 @@ TR = {
   ("机构公布的数字，按线性比例显示。记录不等于个人；同一人可能出现在多宗事件中。", "Jumlah yang dilaporkan organisasi pada skala linear. Rekod bukan individu unik; seseorang mungkin muncul dalam beberapa pencerobohan."),
  "DECEMBER PATTERN": ("十二月规律", "CORAK DISEMBER"),
  "December disclosures involved NRIC, passport or other identity numbers.": ("十二月的披露涉及身份证、护照或其他身份号码。", "Pendedahan Disember melibatkan nombor NRIC, pasport atau nombor pengenalan lain."),
- "Changi, Azalea, UOB-Kay Hian, Zero1, Secura Group (shareholder ID numbers), James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (partial NRIC), Rolex Singapore (partial ID numbers), NHG Health, Mount Alvernia Hospital (encrypted NRIC), Singapore Pools and Advancer Global (personal identification details). Identity data can't be reset like a password, so expect it to resurface in scams.":
-  ("樟宜、Azalea、UOB-Kay Hian、Zero1、Secura Group（股东身份号码）、James Cook University、Chan Brothers、MyRepublic、Drinkies.sg（部分身份证号码）、Rolex Singapore（部分身份号码）、NHG Health、Mount Alvernia Hospital（加密身份证号码）、Singapore Pools及Advancer Global（个人身份资料）。身份资料无法像密码一样重设，预料会在诈骗中再次出现。",
-   "Changi, Azalea, UOB-Kay Hian, Zero1, Secura Group (nombor ID pemegang saham), James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (NRIC separa), Rolex Singapore (nombor ID separa), NHG Health, Mount Alvernia Hospital (NRIC disulitkan), Singapore Pools dan Advancer Global (butiran pengenalan diri). Data pengenalan tidak boleh ditukar seperti kata laluan, jadi ia dijangka muncul semula dalam penipuan."),
+ "Changi, Azalea, UOB-Kay Hian, Zero1, Secura Group (shareholder ID numbers), James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (partial NRIC), Rolex Singapore (partial ID numbers), NHG Health, Mount Alvernia Hospital (encrypted NRIC), Singapore Pools, Advancer Global (personal identification details) and NTUC Health. Identity data can't be reset like a password, so expect it to resurface in scams.":
+  ("樟宜、Azalea、UOB-Kay Hian、Zero1、Secura Group（股东身份号码）、James Cook University、Chan Brothers、MyRepublic、Drinkies.sg（部分身份证号码）、Rolex Singapore（部分身份号码）、NHG Health、Mount Alvernia Hospital（加密身份证号码）、Singapore Pools、Advancer Global（个人身份资料）及NTUC Health。身份资料无法像密码一样重设，预料会在诈骗中再次出现。",
+   "Changi, Azalea, UOB-Kay Hian, Zero1, Secura Group (nombor ID pemegang saham), James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (NRIC separa), Rolex Singapore (nombor ID separa), NHG Health, Mount Alvernia Hospital (NRIC disulitkan), Singapore Pools, Advancer Global (butiran pengenalan diri) dan NTUC Health. Data pengenalan tidak boleh ditukar seperti kata laluan, jadi ia dijangka muncul semula dalam penipuan."),
  "OCTOBER &ndash; NOVEMBER": ("十月 &ndash; 十一月", "OKTOBER &ndash; NOVEMBER"),
  "Healthcare (Alliance Healthcare)": ("医疗（Alliance Healthcare）", "Penjagaan kesihatan (Alliance Healthcare)"),
  "Membership database: names, personal ID, contact and policy details potentially exposed.": ("会员数据库：姓名、个人身份号码、联络及保单资料可能外泄。", "Pangkalan data keahlian: nama, ID peribadi, butiran hubungan dan polisi mungkin terdedah."),
@@ -321,9 +321,13 @@ TR = {
  "Disclosed via PDPC undertaking. Ransomware encrypted, and likely exfiltrated, personal data on its server. Count not stated in public summary.":
   ("经PDPC承诺书披露。勒索软件加密并很可能窃取了其服务器上的个人资料。公开摘要未列出人数。", "Didedahkan melalui aku janji PDPC. Perisian tebusan menyulitkan, dan mungkin mencuri, data peribadi pada pelayannya. Jumlah tidak dinyatakan dalam ringkasan awam."),
  "UPDATE": ("更新", "KEMAS KINI"),
- "Added late: Advancer Global (disclosed 29 Dec in an SGX filing; found late). An unauthorised third party accessed its ERP, facilities management dashboard and time management systems; about 8,000 people&rsquo;s names, personal identification, contact and bank details may be affected. Police and PDPC notified. Now 52 organisations.":
-  ("补录：Advancer Global（12月29日在新交所文件中披露；较迟发现）。未经授权的第三方访问了其企业资源规划（ERP）系统、设施管理仪表板及考勤管理系统；约8000人的姓名、个人身份资料、联络资料及银行资料可能受影响。已通知警方和个人资料保护委员会。现共52家机构。",
-   "Ditambah lewat: Advancer Global (didedahkan 29 Dis dalam pemfailan SGX; ditemui lewat). Pihak ketiga tanpa kebenaran mengakses sistem perancangan sumber perusahaan (ERP), papan pemuka pengurusan kemudahan dan sistem pengurusan masanya; nama, butiran pengenalan diri, butiran hubungan dan butiran bank kira-kira 8,000 orang mungkin terjejas. Polis dan PDPC dimaklumkan. Kini 52 organisasi."),
+ "Added NTUC Health (disclosed 30 Dec). Its visitor management system at six nursing homes was accessed without authorisation; about 4,000 profiles of clients, visitors and staff, with names, NRIC, phone numbers and dates of birth, may be exposed. No clinical, medical or financial records held in that system. MOH, CSA and PDPC notified. Now 53 organisations.":
+  ("新增NTUC Health（12月30日披露）。其六家疗养院的访客管理系统遭未经授权访问；约4000名客户、访客及员工的资料可能外泄，包括姓名、身份证号码、电话号码及出生日期。该系统不存储临床、医疗或财务记录。已通知卫生部、网络安全局及个人资料保护委员会。现共53家机构。",
+   "Ditambah NTUC Health (didedahkan 30 Dis). Sistem pengurusan pelawatnya di enam rumah jagaan diakses tanpa kebenaran; kira-kira 4,000 profil pelanggan, pelawat dan kakitangan, dengan nama, NRIC, nombor telefon dan tarikh lahir, mungkin terdedah. Sistem itu tidak menyimpan rekod klinikal, perubatan atau kewangan. MOH, CSA dan PDPC dimaklumkan. Kini 53 organisasi."),
+ "Eldercare &amp; nursing homes (social enterprise)": ("乐龄护理及疗养院（社会企业）", "Penjagaan warga emas &amp; rumah jagaan (perusahaan sosial)"),
+ "Unauthorised access to the visitor management system used for site access and registration at six nursing homes (with co-located day rehab and senior care centres); aware since 18 Dec. Names, NRIC, phone numbers and dates of birth of clients, visitors and staff may be exposed. System separate from care systems; no clinical, medical or financial records held. Self-registration portal offline; MOH, CSA and PDPC notified.":
+  ("六家疗养院（及同址的日间康复中心和乐龄护理中心）用于出入及登记的访客管理系统遭未经授权访问；12月18日起已知悉。客户、访客及员工的姓名、身份证号码、电话号码及出生日期可能外泄。该系统与护理系统分开，不存储临床、医疗或财务记录。自助登记网站已下线；已通知卫生部、网络安全局及个人资料保护委员会。",
+   "Akses tanpa kebenaran ke sistem pengurusan pelawat yang digunakan untuk akses tapak dan pendaftaran di enam rumah jagaan (bersama pusat pemulihan harian dan pusat jagaan warga emas di lokasi sama); diketahui sejak 18 Dis. Nama, NRIC, nombor telefon dan tarikh lahir pelanggan, pelawat dan kakitangan mungkin terdedah. Sistem berasingan daripada sistem penjagaan; tiada rekod klinikal, perubatan atau kewangan disimpan. Portal pendaftaran sendiri ditutup; MOH, CSA dan PDPC dimaklumkan."),
  "individuals": ("人", "individu"),
  "Staffing &amp; facilities management (SGX-listed)":
   ("人力派遣与设施管理（新交所上市）", "Perkhidmatan tenaga kerja &amp; pengurusan kemudahan (tersenarai di SGX)"),

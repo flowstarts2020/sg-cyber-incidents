@@ -53,6 +53,7 @@ html,body{{margin:0;background:#070b18;overflow-x:hidden}}
 .lv[hidden]{{display:none}}
 .lv[data-l=zh] *{{font-family:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif!important}}
 .lv[data-l=zh] h1{{letter-spacing:0}}
+.lv[data-l=zh] h1:not(.h1b){{font-size:100px;white-space:nowrap}}
 .lv[data-l=zh] .zh,.lv[data-l=ms] .zh{{letter-spacing:.4px;font-size:10.5px}}
 </style></head><body>
 <div class="wrap" id="w">
