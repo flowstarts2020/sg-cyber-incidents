@@ -132,9 +132,9 @@ TR = {
  # page 1: heading, stats, legend
  "SINGAPORE": ("新加坡", "SINGAPURA"),
  "Two months of disclosed cyber incidents in Singapore.": ("新加坡两个月来已披露的网络安全事件。", "Dua bulan insiden siber yang didedahkan di Singapura."),
- "Healthcare, finance and fintech, a card issuer, a recruitment agency, telcos, aviation, retail, consumer apps and a government app all reported breaches. Changi Airport Group's 1.7 million passenger records and NHG Health's 1.1 million patients and residents make up nearly two-thirds of everything quantified.":
-  ("医疗、金融与金融科技、一家发卡机构、一家招聘公司、电信、航空、零售、消费应用及一个政府应用都通报了数据外泄。樟宜机场集团的170万条乘客记录和NHG Health的110万名病人及居民，占所有已量化数字近三分之二。",
-   "Penjagaan kesihatan, kewangan dan fintech, sebuah pengeluar kad, sebuah agensi pengambilan pekerja, telko, penerbangan, runcit, aplikasi pengguna dan sebuah aplikasi kerajaan semuanya melaporkan pencerobohan. 1.7 juta rekod penumpang Changi Airport Group dan 1.1 juta pesakit serta penduduk NHG Health membentuk hampir dua pertiga daripada semua angka yang dikira."),
+ "Healthcare, finance and fintech, a card issuer, retailers, law and audit firms, a recruitment agency, telcos, aviation, consumer apps and a government app all reported breaches. Changi Airport Group's 1.7 million passenger records and NHG Health's 1.1 million patients and residents make up nearly half of everything quantified.":
+  ("医疗、金融与金融科技、一家发卡机构、零售商、律师及审计事务所、一家招聘公司、电信、航空、消费应用及一个政府应用都通报了数据外泄。樟宜机场集团的170万条乘客记录和NHG Health的110万名病人及居民，占所有已量化数字近一半。",
+   "Penjagaan kesihatan, kewangan dan fintech, sebuah pengeluar kad, peruncit, firma guaman dan audit, sebuah agensi pengambilan pekerja, telko, penerbangan, aplikasi pengguna dan sebuah aplikasi kerajaan semuanya melaporkan pencerobohan. 1.7 juta rekod penumpang Changi Airport Group dan 1.1 juta pesakit serta penduduk NHG Health membentuk hampir separuh daripada semua angka yang dikira."),
  "organisations disclosed incidents": ("家机构披露事件", "organisasi mendedahkan insiden"),
  "healthcare &amp; care organisations hit: six in Oct&ndash;Nov, then NHG Health (24 Dec), Mount Alvernia (26 Dec), Parkway Pantai and Action for AIDS (29 Dec), and NTUC Health (30 Dec)":
   ("家医疗与护理机构受影响：10至11月有六家，之后是NHG Health（12月24日）、Mount Alvernia（12月26日）、Parkway Pantai和Action for AIDS（12月29日），以及NTUC Health（12月30日）",
@@ -278,8 +278,9 @@ TR = {
  # page 2
  "THE SCALE &amp;": ("规模与", "SKALA &amp;"),
  "THE BUILD-UP": ("演变", "PERKEMBANGAN"),
- "How the counts compare, and the 15 incidents that came before December, two of them made public through PDPC decisions.":
-  ("各数字的比较，以及12月之前的15宗事件，其中两宗经个人资料保护委员会（PDPC）裁决公开。", "Perbandingan jumlah, dan 15 insiden sebelum Disember, dua daripadanya didedahkan melalui keputusan PDPC."),
+ "How the counts compare, and the 18 incidents that came before December, five of them made public through PDPC decisions.":
+  ("各数字的比较，以及12月之前的18宗事件，其中五宗经个人资料保护委员会（PDPC）裁决公开。",
+   "Perbandingan jumlah, dan 18 insiden sebelum Disember, lima daripadanya didedahkan melalui keputusan PDPC."),
  "LARGEST DISCLOSED COUNTS": ("最大披露数字", "JUMLAH TERBESAR DIDEDAHKAN"),
  "Organisation-reported counts on a linear scale. Records are not unique individuals; one person may appear in several breaches.":
   ("机构公布的数字，按线性比例显示。记录不等于个人；同一人可能出现在多宗事件中。", "Jumlah yang dilaporkan organisasi pada skala linear. Rekod bukan individu unik; seseorang mungkin muncul dalam beberapa pencerobohan."),
@@ -320,10 +321,25 @@ TR = {
  "Recruitment agency": ("招聘公司", "Agensi pengambilan pekerja"),
  "Disclosed via PDPC undertaking. Ransomware encrypted, and likely exfiltrated, personal data on its server. Count not stated in public summary.":
   ("经PDPC承诺书披露。勒索软件加密并很可能窃取了其服务器上的个人资料。公开摘要未列出人数。", "Didedahkan melalui aku janji PDPC. Perisian tebusan menyulitkan, dan mungkin mencuri, data peribadi pada pelayannya. Jumlah tidak dinyatakan dalam ringkasan awam."),
+ "Electronics &amp; furniture retailer":
+  ("电器及家具零售商",
+   "Peruncit elektronik &amp; perabot"),
+ "Disclosed via PDPC decision. Ransomware in Sep 2022 entered via unpatched disaster recovery servers and encrypted 20 servers. Names, ID numbers, addresses and phone numbers of 941,513 customers, plus data of 5,459 staff, at risk; no evidence of exfiltration. Fined S$178,000.":
+  ("经PDPC裁决披露。2022年9月，勒索软件经未修补的灾难恢复服务器入侵，加密了20台服务器。941,513名顾客的姓名、身份证号码、地址及电话号码，以及5,459名员工的资料面临风险；无证据显示资料被窃取。罚款17万8000新元。",
+   "Didedahkan melalui keputusan PDPC. Perisian tebusan pada Sep 2022 masuk melalui pelayan pemulihan bencana yang tidak ditampal dan menyulitkan 20 pelayan. Nama, nombor pengenalan, alamat dan nombor telefon 941,513 pelanggan, serta data 5,459 kakitangan, berisiko; tiada bukti data dicuri. Didenda S$178,000."),
+ "Audit &amp; accounting firm":
+  ("审计及会计事务所",
+   "Firma audit &amp; perakaunan"),
+ "Disclosed via PDPC decision. Ransomware encrypted files on 18 Jan 2024, entering through a former employee&rsquo;s VPN account reactivated by mistake. Names, NRIC, passport and financial data of ~606,619 people at risk. Fined S$17,500.":
+  ("经PDPC裁决披露。2024年1月18日，勒索软件经一名前员工被误重新启用的VPN账户入侵并加密文件。约606,619人的姓名、身份证、护照及财务资料面临风险。罚款1万7500新元。",
+   "Didedahkan melalui keputusan PDPC. Perisian tebusan menyulitkan fail pada 18 Jan 2024, masuk melalui akaun VPN bekas pekerja yang diaktifkan semula secara tersilap. Nama, NRIC, pasport dan data kewangan ~606,619 orang berisiko. Didenda S$17,500."),
+ "Disclosed via PDPC decision. In Jul 2023 an attacker used a compromised login from an overseas member firm and took files; monitoring alerts were dismissed for three days. NRIC/passport, contact, bank, salary and insurance data of up to 143,756 people. Fined S$247,000.":
+  ("经PDPC裁决披露。2023年7月，攻击者利用一家海外成员事务所被盗用的登录账户入侵并窃取文件；监控警报连续三天被忽视。最多143,756人的身份证/护照、联系方式、银行、薪资及保险资料受影响。罚款24万7000新元。",
+   "Didedahkan melalui keputusan PDPC. Pada Jul 2023 penyerang menggunakan log masuk yang dikompromi daripada firma ahli di luar negara dan mengambil fail; amaran pemantauan diabaikan selama tiga hari. Data NRIC/pasport, hubungan, bank, gaji dan insurans sehingga 143,756 orang. Didenda S$247,000."),
  "UPDATE": ("更新", "KEMAS KINI"),
- "Added NTUC Health (disclosed 30 Dec). Its visitor management system at six nursing homes was accessed without authorisation; about 4,000 profiles of clients, visitors and staff, with names, NRIC, phone numbers and dates of birth, may be exposed. No clinical, medical or financial records held in that system. MOH, CSA and PDPC notified. Now 53 organisations.":
-  ("新增NTUC Health（12月30日披露）。其六家疗养院的访客管理系统遭未经授权访问；约4000名客户、访客及员工的资料可能外泄，包括姓名、身份证号码、电话号码及出生日期。该系统不存储临床、医疗或财务记录。已通知卫生部、网络安全局及个人资料保护委员会。现共53家机构。",
-   "Ditambah NTUC Health (didedahkan 30 Dis). Sistem pengurusan pelawatnya di enam rumah jagaan diakses tanpa kebenaran; kira-kira 4,000 profil pelanggan, pelawat dan kakitangan, dengan nama, NRIC, nombor telefon dan tarikh lahir, mungkin terdedah. Sistem itu tidak menyimpan rekod klinikal, perubatan atau kewangan. MOH, CSA dan PDPC dimaklumkan. Kini 53 organisasi."),
+ "Added late three incidents made public through PDPC decisions: Courts (disclosed 26 Oct; found late; 2022 ransomware, ~947K customers and staff), KLP LLP (disclosed 26 Oct; found late; 2024 ransomware, ~607K people) and Rajah &amp; Tann Singapore (disclosed 25 Nov; found late; 2023 data theft, up to ~144K people). Now 56 organisations and 6.0M+ records.":
+  ("补录三宗经PDPC裁决公开的事件：Courts（10月26日披露，补录；2022年勒索软件攻击，约94.7万名顾客及员工）、KLP LLP（10月26日披露，补录；2024年勒索软件攻击，约60.7万人）及Rajah &amp; Tann Singapore（11月25日披露，补录；2023年数据被窃，最多约14.4万人）。现共56家机构、600万+条记录。",
+   "Ditambah lewat tiga insiden yang didedahkan melalui keputusan PDPC: Courts (didedahkan 26 Okt; ditemui lewat; perisian tebusan 2022, ~947K pelanggan dan kakitangan), KLP LLP (didedahkan 26 Okt; ditemui lewat; perisian tebusan 2024, ~607K orang) dan Rajah &amp; Tann Singapore (didedahkan 25 Nov; ditemui lewat; kecurian data 2023, sehingga ~144K orang). Kini 56 organisasi dan 6.0 juta+ rekod."),
  "Eldercare &amp; nursing homes (social enterprise)": ("乐龄护理及疗养院（社会企业）", "Penjagaan warga emas &amp; rumah jagaan (perusahaan sosial)"),
  "Unauthorised access to the visitor management system used for site access and registration at six nursing homes (with co-located day rehab and senior care centres); aware since 18 Dec. Names, NRIC, phone numbers and dates of birth of clients, visitors and staff may be exposed. System separate from care systems; no clinical, medical or financial records held. Self-registration portal offline; MOH, CSA and PDPC notified.":
   ("六家疗养院（及同址的日间康复中心和乐龄护理中心）用于出入及登记的访客管理系统遭未经授权访问；12月18日起已知悉。客户、访客及员工的姓名、身份证号码、电话号码及出生日期可能外泄。该系统与护理系统分开，不存储临床、医疗或财务记录。自助登记网站已下线；已通知卫生部、网络安全局及个人资料保护委员会。",
@@ -360,9 +376,9 @@ TR = {
  "Start-up": ("初创企业", "Syarikat permulaan"),
  "Public sector": ("公共部门", "Sektor awam"),
  "Non-profit": ("非营利组织", "Bukan untung"),
- "SME: annual revenue up to S$100M or up to 200 staff (Enterprise Singapore). Size is estimated where not published: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment, NTUC LearningHub, CTC Travel and Advancer Global.":
-  ("中小企业：年营业额不超过1亿新元或员工不超过200人（新加坡企业发展局）。未公布规模者为估计：Alliance Medinet、Minmed、iChange、Zero1、The Assembly Place、Secura Group、MyRepublic、Chan Brothers、JCU Singapore、DCS Card Centre、GMP Recruitment、NTUC LearningHub、CTC Travel及Advancer Global。",
-   "PKS: hasil tahunan sehingga S$100 juta atau sehingga 200 kakitangan (Enterprise Singapore). Saiz dianggarkan jika tidak diterbitkan: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment, NTUC LearningHub, CTC Travel dan Advancer Global."),
+ "SME: annual revenue up to S$100M or up to 200 staff (Enterprise Singapore). Size is estimated where not published: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment, NTUC LearningHub, CTC Travel, Advancer Global and KLP LLP.":
+  ("中小企业：年营业额不超过1亿新元或员工不超过200人（新加坡企业发展局）。未公布规模者为估计：Alliance Medinet、Minmed、iChange、Zero1、The Assembly Place、Secura Group、MyRepublic、Chan Brothers、JCU Singapore、DCS Card Centre、GMP Recruitment、NTUC LearningHub、CTC Travel、Advancer Global及KLP LLP。",
+   "PKS: hasil tahunan sehingga S$100 juta atau sehingga 200 kakitangan (Enterprise Singapore). Saiz dianggarkan jika tidak diterbitkan: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment, NTUC LearningHub, CTC Travel, Advancer Global dan KLP LLP."),
  "CRITICAL INFORMATION INFRASTRUCTURE": ("关键信息基础设施", "INFRASTRUKTUR MAKLUMAT KRITIKAL"),
  "organisations operate in CII sectors: aviation, healthcare, telecoms, media, and banking &amp; finance.": ("家机构属关键信息基础设施（CII）行业：航空、医疗、电信、媒体及银行与金融。", "organisasi beroperasi dalam sektor CII: penerbangan, penjagaan kesihatan, telekomunikasi, media, serta perbankan &amp; kewangan."),
  "reported any operational technology (OT) impact. Every one of these incidents hit IT systems such as booking platforms, CRM and customer databases.":

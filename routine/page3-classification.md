@@ -18,7 +18,7 @@ Sector (what the organisation does) and organisation type (how big it is, or who
 | `dig` | Digital platforms | Online marketplaces, apps and software platforms whose main business is the platform itself |
 | `trv` | Travel & hospitality | Travel agencies, booking sites, hotels, hostels and co-living |
 | `edu` | Education & NGOs | Schools, universities, youth and community organisations |
-| `corp` | Business services | Security, recruitment and other business services firms |
+| `corp` | Business services | Security, recruitment, law, accounting and other business services firms |
 
 Decide by the business the incident hit, not the parent group. Example: Drinkies.sg sits in retail, though Asia Pacific Breweries owns it. Add a new sector only when none of these fits, and say so in the update.
 
@@ -82,6 +82,7 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | IKEA Singapore | Retail, F&B & brands | `ret` | IKEA | Large enterprise / MNC (`L`) |  |
 | Rolex Singapore | Retail, F&B & brands | `ret` | Rolex | Large enterprise / MNC (`L`) |  |
 | Singapore Pools | Retail, F&B & brands (consumer lottery and betting) | `ret` | Singapore Pools | Public sector (`P`) (owned by the Tote Board, a statutory board) |  |
+| Courts | Retail, F&B & brands | `ret` | Courts | Large enterprise / MNC (`L`) |  |
 | Singapore Airlines | Aviation & transport | `avi` | SIA | Large enterprise / MNC (`L`) | Yes |
 | SATS | Aviation & transport | `avi` | SATS | Large enterprise / MNC (`L`) | Yes |
 | Changi Airport Group | Aviation & transport | `avi` | Changi Airport | Large enterprise / MNC (`L`) | Yes |
@@ -96,8 +97,10 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | Secura Group | Business services | `corp` | Secura Group | SME (`S`) (estimated) |  |
 | GMP Recruitment Services | Business services | `corp` | GMP Recruitment | SME (`S`) (estimated) |  |
 | Advancer Global | Business services | `corp` | Advancer Global | SME (`S`) (estimated) |  |
+| KLP LLP | Business services | `corp` | KLP LLP | SME (`S`) (estimated) |  |
+| Rajah & Tann Singapore | Business services | `corp` | Rajah & Tann | Large enterprise / MNC (`L`) |  |
 | YMCA | Education & NGOs | `edu` | YMCA | Non-profit (`NP`) |  |
 | NTUC LearningHub | Education & NGOs | `edu` | NTUC LearningHub | Large enterprise / MNC (`L`) (estimated) |  |
 | James Cook University | Education & NGOs | `edu` | JCU Singapore | Large enterprise / MNC (`L`) (estimated) |  |
 
-Estimated sizes: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre and GMP Recruitment.
+Estimated sizes: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment, NTUC LearningHub, CTC Travel, Advancer Global and KLP LLP.
