@@ -180,7 +180,7 @@ p2 = f'''
 <div class="row wk"><div class="rd">UPDATE</div><div><div class="rn">Changes on 30 Dec, 5pm</div><div class="rs">Since the 30 Dec, 9.09am SGT edition</div><p>Added NTUC Health (disclosed 30 Dec). Its visitor management system at six nursing homes was accessed without authorisation; about 4,000 profiles of clients, visitors and staff, with names, NRIC, phone numbers and dates of birth, may be exposed. No clinical, medical or financial records held in that system. MOH, CSA and PDPC notified. Now 53 organisations.</p></div></div>
 </div>
 {LEGEND}{FOOT}
-<div class="pn"><b>2 / 3</b> &middot; Continued: who was hit, by sector &rarr;</div>
+<div class="pn"><b>2 / 3</b> &middot; Continued: organisations affected, by sector &rarr;</div>
 '''
 
 # ---------- Page 3: sector map ----------
@@ -305,7 +305,7 @@ KICK = re.search(r'<div class="kicker">.*?</div>', p1, re.S).group(0)
 
 p3 = f'''
 {KICK}
-<h1 class="h1b"><span class="r">WHO WAS HIT,</span> BY SECTOR</h1>
+<h1 class="h1b"><span class="r">AFFECTED,</span> BY SECTOR</h1>
 <p class="lede">All {len(ORGS)} organisations, grouped into {nsec} sectors on a map of Singapore. {ZONES[big3[0]][1].capitalize()}, {ZONES[big3[1]][1]} and {ZONES[big3[2]][1]} account for {big3n} of them. Dot colour shows incident status; the tag shows organisation type.</p>
 <div class="mapwrap" style="height:{OUTL["h"]}px">{mapsvg()}
 {"".join(zhtml)}

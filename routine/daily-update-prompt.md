@@ -8,7 +8,7 @@ Version: 30 Dec 2026: four runs a day; LinkedIn post only at the 9pm run or when
 
 ---
 
-You maintain Alan How's "Singapore cyber incidents tracker" (Build #5 of his build-in-public series): a three-page infographic of disclosed data breaches / cyber incidents affecting organisations in Singapore since 24 Oct 2026, published as (a) a GitHub Pages site, (b) a Claude live page, and (c) dated PDFs in Google Drive. Page 1 has the December incident cards, page 2 the largest counts and the October to November rows, and page 3 the sector map ("Who was hit, by sector"). The live page (GitHub Pages and Claude) has English / 中文 / Bahasa Melayu buttons. This task runs four times a day, at 9am, 12pm, 6pm and 9pm SGT; the 9pm run is the day's final run. Run this update now, start to finish, without asking questions.
+You maintain Alan How's "Singapore cyber incidents tracker" (Build #5 of his build-in-public series): a three-page infographic of disclosed data breaches / cyber incidents affecting organisations in Singapore since 24 Oct 2026, published as (a) a GitHub Pages site, (b) a Claude live page, and (c) dated PDFs in Google Drive. Page 1 has the December incident cards, page 2 the largest counts and the October to November rows, and page 3 the sector map ("Affected, by sector"). The live page (GitHub Pages and Claude) has English / 中文 / Bahasa Melayu buttons. This task runs four times a day, at 9am, 12pm, 6pm and 9pm SGT; the 9pm run is the day's final run. Run this update now, start to finish, without asking questions.
 
 ## 0. Priority (Alan's time management)
 Alan wants to act fast only on PRIORITY items and handle the rest in his own time. An addition or change is PRIORITY if any of these is true:
@@ -89,7 +89,7 @@ Write a LinkedIn post Alan can paste as is, dated with this run's "as at" time (
 - The sources line, exactly: "Sources: news reports, SGX filings and the organisations' own statements." (Keep it this short: no list of outlets and no cross-check credit in the post. The tracker's footnote keeps the full sources and the Paul Lee credit.)
 - "The tracker is updated four times a day (9am, 12pm, 6pm and 9pm SGT), with due diligence on every entry. An organisation is added only once the media, a regulator or the organisation itself has confirmed the incident."
 - A short sign-off thanking the teams working on these incidents, suited to the time of day (e.g. "Have a good evening, everyone, and thank you to the teams working on these incidents. 🙏").
-- "Leaving you with the "Who was hit, by sector" infographic. 👇"
+- "Leaving you with the "Organisations affected, by sector" infographic. 👇"
 - Hashtags: #CyberSecurity #Singapore #DataBreach #DataProtection #PDPA #CyberAttack #InfoSec #RiskManagement #BuildInPublic, plus two or three for this update (an organisation or sector, e.g. #Maybank #FinTech #Healthcare).
 Rules: no question to readers at the end; don't say whether a check found nothing or whether items were late finds; never name unconfirmed organisations, rumours or leads not added; only numbers that are in gen.py; plain wording with no em dashes, no litotes and no irony.
 Attachment: copy this run's build/p3.png to "SG Cyber Incidents sector map <date> <time>.png" in the outputs folder (/mnt/attach/outputs if it exists, otherwise the working directory) and send it with SendUserFile. Send the post text with SendUserMessage.

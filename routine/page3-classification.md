@@ -1,6 +1,6 @@
 # Page 3 classification rules
 
-How every organisation on the tracker is placed on page 3, "Who was hit, by sector". The data lives in `build/gen.py` (`ORGS` and `ZONES`). The build stops with an error if an organisation on pages 1 and 2 has no entry, so no one can be left off the map.
+How every organisation on the tracker is placed on page 3, "Affected, by sector". The data lives in `build/gen.py` (`ORGS` and `ZONES`). The build stops with an error if an organisation on pages 1 and 2 has no entry, so no one can be left off the map.
 
 ## Two separate dimensions
 

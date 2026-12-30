@@ -334,9 +334,9 @@ TR = {
  "An unauthorised third party accessed its enterprise resource planning, facilities management dashboard and time management systems; detected 26 Dec. Names, personal identification, contact and bank details of employees and customers may be affected. Operations not significantly affected; accounting and financial reporting systems unaffected. Police and PDPC notified.":
   ("未经授权的第三方访问了其企业资源规划系统、设施管理仪表板及考勤管理系统；12月26日发现。员工和客户的姓名、个人身份资料、联络资料及银行资料可能受影响。业务运作未受重大影响；会计及财务报告系统未受影响。已通知警方和个人资料保护委员会。",
    "Pihak ketiga tanpa kebenaran mengakses sistem perancangan sumber perusahaan, papan pemuka pengurusan kemudahan dan sistem pengurusan masanya; dikesan 26 Dis. Nama, butiran pengenalan diri, butiran hubungan dan butiran bank pekerja dan pelanggan mungkin terjejas. Operasi tidak terjejas dengan ketara; sistem perakaunan dan laporan kewangan tidak terjejas. Polis dan PDPC dimaklumkan."),
- "&middot; Continued: who was hit, by sector &rarr;": ("&middot; 续：受影响机构（按行业）&rarr;", "&middot; Bersambung: siapa yang terjejas, mengikut sektor &rarr;"),
+ "&middot; Continued: organisations affected, by sector &rarr;": ("&middot; 续：受影响机构（按行业）&rarr;", "&middot; Bersambung: organisasi terjejas, mengikut sektor &rarr;"),
  # page 3
- "WHO WAS HIT,": ("谁受影响，", "SIAPA TERJEJAS,"),
+ "AFFECTED,": ("受影响机构，", "TERJEJAS,"),
  "BY SECTOR": ("按行业分", "MENGIKUT SEKTOR"),
  "STRAITS OF JOHOR": ("柔佛海峡", "SELAT JOHOR"),
  "SINGAPORE STRAIT": ("新加坡海峡", "SELAT SINGAPURA"),
