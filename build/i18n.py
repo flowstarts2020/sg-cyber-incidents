@@ -159,7 +159,7 @@ TR = {
  # card units
  "investors &amp; bondholders": ("名投资者与债券持有人", "pelabur &amp; pemegang bon"),
  "clients": ("名客户", "pelanggan"), "shareholders": ("名股东", "pemegang saham"), "diners": ("名食客", "pengunjung restoran"),
- "broadband customers": ("名宽频顾客", "pelanggan jalur lebar"), "passengers": ("名乘客", "penumpang"), "parking records": ("条停车记录", "rekod letak kereta"), "customers": ("名顾客", "pelanggan"),
+ "broadband customers": ("名宽频顾客", "pelanggan jalur lebar"), "records": ("条记录", "rekod"), "passengers": ("名乘客", "penumpang"), "parking records": ("条停车记录", "rekod letak kereta"), "customers": ("名顾客", "pelanggan"),
  "people": ("人", "orang"), "patients": ("名病人", "pesakit"),
  # card subtitles
  "Private equity investment": ("私募股权投资", "Pelaburan ekuiti persendirian"),
@@ -332,6 +332,15 @@ TR = {
   ("经PDPC裁决披露。2023年7月，攻击者利用一家海外成员事务所被盗用的登录账户入侵并窃取文件；监控警报连续三天被忽视。最多143,756人的身份证/护照、联系方式、银行、薪资及保险资料受影响。罚款24万7000新元。",
    "Didedahkan melalui keputusan PDPC. Pada Jul 2023 penyerang menggunakan log masuk yang dikompromi daripada firma ahli di luar negara dan mengambil fail; amaran pemantauan diabaikan selama tiga hari. Data NRIC/pasport, hubungan, bank, gaji dan insurans sehingga 143,756 orang. Didenda S$247,000."),
  "UPDATE": ("更新", "KEMAS KINI"),
+ "Parcel locker network (IMDA subsidiary)":
+  ("包裹储物柜网络（资讯通信媒体发展局子公司）",
+   "Rangkaian loker bungkusan (anak syarikat IMDA)"),
+ "Unauthorised access to its integration system, detected by its systems operation vendor on 28 Dec: 224 parcel transaction records and 50 driver records, with mobile numbers and emails. No payment details or other personal data exposed. Portal disabled; PDPC informed; investigating with IMDA.":
+  ("其整合系统遭未经授权访问，于12月28日由系统运营供应商发现：224条包裹交易记录和50条司机记录，涉及手机号码和电邮。没有付款资料或其他个人资料外泄。相关门户已停用；已通知个人资料保护委员会；正与资讯通信媒体发展局调查。",
+   "Akses tanpa kebenaran ke sistem integrasinya, dikesan oleh vendor operasi sistemnya pada 28 Dis: 224 rekod transaksi bungkusan dan 50 rekod pemandu, dengan nombor telefon bimbit dan e-mel. Tiada butiran pembayaran atau data peribadi lain terdedah. Portal dinyahdayakan; PDPC dimaklumkan; menyiasat bersama IMDA."),
+ "Added Pick! Network (31 Dec): the IMDA-owned parcel locker operator said 224 parcel transaction records and 50 driver records (mobile numbers and emails) were accessed through its integration system; no payment details exposed; PDPC informed. Now 61 organisations.":
+  ("新增Pick! Network（12月31日）：这家由资讯通信媒体发展局拥有的包裹储物柜运营商表示，224条包裹交易记录和50条司机记录（手机号码和电邮）经其整合系统遭访问；没有付款资料外泄；已通知个人资料保护委员会。现共61家机构。",
+   "Ditambah Pick! Network (31 Dis): pengendali loker bungkusan milik IMDA itu berkata 224 rekod transaksi bungkusan dan 50 rekod pemandu (nombor telefon bimbit dan e-mel) diakses melalui sistem integrasinya; tiada butiran pembayaran terdedah; PDPC dimaklumkan. Kini 61 organisasi."),
  "Telecommunications operator (via a third-party support system)":
   ("电信业者（经第三方客服系统）",
    "Pengendali telekomunikasi (melalui sistem sokongan pihak ketiga)"),
@@ -347,9 +356,6 @@ TR = {
  "Unauthorised access to some administrative applications used to manage members&rsquo; healthcare benefits, found and contained on 24 Dec. Income Insurance says policyholders&rsquo; names, NRIC, contacts, bank account numbers, claims, diagnoses and clinic names may be exposed; its own systems were not compromised. PDPC notified.":
   ("用于管理会员医疗福利的部分行政应用程序遭未经授权访问，于12月24日发现并控制。Income Insurance表示，保单持有人的姓名、身份证号码、联络资料、银行账户号码、索赔、诊断及诊所名称可能外泄；其本身系统未受入侵。已通知个人资料保护委员会。",
    "Akses tanpa kebenaran ke beberapa aplikasi pentadbiran yang digunakan untuk mengurus faedah penjagaan kesihatan ahli, dikesan dan dibendung pada 24 Dis. Income Insurance berkata nama, NRIC, butiran hubungan, nombor akaun bank, tuntutan, diagnosis dan nama klinik pemegang polisi mungkin terdedah; sistemnya sendiri tidak terjejas. PDPC dimaklumkan."),
- "Updated MyRepublic (disclosed 28 Dec; found late): its support-system vendor also held old records of 18,450 broadband-only customers (names, emails and phone numbers; NRIC for 4); mobile count not given. Added MHC Medical Network (31 Dec): a healthcare benefits administrator for Income Insurance; claims data including diagnoses and bank account numbers may be exposed. Cordlife: data said to be its was offered for sale online on 27 Dec; the seller&rsquo;s claims are unverified. Now 60 organisations.":
-  ("更新MyRepublic（12月28日披露；较迟发现）：其客服系统供应商也存有18,450名只订购宽频顾客的旧记录（姓名、电邮及电话；其中4人涉及身份证号码）；流动服务受影响人数未公布。新增MHC Medical Network（12月31日）：为Income Insurance服务的医疗福利管理公司；包括诊断及银行账户号码在内的索赔资料可能外泄。Cordlife：据称属于其的资料于12月27日在网上被兜售；卖家的说法未经证实。现共60家机构。",
-   "Kemas kini MyRepublic (didedahkan 28 Dis; ditemui lewat): vendor sistem sokongannya juga menyimpan rekod lama 18,450 pelanggan jalur lebar sahaja (nama, e-mel dan nombor telefon; NRIC bagi 4 orang); jumlah pelanggan mudah alih tidak dinyatakan. Ditambah MHC Medical Network (31 Dis): pentadbir faedah penjagaan kesihatan untuk Income Insurance; data tuntutan termasuk diagnosis dan nombor akaun bank mungkin terdedah. Cordlife: data yang didakwa miliknya ditawarkan untuk dijual dalam talian pada 27 Dis; dakwaan penjual belum disahkan. Kini 60 organisasi."),
  "Cord blood &amp; stem cell bank (SGX-listed)": ("脐带血及干细胞库（新交所上市）", "Bank darah tali pusat &amp; sel stem (tersenarai di SGX)"),
  "A ransom email on 28 Dec claimed client data was taken from its testing registration system. Update (31 Dec): about 2,100 clients have potentially identifiable data (mobile numbers or emails) in that system, with HIV and STI test results and sexual health details; names and NRIC are not collected. Number actually affected not established. Police report lodged; CDA notified; contact collection paused.":
   ("12月28日一封勒索电邮声称已从其检测登记系统窃取客户资料。更新（12月31日）：该系统中约有2,100名客户存有可能识别身份的资料（手机号码或电邮），以及艾滋病毒和性病检测结果与性健康资料；该机构不收集姓名和身份证号码。实际受影响人数尚未确定。已报警；已通知传染病机构；暂停收集联络资料。",

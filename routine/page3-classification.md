@@ -94,6 +94,7 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | Atlas Kitchen | Digital platforms | `dig` | Atlas Kitchen | Start-up (`SU`) |  |
 | Sgcarmart / MyCarForum | Digital platforms | `dig` | Sgcarmart | Start-up (`SU`) |  |
 | CapitaStar (CapitaLand) | Digital platforms | `dig` | CapitaStar | Large enterprise / MNC (`L`) |  |
+| Pick! Network | Digital platforms | `dig` | Pick! Network | Public sector (`P`) (IMDA subsidiary; parcel locker network platform shared by delivery companies) |  |
 | The Assembly Place | Travel & hospitality | `trv` | Assembly Place | SME (`S`) (estimated) |  |
 | Chan Brothers | Travel & hospitality | `trv` | Chan Brothers | Large enterprise / MNC (`L`) (estimated) |  |
 | CTC Travel | Travel & hospitality | `trv` | CTC Travel | Large enterprise / MNC (`L`) (estimated) |  |
