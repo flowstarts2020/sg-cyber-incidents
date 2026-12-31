@@ -19,6 +19,8 @@ Verified official findings and reputable analysis that the LinkedIn post can dra
 
 ## Patterns visible in the tracker's own data (gen.py)
 
+- **31 Dec 2026, Action for AIDS, reported by The Straits Times and CNA.** Because its HIV testing is anonymous, AfA does not routinely collect names or NRIC numbers; only about 2,100 clients have identifiable data (mobile numbers or emails) in the system named in the ransom claim, and AfA has paused collecting contact details as a precaution. Reader takeaway: data that is never collected cannot leak, so organisations that keep only what they need limit the harm of a breach. https://sg.news.yahoo.com/action-aids-singapore-data-breach-055921120.html
+
 - Supplier and third-party breaches (third-party count and names in gen.py).
 - Identity numbers (NRIC, passport, FIN) in many December disclosures: these can't be reset like a password, so expect scam attempts that use them.
 - Healthcare, finance and other critical sectors among the most hit (sector counts on page 3).
