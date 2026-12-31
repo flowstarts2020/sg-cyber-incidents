@@ -6,10 +6,11 @@ A live, auto-updating infographic of cyber incidents and data breaches publicly 
 
 **Live page:** https://flowstarts2020.github.io/sg-cyber-incidents/ (English, 中文 and Bahasa Melayu: use the buttons at the top, or add `?lang=zh` or `?lang=ms` to the link)
 
-## Latest update: as at 5.40pm SGT, 31 Dec 2026
+## Latest update: as at 6.03pm SGT, 31 Dec 2026
 
-**As at 5.40pm Singapore time on 31 Dec 2026: 58 organisations, 6.0M+ records, 40 incidents in December so far.** See the [live page](https://flowstarts2020.github.io/sg-cyber-incidents/) and the [edition PDF](editions/Singapore%20Cyber%20Incidents%2030%20Dec%202026.pdf).
+**As at 6.03pm Singapore time on 31 Dec 2026: 58 organisations, 6.0M+ records, 40 incidents in December so far.** See the [live page](https://flowstarts2020.github.io/sg-cyber-incidents/) and the [edition PDF](editions/Singapore%20Cyber%20Incidents%2030%20Dec%202026.pdf).
 
+- 31 Dec, 6.03pm check: no new disclosures since the 5.40pm edition. Checked news searches (Straits Times via Yahoo News Singapore, CNA, Business Times, AsiaOne, Lianhe Zaobao, The Star), SGX announcement searches, Wiki.sg's 2026 breach list, databreaches.news and fmcybersecurity.com. Paul Lee's timeline could not be read this run (no current version found in search). St Francis Methodist School's PDPC undertaking (published Feb 2026) is out of scope.
 - **Updated (5.40pm, 31 Dec): Action for AIDS.** The HIV and STI testing charity said about 2,100 clients have potentially identifiable information (mobile phone numbers or email addresses) in the registration system named in the anonymous ransom email of 28 Dec. The system also holds HIV and STI test results, demographic details and information on sexual health and behaviour; AfA does not routinely collect names or NRIC numbers. AfA says the number of individuals actually affected, if any, has not been established. It has lodged a police report, notified the Communicable Diseases Agency, paused collection of client contact details as a precaution and is contacting clients who may be affected; testing continues. Count shown: number affected not established (about 2,100 is the number of clients with identifiable data in the system, not a confirmed affected count, so it is not added to the records total). Status: still under investigation. Sector: healthcare and care; non-profit. Sources: The Straits Times report of 31 Dec, as republished by Yahoo News Singapore; CNA report of 31 Dec. Disclosure date of the incident: 29 Dec.
 - Third-party providers: still 12. Identity numbers: still 16 of 40 December incidents. Healthcare and care: still 12. CII sectors: still 10.
 - Sector map: no change to sector or organisation-type counts; Action for AIDS is highlighted as updated.
