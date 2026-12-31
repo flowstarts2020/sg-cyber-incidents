@@ -58,6 +58,7 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | NTUC Health | Healthcare & care | `hc` | NTUC Health | Non-profit (`NP`) (social enterprise co-operative) |  |
 | Thomson Medical | Healthcare & care | `hc` | Thomson Medical | Large enterprise / MNC (`L`) |  |
 | Cordlife Group | Healthcare & care | `hc` | Cordlife | SME (`S`) (estimated) |  |
+| MHC Medical Network | Healthcare & care | `hc` | MHC Medical | Large enterprise / MNC (`L`) (estimated) |  |
 | Mount Alvernia Hospital | Healthcare & care | `hc` | Mount Alvernia | Non-profit (`NP`) |  |
 | Action for AIDS | Healthcare & care | `hc` | Action for AIDS | Non-profit (`NP`) |  |
 | UOB-Kay Hian | Financial services | `fsi` | UOB-Kay Hian | Large enterprise / MNC (`L`) | Yes |

@@ -136,13 +136,13 @@ TR = {
   ("医疗、金融与金融科技、一家发卡机构、零售商、律师及审计事务所、一家招聘公司、电信、航空、消费应用、一个政府应用及警方都通报了数据外泄。樟宜机场集团的170万条乘客记录和NHG Health的110万名病人及居民，占所有已量化数字近一半。",
    "Penjagaan kesihatan, kewangan dan fintech, sebuah pengeluar kad, peruncit, firma guaman dan audit, sebuah agensi pengambilan pekerja, telko, penerbangan, aplikasi pengguna, sebuah aplikasi kerajaan dan pihak polis semuanya melaporkan pencerobohan. 1.7 juta rekod penumpang Changi Airport Group dan 1.1 juta pesakit serta penduduk NHG Health membentuk hampir separuh daripada semua angka yang dikira."),
  "organisations disclosed incidents": ("家机构披露事件", "organisasi mendedahkan insiden"),
- "healthcare &amp; care organisations hit: six in Oct&ndash;Nov, then NHG Health (24 Dec), Mount Alvernia (26 Dec), Parkway Pantai and Action for AIDS (29 Dec), NTUC Health and Thomson Medical (30 Dec), and Cordlife (31 Dec)":
-  ("家医疗与护理机构受影响：10至11月有六家，之后是NHG Health（12月24日）、Mount Alvernia（12月26日）、Parkway Pantai和Action for AIDS（12月29日）、NTUC Health和Thomson Medical（12月30日），以及Cordlife（12月31日）",
-   "organisasi penjagaan kesihatan terjejas: enam pada Okt&ndash;Nov, kemudian NHG Health (24 Dis), Mount Alvernia (26 Dis), Parkway Pantai dan Action for AIDS (29 Dis), NTUC Health dan Thomson Medical (30 Dis), serta Cordlife (31 Dis)"),
+ "healthcare &amp; care organisations hit: six in Oct&ndash;Nov, then NHG Health (24 Dec), Mount Alvernia (26 Dec), Parkway Pantai and Action for AIDS (29 Dec), NTUC Health and Thomson Medical (30 Dec), and Cordlife and MHC Medical Network (31 Dec)":
+  ("家医疗与护理机构受影响：10至11月有六家，之后是NHG Health（12月24日）、Mount Alvernia（12月26日）、Parkway Pantai和Action for AIDS（12月29日）、NTUC Health和Thomson Medical（12月30日），以及Cordlife和MHC Medical Network（12月31日）",
+   "organisasi penjagaan kesihatan terjejas: enam pada Okt&ndash;Nov, kemudian NHG Health (24 Dis), Mount Alvernia (26 Dis), Parkway Pantai dan Action for AIDS (29 Dis), NTUC Health dan Thomson Medical (30 Dis), serta Cordlife dan MHC Medical Network (31 Dis)"),
  "HIV &amp; STI testing charity (Anonymous Testing Service)": ("艾滋病毒与性病检测慈善团体（匿名检测服务）", "Badan amal ujian HIV &amp; STI (Perkhidmatan Ujian Tanpa Nama)"),
- "traced to third-party providers (SIA, SATS, Koufu, Secura, Swee Lee, Chan Brothers, NTUC LearningHub, Endowus via Nightfall, the Singapore Police Force via its system vendor, and Robinsons, Beyond The Vines and IKEA via Yotpo)":
-  ("宗事件源自第三方服务商（SIA、SATS、Koufu、Secura、Swee Lee、Chan Brothers、NTUC LearningHub、经Nightfall的Endowus、经系统供应商的Singapore Police Force，以及经Yotpo的Robinsons、Beyond The Vines和IKEA）",
-   "dikesan kepada penyedia pihak ketiga (SIA, SATS, Koufu, Secura, Swee Lee, Chan Brothers, NTUC LearningHub, Endowus melalui Nightfall, Singapore Police Force melalui vendor sistemnya, dan Robinsons, Beyond The Vines serta IKEA melalui Yotpo)"),
+ "traced to third-party providers (SIA, SATS, Koufu, Secura, Swee Lee, Chan Brothers, MyRepublic, NTUC LearningHub, Endowus via Nightfall, the Singapore Police Force via its system vendor, and Robinsons, Beyond The Vines and IKEA via Yotpo)":
+  ("宗事件源自第三方服务商（SIA、SATS、Koufu、Secura、Swee Lee、Chan Brothers、MyRepublic、NTUC LearningHub、经Nightfall的Endowus、经系统供应商的Singapore Police Force，以及经Yotpo的Robinsons、Beyond The Vines和IKEA）",
+   "dikesan kepada penyedia pihak ketiga (SIA, SATS, Koufu, Secura, Swee Lee, Chan Brothers, MyRepublic, NTUC LearningHub, Endowus melalui Nightfall, Singapore Police Force melalui vendor sistemnya, dan Robinsons, Beyond The Vines serta IKEA melalui Yotpo)"),
  "DECEMBER": ("十二月", "DISEMBER"),
  "NEW": ("新", "BARU"),
  "Confirmed / exfiltrated data": ("已确认／数据外泄", "Disahkan / data dicuri keluar"),
@@ -159,7 +159,7 @@ TR = {
  # card units
  "investors &amp; bondholders": ("名投资者与债券持有人", "pelabur &amp; pemegang bon"),
  "clients": ("名客户", "pelanggan"), "shareholders": ("名股东", "pemegang saham"), "diners": ("名食客", "pengunjung restoran"),
- "passengers": ("名乘客", "penumpang"), "parking records": ("条停车记录", "rekod letak kereta"), "customers": ("名顾客", "pelanggan"),
+ "broadband customers": ("名宽频顾客", "pelanggan jalur lebar"), "passengers": ("名乘客", "penumpang"), "parking records": ("条停车记录", "rekod letak kereta"), "customers": ("名顾客", "pelanggan"),
  "people": ("人", "orang"), "patients": ("名病人", "pesakit"),
  # card subtitles
  "Private equity investment": ("私募股权投资", "Pelaburan ekuiti persendirian"),
@@ -229,8 +229,6 @@ TR = {
   ("Yotpo于12月13日确认，第三方下载了商家数据：姓名、电邮、手机号码及订单资料。未存有付款资料。", "Yotpo mengesahkan pada 13 Dis bahawa pihak ketiga memuat turun data peniaga: nama, e-mel, nombor telefon bimbit dan butiran pesanan. Tiada data pembayaran disimpan."),
  "Cloud storage accessed, flagged by internal alert on 4 Dec. Names, partial NRIC, contact details and transaction records; download not ruled out.":
   ("云端存储遭访问，12月4日由内部警报发现。涉及姓名、部分身份证号码、联络资料及交易记录；不排除已被下载。", "Storan awan diakses, dikesan melalui amaran dalaman pada 4 Dis. Nama, NRIC separa, butiran hubungan dan rekod transaksi; muat turun tidak diketepikan."),
- "Customer support system accessed on 14 Dec: names, NRIC/FIN, phone and email of past and present customers. Under 20 uploaded documents leaked. No payment data or passwords.":
-  ("客服系统于12月14日遭访问：现有及前顾客的姓名、身份证／准证号码、电话及电邮。少于20份上传文件外泄。不涉及付款资料或密码。", "Sistem sokongan pelanggan diakses pada 14 Dis: nama, NRIC/FIN, telefon dan e-mel pelanggan lama dan semasa. Kurang 20 dokumen yang dimuat naik bocor. Tiada data pembayaran atau kata laluan."),
  "Unauthorised access on certain servers detected 16 Dec; servers isolated. Still establishing whether personal data stored on them was accessed.":
   ("12月16日发现部分服务器遭未经授权访问；服务器已隔离。仍在确定其中的个人资料是否遭访问。", "Akses tanpa kebenaran pada beberapa pelayan dikesan 16 Dis; pelayan diasingkan. Masih menentukan sama ada data peribadi di dalamnya diakses."),
  "Alerted by Yotpo on 11 Dec: customer emails and, where held, names, phone numbers and order details compromised. Own website, stores and systems not affected.":
@@ -283,9 +281,9 @@ TR = {
   ("机构公布的数字，按线性比例显示。记录不等于个人；同一人可能出现在多宗事件中。", "Jumlah yang dilaporkan organisasi pada skala linear. Rekod bukan individu unik; seseorang mungkin muncul dalam beberapa pencerobohan."),
  "DECEMBER PATTERN": ("十二月规律", "CORAK DISEMBER"),
  "December disclosures involved NRIC, passport or other identity numbers.": ("十二月的披露涉及身份证、护照或其他身份号码。", "Pendedahan Disember melibatkan nombor NRIC, pasport atau nombor pengenalan lain."),
- "Changi, Azalea, UOB-Kay Hian, Zero1, Secura Group (shareholder ID numbers), James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (partial NRIC), Rolex Singapore (partial ID numbers), NHG Health, Mount Alvernia Hospital (encrypted NRIC), Singapore Pools, Advancer Global (personal identification details), NTUC Health and the Singapore Police Force. Identity data can't be reset like a password, so expect it to resurface in scams.":
-  ("樟宜、Azalea、UOB-Kay Hian、Zero1、Secura Group（股东身份号码）、James Cook University、Chan Brothers、MyRepublic、Drinkies.sg（部分身份证号码）、Rolex Singapore（部分身份号码）、NHG Health、Mount Alvernia Hospital（加密身份证号码）、Singapore Pools、Advancer Global（个人身份资料）、NTUC Health及Singapore Police Force。身份资料无法像密码一样重设，预料会在诈骗中再次出现。",
-   "Changi, Azalea, UOB-Kay Hian, Zero1, Secura Group (nombor ID pemegang saham), James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (NRIC separa), Rolex Singapore (nombor ID separa), NHG Health, Mount Alvernia Hospital (NRIC disulitkan), Singapore Pools, Advancer Global (butiran pengenalan diri), NTUC Health dan Singapore Police Force. Data pengenalan tidak boleh ditukar seperti kata laluan, jadi ia dijangka muncul semula dalam penipuan."),
+ "Changi, Azalea, UOB-Kay Hian, Zero1, Secura Group (shareholder ID numbers), James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (partial NRIC), Rolex Singapore (partial ID numbers), NHG Health, Mount Alvernia Hospital (encrypted NRIC), Singapore Pools, Advancer Global (personal identification details), NTUC Health, the Singapore Police Force and MHC Medical Network. Identity data can't be reset like a password, so expect it to resurface in scams.":
+  ("樟宜、Azalea、UOB-Kay Hian、Zero1、Secura Group（股东身份号码）、James Cook University、Chan Brothers、MyRepublic、Drinkies.sg（部分身份证号码）、Rolex Singapore（部分身份号码）、NHG Health、Mount Alvernia Hospital（加密身份证号码）、Singapore Pools、Advancer Global（个人身份资料）、NTUC Health、Singapore Police Force及MHC Medical Network。身份资料无法像密码一样重设，预料会在诈骗中再次出现。",
+   "Changi, Azalea, UOB-Kay Hian, Zero1, Secura Group (nombor ID pemegang saham), James Cook University, Chan Brothers, MyRepublic, Drinkies.sg (NRIC separa), Rolex Singapore (nombor ID separa), NHG Health, Mount Alvernia Hospital (NRIC disulitkan), Singapore Pools, Advancer Global (butiran pengenalan diri), NTUC Health, Singapore Police Force dan MHC Medical Network. Data pengenalan tidak boleh ditukar seperti kata laluan, jadi ia dijangka muncul semula dalam penipuan."),
  "OCTOBER &ndash; NOVEMBER": ("十月 &ndash; 十一月", "OKTOBER &ndash; NOVEMBER"),
  "Healthcare (Alliance Healthcare)": ("医疗（Alliance Healthcare）", "Penjagaan kesihatan (Alliance Healthcare)"),
  "Membership database: names, personal ID, contact and policy details potentially exposed.": ("会员数据库：姓名、个人身份号码、联络及保单资料可能外泄。", "Pangkalan data keahlian: nama, ID peribadi, butiran hubungan dan polisi mungkin terdedah."),
@@ -334,13 +332,25 @@ TR = {
   ("经PDPC裁决披露。2023年7月，攻击者利用一家海外成员事务所被盗用的登录账户入侵并窃取文件；监控警报连续三天被忽视。最多143,756人的身份证/护照、联系方式、银行、薪资及保险资料受影响。罚款24万7000新元。",
    "Didedahkan melalui keputusan PDPC. Pada Jul 2023 penyerang menggunakan log masuk yang dikompromi daripada firma ahli di luar negara dan mengambil fail; amaran pemantauan diabaikan selama tiga hari. Data NRIC/pasport, hubungan, bank, gaji dan insurans sehingga 143,756 orang. Didenda S$247,000."),
  "UPDATE": ("更新", "KEMAS KINI"),
+ "Telecommunications operator (via a third-party support system)":
+  ("电信业者（经第三方客服系统）",
+   "Pengendali telekomunikasi (melalui sistem sokongan pihak ketiga)"),
+ "Vendor-run customer support system accessed on 14 Dec: names, NRIC/FIN, phone and email of past and present mobile customers; under 20 uploaded documents leaked. Update (28 Dec): the vendor also held old records of 18,450 broadband-only customers (names, emails, phones; NRIC for 4). Mobile count not given. No payment data or passwords.":
+  ("由供应商运营的客服系统于12月14日遭访问：现有及前流动服务顾客的姓名、身份证／准证号码、电话及电邮；少于20份上传文件外泄。更新（12月28日）：该供应商也存有18,450名只订购宽频顾客的旧记录（姓名、电邮、电话；其中4人涉及身份证号码）。流动服务受影响人数未公布。不涉及付款资料或密码。",
+   "Sistem sokongan pelanggan yang dikendalikan vendor diakses pada 14 Dis: nama, NRIC/FIN, telefon dan e-mel pelanggan mudah alih lama dan semasa; kurang 20 dokumen yang dimuat naik bocor. Kemas kini (28 Dis): vendor itu juga menyimpan rekod lama 18,450 pelanggan jalur lebar sahaja (nama, e-mel, telefon; NRIC bagi 4 orang). Jumlah pelanggan mudah alih tidak dinyatakan. Tiada data pembayaran atau kata laluan."),
+ "Unauthorised access to one of its business applications, which was shut down and isolated. Laboratory, finance and sample storage systems do not appear affected; whether data was compromised is under investigation. The Straits Times (31 Dec): data said to be Cordlife&rsquo;s was offered for sale online on 27 Dec by the seller linked to the Action for AIDS listing; the seller&rsquo;s claims are unverified.":
+  ("其中一个业务应用程序遭未经授权访问，该应用程序已关闭并隔离。实验室、财务及样本储存系统似乎未受影响；资料是否外泄仍在调查中。《海峡时报》（12月31日）：据称属于Cordlife的资料于12月27日被与Action for AIDS资料兜售有关的卖家在网上出售；卖家的说法未经证实。",
+   "Akses tanpa kebenaran ke salah satu aplikasi perniagaannya, yang telah ditutup dan diasingkan. Sistem makmal, kewangan dan penyimpanan sampel nampaknya tidak terjejas; sama ada data terjejas masih disiasat. The Straits Times (31 Dis): data yang didakwa milik Cordlife ditawarkan untuk dijual dalam talian pada 27 Dis oleh penjual yang dikaitkan dengan penyenaraian Action for AIDS; dakwaan penjual belum disahkan."),
+ "Healthcare benefits administrator (for Income Insurance)":
+  ("医疗福利管理公司（为Income Insurance服务）",
+   "Pentadbir faedah penjagaan kesihatan (untuk Income Insurance)"),
+ "Unauthorised access to some administrative applications used to manage members&rsquo; healthcare benefits, found and contained on 24 Dec. Income Insurance says policyholders&rsquo; names, NRIC, contacts, bank account numbers, claims, diagnoses and clinic names may be exposed; its own systems were not compromised. PDPC notified.":
+  ("用于管理会员医疗福利的部分行政应用程序遭未经授权访问，于12月24日发现并控制。Income Insurance表示，保单持有人的姓名、身份证号码、联络资料、银行账户号码、索赔、诊断及诊所名称可能外泄；其本身系统未受入侵。已通知个人资料保护委员会。",
+   "Akses tanpa kebenaran ke beberapa aplikasi pentadbiran yang digunakan untuk mengurus faedah penjagaan kesihatan ahli, dikesan dan dibendung pada 24 Dis. Income Insurance berkata nama, NRIC, butiran hubungan, nombor akaun bank, tuntutan, diagnosis dan nama klinik pemegang polisi mungkin terdedah; sistemnya sendiri tidak terjejas. PDPC dimaklumkan."),
+ "Updated MyRepublic (disclosed 28 Dec; found late): its support-system vendor also held old records of 18,450 broadband-only customers (names, emails and phone numbers; NRIC for 4); mobile count not given. Added MHC Medical Network (31 Dec): a healthcare benefits administrator for Income Insurance; claims data including diagnoses and bank account numbers may be exposed. Cordlife: data said to be its was offered for sale online on 27 Dec; the seller&rsquo;s claims are unverified. Now 60 organisations.":
+  ("更新MyRepublic（12月28日披露；较迟发现）：其客服系统供应商也存有18,450名只订购宽频顾客的旧记录（姓名、电邮及电话；其中4人涉及身份证号码）；流动服务受影响人数未公布。新增MHC Medical Network（12月31日）：为Income Insurance服务的医疗福利管理公司；包括诊断及银行账户号码在内的索赔资料可能外泄。Cordlife：据称属于其的资料于12月27日在网上被兜售；卖家的说法未经证实。现共60家机构。",
+   "Kemas kini MyRepublic (didedahkan 28 Dis; ditemui lewat): vendor sistem sokongannya juga menyimpan rekod lama 18,450 pelanggan jalur lebar sahaja (nama, e-mel dan nombor telefon; NRIC bagi 4 orang); jumlah pelanggan mudah alih tidak dinyatakan. Ditambah MHC Medical Network (31 Dis): pentadbir faedah penjagaan kesihatan untuk Income Insurance; data tuntutan termasuk diagnosis dan nombor akaun bank mungkin terdedah. Cordlife: data yang didakwa miliknya ditawarkan untuk dijual dalam talian pada 27 Dis; dakwaan penjual belum disahkan. Kini 60 organisasi."),
  "Cord blood &amp; stem cell bank (SGX-listed)": ("脐带血及干细胞库（新交所上市）", "Bank darah tali pusat &amp; sel stem (tersenarai di SGX)"),
- "Unauthorised access to one of its business applications, which was shut down and isolated; cybersecurity specialists engaged. Laboratory, finance and biological sample storage systems do not appear affected. Still establishing whether, and to what extent, data was compromised. Regulators notified.":
-  ("其中一个业务应用程序遭未经授权访问，该应用程序已关闭并隔离；已聘请网络安全专家。实验室、财务及生物样本储存系统似乎未受影响。仍在确定资料是否外泄及外泄程度。已通知监管机构。",
-   "Akses tanpa kebenaran ke salah satu aplikasi perniagaannya, yang telah ditutup dan diasingkan; pakar keselamatan siber dilantik. Sistem makmal, kewangan dan penyimpanan sampel biologi nampaknya tidak terjejas. Masih menentukan sama ada, dan setakat mana, data terjejas. Pengawal selia dimaklumkan."),
- "Added Cordlife Group (disclosed 31 Dec in an SGX filing): unauthorised access to one of its business applications, which was shut down and isolated. Laboratory, finance and biological sample storage systems do not appear affected; whether data was compromised is still under investigation. Regulators notified. Now 59 organisations.":
-  ("新增Cordlife Group（12月31日在新交所文件中披露）：其中一个业务应用程序遭未经授权访问，该应用程序已关闭并隔离。实验室、财务及生物样本储存系统似乎未受影响；资料是否外泄仍在调查中。已通知监管机构。现共59家机构。",
-   "Ditambah Cordlife Group (didedahkan 31 Dis dalam pemfailan SGX): akses tanpa kebenaran ke salah satu aplikasi perniagaannya, yang telah ditutup dan diasingkan. Sistem makmal, kewangan dan penyimpanan sampel biologi nampaknya tidak terjejas; sama ada data terjejas masih disiasat. Pengawal selia dimaklumkan. Kini 59 organisasi."),
  "A ransom email on 28 Dec claimed client data was taken from its testing registration system. Update (31 Dec): about 2,100 clients have potentially identifiable data (mobile numbers or emails) in that system, with HIV and STI test results and sexual health details; names and NRIC are not collected. Number actually affected not established. Police report lodged; CDA notified; contact collection paused.":
   ("12月28日一封勒索电邮声称已从其检测登记系统窃取客户资料。更新（12月31日）：该系统中约有2,100名客户存有可能识别身份的资料（手机号码或电邮），以及艾滋病毒和性病检测结果与性健康资料；该机构不收集姓名和身份证号码。实际受影响人数尚未确定。已报警；已通知传染病机构；暂停收集联络资料。",
    "E-mel tebusan pada 28 Dis mendakwa data pelanggan diambil daripada sistem pendaftaran ujiannya. Kemas kini (31 Dis): kira-kira 2,100 pelanggan mempunyai data yang mungkin boleh mengenal pasti (nombor telefon bimbit atau e-mel) dalam sistem itu, bersama keputusan ujian HIV dan STI serta butiran kesihatan seksual; nama dan NRIC tidak dikumpul. Jumlah sebenar yang terjejas belum ditentukan. Laporan polis dibuat; CDA dimaklumkan; pengumpulan maklumat hubungan digantung."),
@@ -399,9 +409,9 @@ TR = {
  "Start-up": ("初创企业", "Syarikat permulaan"),
  "Public sector": ("公共部门", "Sektor awam"),
  "Non-profit": ("非营利组织", "Bukan untung"),
- "SME: annual revenue up to S$100M or up to 200 staff (Enterprise Singapore). Size is estimated where not published: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment, NTUC LearningHub, CTC Travel, Advancer Global, KLP LLP and Cordlife.":
-  ("中小企业：年营业额不超过1亿新元或员工不超过200人（新加坡企业发展局）。未公布规模者为估计：Alliance Medinet、Minmed、iChange、Zero1、The Assembly Place、Secura Group、MyRepublic、Chan Brothers、JCU Singapore、DCS Card Centre、GMP Recruitment、NTUC LearningHub、CTC Travel、Advancer Global、KLP LLP及Cordlife。",
-   "PKS: hasil tahunan sehingga S$100 juta atau sehingga 200 kakitangan (Enterprise Singapore). Saiz dianggarkan jika tidak diterbitkan: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment, NTUC LearningHub, CTC Travel, Advancer Global, KLP LLP dan Cordlife."),
+ "SME: annual revenue up to S$100M or up to 200 staff (Enterprise Singapore). Size is estimated where not published: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment, NTUC LearningHub, CTC Travel, Advancer Global, KLP LLP, Cordlife and MHC Medical.":
+  ("中小企业：年营业额不超过1亿新元或员工不超过200人（新加坡企业发展局）。未公布规模者为估计：Alliance Medinet、Minmed、iChange、Zero1、The Assembly Place、Secura Group、MyRepublic、Chan Brothers、JCU Singapore、DCS Card Centre、GMP Recruitment、NTUC LearningHub、CTC Travel、Advancer Global、KLP LLP、Cordlife及MHC Medical。",
+   "PKS: hasil tahunan sehingga S$100 juta atau sehingga 200 kakitangan (Enterprise Singapore). Saiz dianggarkan jika tidak diterbitkan: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment, NTUC LearningHub, CTC Travel, Advancer Global, KLP LLP, Cordlife dan MHC Medical."),
  "CRITICAL INFORMATION INFRASTRUCTURE": ("关键信息基础设施", "INFRASTRUKTUR MAKLUMAT KRITIKAL"),
  "organisations operate in CII sectors: aviation, healthcare, telecoms, media, banking &amp; finance, and government.":
   ("家机构属关键信息基础设施（CII）行业：航空、医疗、电信、媒体、银行与金融及政府。",
