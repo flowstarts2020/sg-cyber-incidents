@@ -6,10 +6,11 @@ A live, auto-updating infographic of cyber incidents and data breaches publicly 
 
 **Live page:** https://flowstarts2020.github.io/sg-cyber-incidents/ (English, 中文 and Bahasa Melayu: use the buttons at the top, or add `?lang=zh` or `?lang=ms` to the link)
 
-## Latest update: as at 9.12am SGT, 1 Jan 2027
+## Latest update: as at 11.31am SGT, 1 Jan 2027
 
-**As at 9.12am Singapore time on 1 Jan 2027: 62 organisations, 6.0M+ records, 44 incidents in December.** See the [live page](https://flowstarts2020.github.io/sg-cyber-incidents/) and the [edition PDF](editions/Singapore%20Cyber%20Incidents%2031%20Dec%202026.pdf).
+**As at 11.31am Singapore time on 1 Jan 2027: 62 organisations, 6.0M+ records, 44 incidents in December.** See the [live page](https://flowstarts2020.github.io/sg-cyber-incidents/) and the [edition PDF](editions/Singapore%20Cyber%20Incidents%2031%20Dec%202026.pdf).
 
+- 1 Jan 2027, 11.31am check: no new disclosures since Toku. Checked news (Straits Times, CNA, AsiaOne, Business Times, Lianhe Zaobao via search), SGX filings via TipRanks, the fmcybersecurity.com and Centre for Cybersecurity lists, and sector searches. Paul Lee's timeline could not be reached. LinkedIn post written for this edition.
 - **Added (9.12am, 1 Jan): Toku.** The Singapore-headquartered customer experience platform, listed on SGX Catalist, said in an SGX filing of 31 Dec that there had been unauthorised access to some group systems, beginning on 30 Dec: servers running an older version of its contact centre platform and a cloud account. Personal data and system credentials were copied. Toku has notified two customers known so far to be affected; the full extent is not yet established. Several affected servers are offline and exposed credentials are being replaced; it is investigating with its cloud provider and cannot yet assess the operational or financial impact. Count: not disclosed. Status: confirmed / exfiltrated data. Sector: digital platforms; SME. Source: Toku's SGX filing as reported by TipRanks (31 Dec); lead from the fmcybersecurity.com Singapore attack list. Disclosed 31 Dec.
 - Third-party providers: still 13. Identity numbers: still 17, now of 44 December incidents. Healthcare and care: still 14. CII sectors: still 10.
 - LinkedIn post: written for this edition (short format), covering Toku and Pick! Network.
