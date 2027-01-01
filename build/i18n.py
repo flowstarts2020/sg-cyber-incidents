@@ -338,9 +338,6 @@ TR = {
  "Unauthorised access to its integration system, detected by its systems operation vendor on 28 Dec: 224 parcel transaction records and 50 driver records, with mobile numbers and emails. No payment details or other personal data exposed. Portal disabled; PDPC informed; investigating with IMDA.":
   ("其整合系统遭未经授权访问，于12月28日由系统运营供应商发现：224条包裹交易记录和50条司机记录，涉及手机号码和电邮。没有付款资料或其他个人资料外泄。相关门户已停用；已通知个人资料保护委员会；正与资讯通信媒体发展局调查。",
    "Akses tanpa kebenaran ke sistem integrasinya, dikesan oleh vendor operasi sistemnya pada 28 Dis: 224 rekod transaksi bungkusan dan 50 rekod pemandu, dengan nombor telefon bimbit dan e-mel. Tiada butiran pembayaran atau data peribadi lain terdedah. Portal dinyahdayakan; PDPC dimaklumkan; menyiasat bersama IMDA."),
- "Added Pick! Network (31 Dec): the IMDA-owned parcel locker operator said 224 parcel transaction records and 50 driver records (mobile numbers and emails) were accessed through its integration system; no payment details exposed; PDPC informed. Now 61 organisations.":
-  ("新增Pick! Network（12月31日）：这家由资讯通信媒体发展局拥有的包裹储物柜运营商表示，224条包裹交易记录和50条司机记录（手机号码和电邮）经其整合系统遭访问；没有付款资料外泄；已通知个人资料保护委员会。现共61家机构。",
-   "Ditambah Pick! Network (31 Dis): pengendali loker bungkusan milik IMDA itu berkata 224 rekod transaksi bungkusan dan 50 rekod pemandu (nombor telefon bimbit dan e-mel) diakses melalui sistem integrasinya; tiada butiran pembayaran terdedah; PDPC dimaklumkan. Kini 61 organisasi."),
  "Telecommunications operator (via a third-party support system)":
   ("电信业者（经第三方客服系统）",
    "Pengendali telekomunikasi (melalui sistem sokongan pihak ketiga)"),
@@ -425,6 +422,14 @@ TR = {
  "reported any operational technology (OT) impact. Every one of these incidents hit IT systems such as booking platforms, CRM and customer databases.":
   ("家报告运营技术（OT）受影响。所有事件都影响IT系统，例如预订平台、CRM及顾客数据库。", "melaporkan sebarang kesan teknologi operasi (OT). Setiap insiden ini melibatkan sistem IT seperti platform tempahan, CRM dan pangkalan data pelanggan."),
  "Sector only. Which organisations are formally designated as CII owners is not public.": ("仅指行业。哪些机构被正式列为CII拥有者并未公开。", "Sektor sahaja. Organisasi yang ditetapkan secara rasmi sebagai pemilik CII tidak didedahkan kepada umum."),
+ "Customer experience platform (SGX Catalist-listed)":
+  ("客户体验平台（新交所凯利板上市）", "Platform pengalaman pelanggan (tersenarai di SGX Catalist)"),
+ 'Unauthorised access to some group systems, which began on 30 Dec: servers running an older version of its contact centre platform and a cloud account. Personal data and system credentials were copied. Two customers known so far to be affected have been notified. Several servers taken offline and exposed credentials being replaced; investigation with its cloud provider at an early stage.':
+  ("部分集团系统遭未经授权访问，始于12月30日：涉及运行旧版联络中心平台的服务器及一个云端账户。个人资料和系统凭证被复制。已通知目前所知受影响的两名客户。数台服务器已下线，外泄的凭证正在更换；与云服务供应商的调查处于初期阶段。",
+   "Akses tanpa kebenaran ke beberapa sistem kumpulan, bermula pada 30 Dis: pelayan yang menjalankan versi lama platform pusat hubungannya dan satu akaun awan. Data peribadi dan bukti kelayakan sistem telah disalin. Dua pelanggan yang setakat ini diketahui terjejas telah dimaklumkan. Beberapa pelayan diputuskan dan bukti kelayakan yang terdedah sedang diganti; siasatan bersama penyedia awannya di peringkat awal."),
+ 'Added Toku (31 Dec): the Catalist-listed customer experience platform said in an SGX filing that personal data and system credentials were copied after unauthorised access to servers running an older version of its contact centre platform and a cloud account; two customers known so far to be affected have been notified. Now 62 organisations.':
+  ("新增Toku（12月31日）：这家在凯利板上市的客户体验平台在新交所文件中表示，运行旧版联络中心平台的服务器及一个云端账户遭未经授权访问后，个人资料和系统凭证被复制；已通知目前所知受影响的两名客户。现共62家机构。",
+   "Ditambah Toku (31 Dis): platform pengalaman pelanggan tersenarai di Catalist itu berkata dalam pemfailan SGX bahawa data peribadi dan bukti kelayakan sistem telah disalin selepas akses tanpa kebenaran ke pelayan yang menjalankan versi lama platform pusat hubungannya dan satu akaun awan; dua pelanggan yang setakat ini diketahui terjejas telah dimaklumkan. Kini 62 organisasi."),
 }
 
 UI = {  # live-page banner (live.py)

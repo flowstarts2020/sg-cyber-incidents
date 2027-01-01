@@ -95,6 +95,7 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | Sgcarmart / MyCarForum | Digital platforms | `dig` | Sgcarmart | Start-up (`SU`) |  |
 | CapitaStar (CapitaLand) | Digital platforms | `dig` | CapitaStar | Large enterprise / MNC (`L`) |  |
 | Pick! Network | Digital platforms | `dig` | Pick! Network | Public sector (`P`) (IMDA subsidiary; parcel locker network platform shared by delivery companies) |  |
+| Toku | Digital platforms | `dig` | Toku | SME (`S`) (SGX Catalist-listed; revenue about US$32M in FY2024, from its IPO materials) |  |
 | The Assembly Place | Travel & hospitality | `trv` | Assembly Place | SME (`S`) (estimated) |  |
 | Chan Brothers | Travel & hospitality | `trv` | Chan Brothers | Large enterprise / MNC (`L`) (estimated) |  |
 | CTC Travel | Travel & hospitality | `trv` | CTC Travel | Large enterprise / MNC (`L`) (estimated) |  |
