@@ -43,7 +43,7 @@ Flag an organisation (`1`) only when it is a major operator in one of Singapore'
 
 Keep labels to about 16 characters; column widths are set per zone in `ZONES`, so widen a column if a label is cut off. Drop "Singapore" where the context makes it obvious (SIA, IKEA, Rolex) and use common short names (AIC, JCU Singapore).
 
-## Current classification (63 organisations)
+## Current classification (64 organisations)
 
 | Organisation | Sector | Key | Label | Type | CII sector |
 |---|---|---|---|---|---|
@@ -58,6 +58,7 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | NTUC Health | Healthcare & care | `hc` | NTUC Health | Non-profit (`NP`) (social enterprise co-operative) |  |
 | Thomson Medical | Healthcare & care | `hc` | Thomson Medical | Large enterprise / MNC (`L`) |  |
 | Cordlife Group | Healthcare & care | `hc` | Cordlife | SME (`S`) (estimated) |  |
+| Singapore Counselling Centre | Healthcare & care | `hc` | SG Counselling | SME (`S`) (estimated; private counselling centre) |  |
 | MHC Medical Network | Healthcare & care | `hc` | MHC Medical | Large enterprise / MNC (`L`) (estimated) |  |
 | Mount Alvernia Hospital | Healthcare & care | `hc` | Mount Alvernia | Non-profit (`NP`) |  |
 | Action for AIDS | Healthcare & care | `hc` | Action for AIDS | Non-profit (`NP`) |  |

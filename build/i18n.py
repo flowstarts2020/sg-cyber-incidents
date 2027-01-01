@@ -131,18 +131,20 @@ def rule(t, lang):
 TR = {
  # page 1: heading, stats, legend
  "SINGAPORE": ("新加坡", "SINGAPURA"),
- "Two months of disclosed cyber incidents in Singapore.": ("新加坡两个月来已披露的网络安全事件。", "Dua bulan insiden siber yang didedahkan di Singapura."),
+ "Ten weeks of disclosed cyber incidents in Singapore.": ("新加坡十周来已披露的网络安全事件。", "Sepuluh minggu insiden siber yang didedahkan di Singapura."),
+ "JANUARY 2027": ("2027年一月", "JANUARI 2027"),
+ "1 incident": ("1宗事件", "1 insiden"),
  "Healthcare, finance and fintech, a card issuer, retailers, law and audit firms, a recruitment agency, telcos, aviation, consumer apps, a government app and the police all reported breaches. Changi Airport Group's 1.7 million passenger records and NHG Health's 1.1 million patients and residents make up nearly half of everything quantified.":
   ("医疗、金融与金融科技、一家发卡机构、零售商、律师及审计事务所、一家招聘公司、电信、航空、消费应用、一个政府应用及警方都通报了数据外泄。樟宜机场集团的170万条乘客记录和NHG Health的110万名病人及居民，占所有已量化数字近一半。",
    "Penjagaan kesihatan, kewangan dan fintech, sebuah pengeluar kad, peruncit, firma guaman dan audit, sebuah agensi pengambilan pekerja, telko, penerbangan, aplikasi pengguna, sebuah aplikasi kerajaan dan pihak polis semuanya melaporkan pencerobohan. 1.7 juta rekod penumpang Changi Airport Group dan 1.1 juta pesakit serta penduduk NHG Health membentuk hampir separuh daripada semua angka yang dikira."),
  "organisations disclosed incidents": ("家机构披露事件", "organisasi mendedahkan insiden"),
- "healthcare &amp; care organisations hit: six in Oct&ndash;Nov, then NHG Health (24 Dec), Mount Alvernia (26 Dec), Parkway Pantai and Action for AIDS (29 Dec), NTUC Health and Thomson Medical (30 Dec), and Cordlife and MHC Medical Network (31 Dec)":
-  ("家医疗与护理机构受影响：10至11月有六家，之后是NHG Health（12月24日）、Mount Alvernia（12月26日）、Parkway Pantai和Action for AIDS（12月29日）、NTUC Health和Thomson Medical（12月30日），以及Cordlife和MHC Medical Network（12月31日）",
-   "organisasi penjagaan kesihatan terjejas: enam pada Okt&ndash;Nov, kemudian NHG Health (24 Dis), Mount Alvernia (26 Dis), Parkway Pantai dan Action for AIDS (29 Dis), NTUC Health dan Thomson Medical (30 Dis), serta Cordlife dan MHC Medical Network (31 Dis)"),
+ "healthcare &amp; care organisations hit: six in Oct&ndash;Nov, then NHG Health (24 Dec), Mount Alvernia (26 Dec), Parkway Pantai and Action for AIDS (29 Dec), NTUC Health and Thomson Medical (30 Dec), Cordlife and MHC Medical Network (31 Dec), and Singapore Counselling Centre (1 Jan)":
+  ("家医疗与护理机构受影响：10至11月有六家，之后是NHG Health（12月24日）、Mount Alvernia（12月26日）、Parkway Pantai和Action for AIDS（12月29日）、NTUC Health和Thomson Medical（12月30日）、Cordlife和MHC Medical Network（12月31日），以及Singapore Counselling Centre（1月1日）",
+   "organisasi penjagaan kesihatan terjejas: enam pada Okt&ndash;Nov, kemudian NHG Health (24 Dis), Mount Alvernia (26 Dis), Parkway Pantai dan Action for AIDS (29 Dis), NTUC Health dan Thomson Medical (30 Dis), Cordlife dan MHC Medical Network (31 Dis), serta Singapore Counselling Centre (1 Jan)"),
  "HIV &amp; STI testing charity (Anonymous Testing Service)": ("艾滋病毒与性病检测慈善团体（匿名检测服务）", "Badan amal ujian HIV &amp; STI (Perkhidmatan Ujian Tanpa Nama)"),
- "traced to third-party providers (SIA, SATS, Koufu, Secura, Swee Lee, Chan Brothers, MyRepublic, NTUC LearningHub, Endowus via Nightfall, the Singapore Police Force via its system vendor, and Robinsons, Beyond The Vines and IKEA via Yotpo)":
-  ("宗事件源自第三方服务商（SIA、SATS、Koufu、Secura、Swee Lee、Chan Brothers、MyRepublic、NTUC LearningHub、经Nightfall的Endowus、经系统供应商的Singapore Police Force，以及经Yotpo的Robinsons、Beyond The Vines和IKEA）",
-   "dikesan kepada penyedia pihak ketiga (SIA, SATS, Koufu, Secura, Swee Lee, Chan Brothers, MyRepublic, NTUC LearningHub, Endowus melalui Nightfall, Singapore Police Force melalui vendor sistemnya, dan Robinsons, Beyond The Vines serta IKEA melalui Yotpo)"),
+ "traced to third-party providers (SIA, SATS, Koufu, Secura, Swee Lee, Chan Brothers, MyRepublic, NTUC LearningHub, Endowus via Nightfall, the Singapore Police Force via its system vendor, Singapore Counselling Centre via Mindlistic, and Robinsons, Beyond The Vines and IKEA via Yotpo)":
+  ("宗事件源自第三方服务商（SIA、SATS、Koufu、Secura、Swee Lee、Chan Brothers、MyRepublic、NTUC LearningHub、经Nightfall的Endowus、经系统供应商的Singapore Police Force、经Mindlistic的Singapore Counselling Centre，以及经Yotpo的Robinsons、Beyond The Vines和IKEA）",
+   "dikesan kepada penyedia pihak ketiga (SIA, SATS, Koufu, Secura, Swee Lee, Chan Brothers, MyRepublic, NTUC LearningHub, Endowus melalui Nightfall, Singapore Police Force melalui vendor sistemnya, Singapore Counselling Centre melalui Mindlistic, dan Robinsons, Beyond The Vines serta IKEA melalui Yotpo)"),
  "DECEMBER": ("十二月", "DISEMBER"),
  "NEW": ("新", "BARU"),
  "Confirmed / exfiltrated data": ("已确认／数据外泄", "Disahkan / data dicuri keluar"),
@@ -412,9 +414,9 @@ TR = {
  "Start-up": ("初创企业", "Syarikat permulaan"),
  "Public sector": ("公共部门", "Sektor awam"),
  "Non-profit": ("非营利组织", "Bukan untung"),
- "SME: annual revenue up to S$100M or up to 200 staff (Enterprise Singapore). Size is estimated where not published: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment, NTUC LearningHub, CTC Travel, Advancer Global, KLP LLP, Cordlife and MHC Medical.":
-  ("中小企业：年营业额不超过1亿新元或员工不超过200人（新加坡企业发展局）。未公布规模者为估计：Alliance Medinet、Minmed、iChange、Zero1、The Assembly Place、Secura Group、MyRepublic、Chan Brothers、JCU Singapore、DCS Card Centre、GMP Recruitment、NTUC LearningHub、CTC Travel、Advancer Global、KLP LLP、Cordlife及MHC Medical。",
-   "PKS: hasil tahunan sehingga S$100 juta atau sehingga 200 kakitangan (Enterprise Singapore). Saiz dianggarkan jika tidak diterbitkan: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment, NTUC LearningHub, CTC Travel, Advancer Global, KLP LLP, Cordlife dan MHC Medical."),
+ "SME: annual revenue up to S$100M or up to 200 staff (Enterprise Singapore). Size is estimated where not published: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment, NTUC LearningHub, CTC Travel, Advancer Global, KLP LLP, Cordlife, MHC Medical and SG Counselling.":
+  ("中小企业：年营业额不超过1亿新元或员工不超过200人（新加坡企业发展局）。未公布规模者为估计：Alliance Medinet、Minmed、iChange、Zero1、The Assembly Place、Secura Group、MyRepublic、Chan Brothers、JCU Singapore、DCS Card Centre、GMP Recruitment、NTUC LearningHub、CTC Travel、Advancer Global、KLP LLP、Cordlife、MHC Medical及SG Counselling。",
+   "PKS: hasil tahunan sehingga S$100 juta atau sehingga 200 kakitangan (Enterprise Singapore). Saiz dianggarkan jika tidak diterbitkan: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment, NTUC LearningHub, CTC Travel, Advancer Global, KLP LLP, Cordlife, MHC Medical dan SG Counselling."),
  "CRITICAL INFORMATION INFRASTRUCTURE": ("关键信息基础设施", "INFRASTRUKTUR MAKLUMAT KRITIKAL"),
  "organisations operate in CII sectors: aviation, healthcare, telecoms, media, banking &amp; finance, and government.":
   ("家机构属关键信息基础设施（CII）行业：航空、医疗、电信、媒体、银行与金融及政府。",
@@ -433,9 +435,15 @@ TR = {
  'Found potential unauthorised activity in a limited part of its AWS cloud storage on 15 Dec; files belonging to some customers were affected. Access shut down and remediated; law enforcement notified and independent experts engaged. No evidence the data has been misused. Affected customers being told by email from 31 Dec; devices and operations unaffected.':
   ('12月15日发现其AWS云端存储的有限部分出现疑似未经授权活动；部分客户的文件受影响。已切断访问并完成补救；已通知执法机构并聘请独立专家。目前没有证据显示数据遭滥用。自12月31日起以电邮通知受影响客户；设备及运营未受影响。',
    'Menemui aktiviti tanpa kebenaran yang disyaki dalam sebahagian terhad storan awan AWS miliknya pada 15 Dis; fail milik sebilangan pelanggan terjejas. Akses telah disekat dan dipulihkan; pihak penguat kuasa undang-undang dimaklumkan dan pakar bebas dilantik. Tiada bukti data itu telah disalah guna. Pelanggan terjejas dimaklumkan melalui e-mel mulai 31 Dis; peranti dan operasi tidak terjejas.'),
- 'Added late Plaud (disclosed 31 Dec; found late): the AI note-taking start-up, which has its Asia-Pacific headquarters in Singapore, said it found potential unauthorised activity in a limited part of its AWS cloud storage on 15 Dec, affecting files of some customers; access has been shut down and affected customers are being notified. Now 63 organisations.':
-  ('补录Plaud（12月31日披露；较迟发现）：这家亚太总部设在新加坡的AI笔记初创公司表示，12月15日发现其AWS云端存储的有限部分出现疑似未经授权活动，部分客户的文件受影响；已切断访问，并正通知受影响客户。现共63家机构。',
-   'Ditambah lewat Plaud (didedahkan 31 Dis; ditemui lewat): syarikat permulaan pengambilan nota AI yang beribu pejabat Asia Pasifik di Singapura itu berkata ia menemui aktiviti tanpa kebenaran yang disyaki dalam sebahagian terhad storan awan AWS miliknya pada 15 Dis, menjejaskan fail sebilangan pelanggan; akses telah disekat dan pelanggan terjejas sedang dimaklumkan. Kini 63 organisasi.'),
+ 'Counselling &amp; mental health services':
+  ('心理辅导与心理健康服务',
+   'Perkhidmatan kaunseling &amp; kesihatan mental'),
+ 'An unauthorised party accessed Mindlistic, the third-party platform it uses for client registration and appointment booking, on 28 Dec; found the next day. Data was offered for sale on a dark web forum on 29 Dec with a US$50,000 ransom demand, which it did not pay, on police and CSA advice. Mostly emails; for 877 clients also names, phone numbers, birth dates, counselling profiles and appointment records; for 780, registration forms or counselling session records. Platform taken offline; core IT system unaffected; clients notified 1 Jan.':
+  ('12月28日，未经授权者访问了其用于客户登记和预约的第三方平台Mindlistic；次日发现。数据于12月29日在暗网论坛上出售，并附5万美元勒索要求；该中心依警方和网络安全局建议没有支付。受影响的多为电邮地址；其中877名客户还涉及姓名、电话号码、出生日期、辅导档案和预约记录；780名客户涉及登记表格或辅导会谈记录。平台已下线；核心IT系统未受影响；已于1月1日通知客户。',
+   'Pihak tanpa kebenaran mengakses Mindlistic, platform pihak ketiga yang digunakannya untuk pendaftaran pelanggan dan tempahan temu janji, pada 28 Dis; dikesan keesokan harinya. Data ditawarkan untuk dijual di forum web gelap pada 29 Dis bersama tuntutan tebusan US$50,000, yang tidak dibayar atas nasihat polis dan CSA. Kebanyakannya e-mel; bagi 877 pelanggan juga nama, nombor telefon, tarikh lahir, profil kaunseling dan rekod temu janji; bagi 780, borang pendaftaran atau rekod sesi kaunseling. Platform dimatikan; sistem IT teras tidak terjejas; pelanggan dimaklumkan pada 1 Jan.'),
+ 'Added Singapore Counselling Centre (1 Jan): client data on Mindlistic, the third-party platform it uses for registration and booking, was accessed on 28 Dec and offered for sale on a dark web forum with a US$50,000 ransom demand, which it did not pay; about 8,700 clients, including counselling session records for some. Now 64 organisations.':
+  ('新增Singapore Counselling Centre（1月1日）：其用于登记和预约的第三方平台Mindlistic上的客户数据于12月28日遭访问，并在暗网论坛上出售，附5万美元勒索要求，该中心没有支付；约8700名客户受影响，部分涉及辅导会谈记录。现共64家机构。',
+   'Ditambah Singapore Counselling Centre (1 Jan): data pelanggan di Mindlistic, platform pihak ketiga yang digunakannya untuk pendaftaran dan tempahan, diakses pada 28 Dis dan ditawarkan untuk dijual di forum web gelap bersama tuntutan tebusan US$50,000, yang tidak dibayar; kira-kira 8,700 pelanggan, termasuk rekod sesi kaunseling bagi sebahagian. Kini 64 organisasi.'),
 }
 
 UI = {  # live-page banner (live.py)

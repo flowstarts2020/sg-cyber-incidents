@@ -1,7 +1,8 @@
 {
  "name": "SINGAPORE CYBER INCIDENTS",
- "intro": "63 organisations, 6.0M+ records: cyber incidents disclosed in Singapore, 24 Oct to 31 Dec 2026",
+ "intro": "64 organisations, 6.0M+ records: cyber incidents disclosed in Singapore, 24 Oct 2026 to 1 Jan 2027",
  "items": [
+  "01 JAN – Singapore Counselling Centre: about 8,700 clients affected via booking platform; data offered for sale with ransom demand, not paid",
   "31 DEC – Plaud: potential unauthorised activity in part of its cloud storage; some customers' files affected",
   "31 DEC – Toku: personal data and system credentials copied from some group systems",
   "31 DEC – Pick! Network: 274 parcel and driver records accessed",
@@ -66,5 +67,5 @@
   "26 OCT – DCS Card Centre: about 22,000 affected after exposed card system APIs were exploited",
   "24 OCT – Alliance Medinet: about 110,000 members' details potentially exposed"
  ],
- "note": "Based on public disclosures as at 1 Jan 2027, 12.04pm SGT. Dates are disclosure dates. Counts are as reported by organisations"
+ "note": "Based on public disclosures as at 1 Jan 2027, 5.31pm SGT. Dates are disclosure dates. Counts are as reported by organisations"
 }
