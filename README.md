@@ -27,6 +27,18 @@ A live, auto-updating infographic of cyber incidents and data breaches publicly 
 - A sector map of Singapore: every organisation placed in one of 10 sector zones, tagged by organisation type (large enterprise / MNC, SME, start-up, public sector, non-profit), with critical information infrastructure (CII) sectors flagged
 - Patterns: identity-number exposure, third-party provider breaches, sector clusters
 
+## News ticker
+
+A scrolling bar of headlines, one per organisation, newest first. It runs along the bottom of the live page and on its own page:
+
+**Ticker only:** https://flowstarts2020.github.io/sg-cyber-incidents/ticker.html
+
+- **On a screen:** open the link and press F11 for full screen.
+- **Over a video or stream:** in OBS Studio, add a Browser source, paste the link and set the size to 1920 x 1080. The background is transparent.
+- **Options:** `?latest=10` shows only the newest 10 incidents, and `?speed=180` scrolls faster (the default is 120). Use both as `?latest=10&speed=180`.
+
+An open ticker checks for new headlines every 5 minutes, so there is no need to refresh it.
+
 ## How it updates
 
 A scheduled AI agent (Claude) runs four times a day, at 9am, 12pm, 6pm and 9pm Singapore time. It:
@@ -50,11 +62,14 @@ The agent's full instructions are versioned in [`routine/daily-update-prompt.md`
 | `build/sg_outline.json` | Singapore coastline for the sector map, simplified from URA's Master Plan 2014 Subzone Boundary on data.gov.sg (Singapore Open Data Licence v1.0) |
 | `build/style.css` | Visual design |
 | `build/render.py` | Renders all three pages to PDF (Playwright + Chrome) |
+| `ticker.html`, `ticker.js`, `ticker.json` | The news ticker: its own page, the scrolling bar and the headlines it reads |
+| `build/headlines.py` | One short ticker headline per organisation |
+| `build/ticker.py` | Builds `ticker.json` from `gen.py` and `headlines.py` |
 | `build/live.py` | Combines the pages into the responsive live page |
 | `routine/daily-update-prompt.md` | The scheduled agent's instructions (Drive and live page IDs left out) |
 | `routine/page3-classification.md` | Sector, organisation-type and CII rules for page 3, with the current classification of every organisation |
 
-Rebuild locally: `cd build && python3 gen.py && python3 render.py out.pdf && python3 live.py`
+Rebuild locally: `cd build && python3 gen.py && python3 render.py out.pdf && python3 live.py && python3 ticker.py`
 
 ## The series
 

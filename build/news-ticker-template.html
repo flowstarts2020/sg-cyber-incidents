@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Singapore cyber incidents ticker</title>
+<script>
+// ====== EDIT THIS PART ======
+const NAME = "SINGAPORE CYBER INCIDENTS";
+const MESSAGES = [
+];
+const SPEED = 140;            // pixels per second: higher = faster
+const ACCENT = "#c8102e";     // colour of the slash and side block
+// ============================
+</script>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; font-family: Arial, sans-serif; color: #111;
+         border-left: 16px solid var(--accent); }
+  #name { background: #fff; font-weight: 700; font-size: 28px; padding: 8px 18px; }
+  #window { background: #e4e4e4; overflow: hidden; white-space: nowrap; }
+  #track { display: inline-flex; will-change: transform; }
+  .group { display: flex; flex: none; }
+  .item { font-size: 26px; padding: 10px 0; white-space: pre; }
+  .item::after { content: "\\"; color: var(--accent); font-weight: 900; margin: 0 24px; }
+  @keyframes crawl { to { transform: translateX(-50%); } }
+</style>
+</head>
+<body>
+<div id="bar">
+  <div id="name"></div>
+  <div id="window"><div id="track"></div></div>
+</div>
+<script>
+  document.documentElement.style.setProperty("--accent", ACCENT);
+  document.getElementById("name").textContent = NAME;
+  const track = document.getElementById("track");
+
+  function build() {
+    track.style.animation = "none";
+    track.replaceChildren();
+    const group = document.createElement("div");
+    group.className = "group";
+    track.append(group);
+    // Repeat the headlines until they fill the screen, so there is never a gap
+    do {
+      for (const m of MESSAGES) {
+        const s = document.createElement("span");
+        s.className = "item";
+        s.textContent = m;
+        group.append(s);
+      }
+    } while (group.offsetWidth < innerWidth && group.children.length < 500);
+    // A second identical copy makes the loop seamless
+    track.append(group.cloneNode(true));
+    const seconds = group.offsetWidth / SPEED;
+    track.style.animation = `crawl ${seconds}s linear infinite`;
+  }
+  build();
+  addEventListener("resize", build);
+</script>
+</body>
+</html>
