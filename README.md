@@ -39,6 +39,7 @@ A scrolling bar of headlines, one per organisation, newest first. It runs along 
 - **On a screen:** open the link and press F11 for full screen.
 - **Over a video or stream:** in OBS Studio, add a Browser source, paste the bar-only link and set the size to 1920 x 1080. The background is transparent.
 - **Options:** `latest=10` scrolls only the newest 10 incidents, and `speed=180` scrolls faster (the default is 120). For example: `ticker.html?overlay=1&latest=10&speed=180`.
+- **Languages:** English, 中文 and Bahasa Melayu. On the live page the bar follows the language buttons. On its own, add `lang=zh` or `lang=ms`, for example `ticker.html?overlay=1&lang=zh`; the ticker page also has language buttons at the top.
 
 Incidents from the latest disclosure date are shown in red.
 
@@ -69,7 +70,8 @@ The agent's full instructions are versioned in [`routine/daily-update-prompt.md`
 | `build/render.py` | Renders all three pages to PDF (Playwright + Chrome) |
 | `ticker.html`, `ticker.js`, `ticker.json` | The news ticker: its own page, the scrolling bar and the headlines it reads |
 | `build/headlines.py` | One short ticker headline per organisation |
-| `build/ticker.py` | Builds `ticker.json` from `gen.py` and `headlines.py` |
+| `build/headlines_i18n.py` | The Chinese and Malay versions of each ticker headline |
+| `build/ticker.py` | Builds `ticker.json` (English, Chinese and Malay) from `gen.py`, `headlines.py` and `headlines_i18n.py` |
 | `build/live.py` | Combines the pages into the responsive live page |
 | `routine/daily-update-prompt.md` | The scheduled agent's instructions (Drive and live page IDs left out) |
 | `routine/page3-classification.md` | Sector, organisation-type and CII rules for page 3, with the current classification of every organisation |

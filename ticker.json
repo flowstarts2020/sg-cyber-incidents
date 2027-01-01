@@ -67,5 +67,1051 @@
   "26 OCT – DCS Card Centre: about 22,000 affected after exposed card system APIs were exploited",
   "24 OCT – Alliance Medinet: about 110,000 members' details potentially exposed"
  ],
- "note": "Based on public disclosures as at 1 Jan 2027, 6.08pm SGT. Dates are disclosure dates. Counts are as reported by organisations"
+ "note": "Based on public disclosures as at 1 Jan 2027, 6.08pm SGT. Dates are disclosure dates. Counts are as reported by organisations",
+ "dates": [
+  "01 JAN",
+  "31 DEC",
+  "31 DEC",
+  "31 DEC",
+  "31 DEC",
+  "31 DEC",
+  "30 DEC",
+  "30 DEC",
+  "30 DEC",
+  "29 DEC",
+  "29 DEC",
+  "29 DEC",
+  "29 DEC",
+  "29 DEC",
+  "29 DEC",
+  "27 DEC",
+  "27 DEC",
+  "27 DEC",
+  "26 DEC",
+  "24 DEC",
+  "22 DEC",
+  "21 DEC",
+  "20 DEC",
+  "20 DEC",
+  "18 DEC",
+  "18 DEC",
+  "18 DEC",
+  "18 DEC",
+  "18 DEC",
+  "18 DEC",
+  "18 DEC",
+  "17 DEC",
+  "16 DEC",
+  "16 DEC",
+  "15 DEC",
+  "14 DEC",
+  "13 DEC",
+  "10 DEC",
+  "10 DEC",
+  "09 DEC",
+  "06 DEC",
+  "04 DEC",
+  "04 DEC",
+  "03 DEC",
+  "03 DEC",
+  "01 DEC",
+  "25 NOV",
+  "25 NOV",
+  "21 NOV",
+  "13 NOV",
+  "12 NOV",
+  "11 NOV",
+  "11 NOV",
+  "10 NOV",
+  "10 NOV",
+  "09 NOV",
+  "06 NOV",
+  "06 NOV",
+  "04 NOV",
+  "03 NOV",
+  "26 OCT",
+  "26 OCT",
+  "26 OCT",
+  "24 OCT"
+ ],
+ "rows": [
+  [
+   "01 JAN",
+   "Singapore Counselling Centre",
+   "about 8,700 clients affected via booking platform; data offered for sale with ransom demand, not paid"
+  ],
+  [
+   "31 DEC",
+   "Plaud",
+   "potential unauthorised activity in part of its cloud storage; some customers' files affected"
+  ],
+  [
+   "31 DEC",
+   "Toku",
+   "personal data and system credentials copied from some group systems"
+  ],
+  [
+   "31 DEC",
+   "Pick! Network",
+   "274 parcel and driver records accessed"
+  ],
+  [
+   "31 DEC",
+   "MHC Medical Network",
+   "unauthorised access to healthcare benefits apps; Income Insurance policyholders' data may be exposed"
+  ],
+  [
+   "31 DEC",
+   "Cordlife Group",
+   "unauthorised access to a business application; data impact under investigation"
+  ],
+  [
+   "30 DEC",
+   "Thomson Medical",
+   "unauthorised access to IT systems under investigation; patient care unaffected"
+  ],
+  [
+   "30 DEC",
+   "Singapore Police Force",
+   "200+ people affected after a vendor's misconfiguration exposed two e-services"
+  ],
+  [
+   "30 DEC",
+   "NTUC Health",
+   "about 4,000 profiles may be exposed in nursing home visitor system"
+  ],
+  [
+   "29 DEC",
+   "Advancer Global",
+   "about 8,000 individuals may be affected by unauthorised system access"
+  ],
+  [
+   "29 DEC",
+   "Action for AIDS",
+   "ransom email claims client data was taken; claim under investigation"
+  ],
+  [
+   "29 DEC",
+   "Singapore Pools",
+   "about 494,000 people affected in identity-verification system breach"
+  ],
+  [
+   "29 DEC",
+   "Parkway Pantai (IHH)",
+   "unauthorised access to some hospital group websites; patient care continues"
+  ],
+  [
+   "29 DEC",
+   "NTUC LearningHub",
+   "learner data may have been copied through a third-party provider"
+  ],
+  [
+   "29 DEC",
+   "Endowus",
+   "client files downloaded using vendor Nightfall's access; no access to client accounts found"
+  ],
+  [
+   "27 DEC",
+   "CTC Travel",
+   "company WhatsApp number sent spam with possibly malicious files; police report filed"
+  ],
+  [
+   "27 DEC",
+   "Maybank Singapore",
+   "about 1,160 customers affected; S$227,000 in unauthorised transfers from 138 customers, reimbursed"
+  ],
+  [
+   "27 DEC",
+   "Wego",
+   "hotel booking records viewed through a system flaw, since fixed"
+  ],
+  [
+   "26 DEC",
+   "Mount Alvernia Hospital",
+   "data of about 12,300 patients possibly accessed in online services portal"
+  ],
+  [
+   "24 DEC",
+   "NHG Health",
+   "about 1.1 million people affected by unauthorised access to CRM system"
+  ],
+  [
+   "22 DEC",
+   "CapitaStar (CapitaLand)",
+   "member names, emails and mobile numbers accessed; some eCapitaVouchers redeemed"
+  ],
+  [
+   "21 DEC",
+   "Aspial Lifestyle",
+   "app user information extracted; customer data impact being established"
+  ],
+  [
+   "20 DEC",
+   "Rolex Singapore",
+   "customer data exported from systems run by its Swiss head office"
+  ],
+  [
+   "20 DEC",
+   "IKEA Singapore",
+   "reviewers' data downloaded through Yotpo reviews platform"
+  ],
+  [
+   "18 DEC",
+   "Seedly",
+   "personal data and linked account details of former expense-tracker users exposed"
+  ],
+  [
+   "18 DEC",
+   "Nium (Instarem)",
+   "cybersecurity incident under investigation; company says no customer funds or personal data compromised"
+  ],
+  [
+   "18 DEC",
+   "Angra Wine & Spirit",
+   "company WhatsApp account taken over and used to message customers, since recovered"
+  ],
+  [
+   "18 DEC",
+   "Beyond The Vines",
+   "customer contact and order details compromised through Yotpo"
+  ],
+  [
+   "18 DEC",
+   "MoneyMax",
+   "unauthorised access to certain servers; data impact under investigation"
+  ],
+  [
+   "18 DEC",
+   "MyRepublic",
+   "mobile customers' data and 18,450 broadband customer records held in breached vendor system"
+  ],
+  [
+   "18 DEC",
+   "Drinkies.sg",
+   "about 38,000 customers affected by unauthorised cloud storage access"
+  ],
+  [
+   "17 DEC",
+   "Robinsons",
+   "customer contact and order details downloaded through Yotpo"
+  ],
+  [
+   "16 DEC",
+   "Chan Brothers",
+   "about 80,000 customers affected, passport details included, through third-party server"
+  ],
+  [
+   "16 DEC",
+   "Swee Lee",
+   "customer contact details downloaded through a service provider"
+  ],
+  [
+   "15 DEC",
+   "Koufu (EAT app)",
+   "archived backup of Eat app data accessed at a former IT vendor"
+  ],
+  [
+   "14 DEC",
+   "Parking.sg",
+   "47,800+ parking records accessed through a misconfigured third-party login service"
+  ],
+  [
+   "13 DEC",
+   "Sgcarmart / MyCarForum",
+   "shared membership records possibly accessed; passwords reset"
+  ],
+  [
+   "10 DEC",
+   "James Cook University",
+   "Singapore students' contact and identification details exposed"
+  ],
+  [
+   "10 DEC",
+   "Changi Airport Group",
+   "data of 1.7 million passengers taken, passport information included"
+  ],
+  [
+   "09 DEC",
+   "Atlas Kitchen",
+   "order records of 340,000 diners compromised across 74 merchant accounts"
+  ],
+  [
+   "06 DEC",
+   "iChange (Intraco)",
+   "unauthorised server access disrupted online services; data impact under investigation"
+  ],
+  [
+   "04 DEC",
+   "Secura Group",
+   "details of 1,506 shareholders published after breach at former scrutineer"
+  ],
+  [
+   "04 DEC",
+   "The Assembly Place",
+   "unauthorised access to its Campus student hostel website"
+  ],
+  [
+   "03 DEC",
+   "Zero1",
+   "subscribers' names, NRIC, contact details and addresses compromised"
+  ],
+  [
+   "03 DEC",
+   "UOB-Kay Hian",
+   "about 95,000 clients affected; no unauthorised transactions found"
+  ],
+  [
+   "01 DEC",
+   "Azalea Investment Mgmt",
+   "about 87,000 investors and bondholders affected"
+  ],
+  [
+   "25 NOV",
+   "Rajah & Tann Singapore",
+   "up to 143,756 people affected in 2023 breach; fined S$247,000 by PDPC"
+  ],
+  [
+   "25 NOV",
+   "GMP Recruitment Services",
+   "ransomware encrypted personal data on its server; disclosed in PDPC undertaking"
+  ],
+  [
+   "21 NOV",
+   "YMCA",
+   "about 13,000 affected in Youth for Causes portal breach"
+  ],
+  [
+   "13 NOV",
+   "Our Second Nature",
+   "customer data exposed in sales records system; no card details"
+  ],
+  [
+   "12 NOV",
+   "Agency for Integrated Care",
+   "data of about 4,000 healthcare staff exposed"
+  ],
+  [
+   "11 NOV",
+   "Minmed Group",
+   "teleconsultation and health screening systems hit; clinical records unaffected"
+  ],
+  [
+   "11 NOV",
+   "Dementia Singapore",
+   "CARA SG app user details potentially exposed"
+  ],
+  [
+   "10 NOV",
+   "SPH Media",
+   "five systems attacked, 9% of database affected"
+  ],
+  [
+   "10 NOV",
+   "SATS",
+   "Tappee meal-ordering app breached at third-party vendor"
+  ],
+  [
+   "09 NOV",
+   "Fullerton Health",
+   "about 140,000 records in migrant worker care plan server compromised"
+  ],
+  [
+   "06 NOV",
+   "M1",
+   "customer names, ID card details, contacts and addresses leaked; no card details"
+  ],
+  [
+   "06 NOV",
+   "Doctor Anywhere",
+   "customers' personal data leaked; clinical records unaffected"
+  ],
+  [
+   "04 NOV",
+   "Singapore Airlines",
+   "about 46,000 booking records exposed through Amadeus platform"
+  ],
+  [
+   "03 NOV",
+   "Moneysmart",
+   "Singapore and Hong Kong customers' data impacted in IT systems breach"
+  ],
+  [
+   "26 OCT",
+   "KLP LLP",
+   "data of 606,619 people at risk in 2024 ransomware attack; fined S$17,500 by PDPC"
+  ],
+  [
+   "26 OCT",
+   "Courts",
+   "data of about 947,000 customers and staff at risk in 2022 ransomware attack; fined S$178,000 by PDPC"
+  ],
+  [
+   "26 OCT",
+   "DCS Card Centre",
+   "about 22,000 affected after exposed card system APIs were exploited"
+  ],
+  [
+   "24 OCT",
+   "Alliance Medinet",
+   "about 110,000 members' details potentially exposed"
+  ]
+ ],
+ "label": "Singapore cyber incidents",
+ "short": "SG cyber",
+ "zh": {
+  "label": "新加坡网络安全事件",
+  "short": "新加坡网安",
+  "intro": "64家机构，600万+条记录：2026年10月24日至2027年1月1日在新加坡公布的网络安全事件",
+  "rows": [
+   [
+    "1月1日",
+    "Singapore Counselling Centre",
+    "约8,700名客户经预约平台受影响；资料被挂牌出售并遭勒索，中心未付赎金"
+   ],
+   [
+    "12月31日",
+    "Plaud",
+    "部分云端存储可能出现未经授权活动；部分顾客的文件受影响"
+   ],
+   [
+    "12月31日",
+    "Toku",
+    "部分集团系统中的个人资料和系统凭证被复制"
+   ],
+   [
+    "12月31日",
+    "Pick! Network",
+    "274条包裹和司机记录遭未经授权查阅"
+   ],
+   [
+    "12月31日",
+    "MHC Medical Network",
+    "医疗福利应用遭未经授权访问；Income Insurance保单持有人的资料可能外泄"
+   ],
+   [
+    "12月31日",
+    "Cordlife Group",
+    "一个业务应用遭未经授权访问；数据影响正在调查"
+   ],
+   [
+    "12月30日",
+    "Thomson Medical",
+    "IT系统遭未经授权访问，正在调查；病人护理未受影响"
+   ],
+   [
+    "12月30日",
+    "Singapore Police Force",
+    "供应商配置错误导致两项电子服务外露，200多人受影响"
+   ],
+   [
+    "12月30日",
+    "NTUC Health",
+    "乐龄护理院访客系统中约4,000份资料可能外泄"
+   ],
+   [
+    "12月29日",
+    "Advancer Global",
+    "系统遭未经授权访问，约8,000人可能受影响"
+   ],
+   [
+    "12月29日",
+    "Action for AIDS",
+    "勒索电邮声称客户资料被盗；说法正在调查"
+   ],
+   [
+    "12月29日",
+    "Singapore Pools",
+    "身份验证系统遭入侵，约49万4000人受影响"
+   ],
+   [
+    "12月29日",
+    "Parkway Pantai (IHH)",
+    "部分医院集团网站遭未经授权访问；病人护理照常"
+   ],
+   [
+    "12月29日",
+    "NTUC LearningHub",
+    "学员资料可能经第三方供应商被复制"
+   ],
+   [
+    "12月29日",
+    "Endowus",
+    "有人利用供应商Nightfall的权限下载客户文件；未发现客户账户遭访问"
+   ],
+   [
+    "12月27日",
+    "CTC Travel",
+    "公司WhatsApp号码发送可能含恶意文件的垃圾信息；已报警"
+   ],
+   [
+    "12月27日",
+    "Maybank Singapore",
+    "约1,160名顾客受影响；138名顾客共被未经授权转账22万7000元，已获赔偿"
+   ],
+   [
+    "12月27日",
+    "Wego",
+    "酒店预订记录因系统漏洞被查看，漏洞已修复"
+   ],
+   [
+    "12月26日",
+    "Mount Alvernia Hospital",
+    "网上服务门户中约1万2300名病人的资料可能遭访问"
+   ],
+   [
+    "12月24日",
+    "NHG Health",
+    "客户关系管理系统遭未经授权访问，约110万人受影响"
+   ],
+   [
+    "12月22日",
+    "CapitaStar (CapitaLand)",
+    "会员姓名、电邮和手机号码遭访问；部分eCapitaVoucher被兑换"
+   ],
+   [
+    "12月21日",
+    "Aspial Lifestyle",
+    "应用用户资料被提取；顾客资料受影响程度仍在确认"
+   ],
+   [
+    "12月20日",
+    "Rolex Singapore",
+    "顾客资料从其瑞士总部管理的系统中被导出"
+   ],
+   [
+    "12月20日",
+    "IKEA Singapore",
+    "评论者资料经Yotpo评论平台被下载"
+   ],
+   [
+    "12月18日",
+    "Seedly",
+    "前记账工具用户的个人资料和关联账户资料外泄"
+   ],
+   [
+    "12月18日",
+    "Nium (Instarem)",
+    "网络安全事件正在调查；公司称顾客资金和个人资料未受影响"
+   ],
+   [
+    "12月18日",
+    "Angra Wine & Spirit",
+    "公司WhatsApp账户被盗用来向顾客发信息，现已恢复"
+   ],
+   [
+    "12月18日",
+    "Beyond The Vines",
+    "顾客联系方式和订单资料经Yotpo外泄"
+   ],
+   [
+    "12月18日",
+    "MoneyMax",
+    "部分服务器遭未经授权访问；数据影响正在调查"
+   ],
+   [
+    "12月18日",
+    "MyRepublic",
+    "移动用户资料及1万8450条宽带用户记录存于遭入侵的供应商系统中"
+   ],
+   [
+    "12月18日",
+    "Drinkies.sg",
+    "云端存储遭未经授权访问，约3万8000名顾客受影响"
+   ],
+   [
+    "12月17日",
+    "Robinsons",
+    "顾客联系方式和订单资料经Yotpo被下载"
+   ],
+   [
+    "12月16日",
+    "Chan Brothers",
+    "第三方服务器遭入侵，约8万名顾客受影响，包括护照资料"
+   ],
+   [
+    "12月16日",
+    "Swee Lee",
+    "顾客联系方式经服务供应商被下载"
+   ],
+   [
+    "12月15日",
+    "Koufu (EAT app)",
+    "Eat应用数据的存档备份在前IT供应商处遭访问"
+   ],
+   [
+    "12月14日",
+    "Parking.sg",
+    "第三方登录服务配置错误，4万7800多条停车记录遭访问"
+   ],
+   [
+    "12月13日",
+    "Sgcarmart / MyCarForum",
+    "共用的会员记录可能遭访问；密码已重置"
+   ],
+   [
+    "12月10日",
+    "James Cook University",
+    "新加坡学生的联系方式和身份资料外泄"
+   ],
+   [
+    "12月10日",
+    "Changi Airport Group",
+    "170万名旅客的资料被盗，包括护照资料"
+   ],
+   [
+    "12月9日",
+    "Atlas Kitchen",
+    "74个商家账户中34万名食客的订单记录遭入侵"
+   ],
+   [
+    "12月6日",
+    "iChange (Intraco)",
+    "服务器遭未经授权访问，网上服务中断；数据影响正在调查"
+   ],
+   [
+    "12月4日",
+    "Secura Group",
+    "前监票人遭入侵后，1,506名股东的资料被公开"
+   ],
+   [
+    "12月4日",
+    "The Assembly Place",
+    "旗下Campus学生宿舍网站遭未经授权访问"
+   ],
+   [
+    "12月3日",
+    "Zero1",
+    "用户姓名、身份证号码、联系方式和地址遭入侵"
+   ],
+   [
+    "12月3日",
+    "UOB-Kay Hian",
+    "约9万5000名客户受影响；未发现未经授权交易"
+   ],
+   [
+    "12月1日",
+    "Azalea Investment Mgmt",
+    "约8万7000名投资者和债券持有人受影响"
+   ],
+   [
+    "11月25日",
+    "Rajah & Tann Singapore",
+    "2023年数据外泄，最多143,756人受影响；遭个人资料保护委员会罚款24万7000元"
+   ],
+   [
+    "11月25日",
+    "GMP Recruitment Services",
+    "勒索软件加密服务器上的个人资料；在个人资料保护委员会承诺书中披露"
+   ],
+   [
+    "11月21日",
+    "YMCA",
+    "Youth for Causes平台遭入侵，约1万3000人受影响"
+   ],
+   [
+    "11月13日",
+    "Our Second Nature",
+    "销售记录系统中的顾客资料外泄；不涉及银行卡资料"
+   ],
+   [
+    "11月12日",
+    "Agency for Integrated Care",
+    "约4,000名医护人员的资料外泄"
+   ],
+   [
+    "11月11日",
+    "Minmed Group",
+    "远程问诊和健康检查系统遭攻击；临床记录未受影响"
+   ],
+   [
+    "11月11日",
+    "Dementia Singapore",
+    "CARA SG应用用户资料可能外泄"
+   ],
+   [
+    "11月10日",
+    "SPH Media",
+    "五个系统遭攻击，9%的数据库受影响"
+   ],
+   [
+    "11月10日",
+    "SATS",
+    "Tappee订餐应用在第三方供应商处遭入侵"
+   ],
+   [
+    "11月9日",
+    "Fullerton Health",
+    "客工医疗计划服务器中约14万条记录遭入侵"
+   ],
+   [
+    "11月6日",
+    "M1",
+    "顾客姓名、身份证资料、联系方式和地址外泄；不涉及银行卡资料"
+   ],
+   [
+    "11月6日",
+    "Doctor Anywhere",
+    "顾客个人资料外泄；临床记录未受影响"
+   ],
+   [
+    "11月4日",
+    "Singapore Airlines",
+    "约4万6000条订票记录经Amadeus平台外泄"
+   ],
+   [
+    "11月3日",
+    "Moneysmart",
+    "IT系统遭入侵，新加坡和香港顾客资料受影响"
+   ],
+   [
+    "10月26日",
+    "KLP LLP",
+    "2024年勒索软件攻击，606,619人的资料面临风险；遭个人资料保护委员会罚款1万7500元"
+   ],
+   [
+    "10月26日",
+    "Courts",
+    "2022年勒索软件攻击，约94万7000名顾客和员工的资料面临风险；遭个人资料保护委员会罚款17万8000元"
+   ],
+   [
+    "10月26日",
+    "DCS Card Centre",
+    "外露的信用卡系统接口被利用，约2万2000人受影响"
+   ],
+   [
+    "10月24日",
+    "Alliance Medinet",
+    "约11万名会员的资料可能外泄"
+   ]
+  ],
+  "note": "根据截至2027年1月1日晚上6时8分（新加坡时间）的公开披露。日期为公布日期，人数为机构公布的数字"
+ },
+ "ms": {
+  "label": "Insiden siber Singapura",
+  "short": "Siber SG",
+  "intro": "64 organisasi, 6.0 juta+ rekod: insiden siber yang didedahkan di Singapura, 24 Okt 2026 hingga 1 Jan 2027",
+  "rows": [
+   [
+    "01 JAN",
+    "Singapore Counselling Centre",
+    "kira-kira 8,700 klien terjejas melalui platform tempahan; data ditawarkan untuk dijual dengan tuntutan tebusan, tidak dibayar"
+   ],
+   [
+    "31 DIS",
+    "Plaud",
+    "kemungkinan aktiviti tanpa kebenaran dalam sebahagian storan awannya; fail sesetengah pelanggan terjejas"
+   ],
+   [
+    "31 DIS",
+    "Toku",
+    "data peribadi dan kelayakan sistem disalin daripada beberapa sistem kumpulan"
+   ],
+   [
+    "31 DIS",
+    "Pick! Network",
+    "274 rekod bungkusan dan pemandu diakses"
+   ],
+   [
+    "31 DIS",
+    "MHC Medical Network",
+    "akses tanpa kebenaran ke aplikasi faedah kesihatan; data pemegang polisi Income Insurance mungkin terdedah"
+   ],
+   [
+    "31 DIS",
+    "Cordlife Group",
+    "akses tanpa kebenaran ke satu aplikasi perniagaan; kesan data masih disiasat"
+   ],
+   [
+    "30 DIS",
+    "Thomson Medical",
+    "akses tanpa kebenaran ke sistem IT masih disiasat; penjagaan pesakit tidak terjejas"
+   ],
+   [
+    "30 DIS",
+    "Singapore Police Force",
+    "lebih 200 orang terjejas selepas salah konfigurasi vendor mendedahkan dua e-perkhidmatan"
+   ],
+   [
+    "30 DIS",
+    "NTUC Health",
+    "kira-kira 4,000 profil mungkin terdedah dalam sistem pelawat rumah jagaan"
+   ],
+   [
+    "29 DIS",
+    "Advancer Global",
+    "kira-kira 8,000 individu mungkin terjejas oleh akses sistem tanpa kebenaran"
+   ],
+   [
+    "29 DIS",
+    "Action for AIDS",
+    "e-mel tebusan mendakwa data klien diambil; dakwaan masih disiasat"
+   ],
+   [
+    "29 DIS",
+    "Singapore Pools",
+    "kira-kira 494,000 orang terjejas dalam pelanggaran sistem pengesahan identiti"
+   ],
+   [
+    "29 DIS",
+    "Parkway Pantai (IHH)",
+    "akses tanpa kebenaran ke beberapa laman web kumpulan hospital; penjagaan pesakit diteruskan"
+   ],
+   [
+    "29 DIS",
+    "NTUC LearningHub",
+    "data pelajar mungkin disalin melalui pembekal pihak ketiga"
+   ],
+   [
+    "29 DIS",
+    "Endowus",
+    "fail klien dimuat turun menggunakan akses vendor Nightfall; tiada akses ke akaun klien ditemui"
+   ],
+   [
+    "27 DIS",
+    "CTC Travel",
+    "nombor WhatsApp syarikat menghantar spam dengan fail yang mungkin berniat jahat; laporan polis dibuat"
+   ],
+   [
+    "27 DIS",
+    "Maybank Singapore",
+    "kira-kira 1,160 pelanggan terjejas; S$227,000 dipindahkan tanpa kebenaran daripada 138 pelanggan, telah dibayar balik"
+   ],
+   [
+    "27 DIS",
+    "Wego",
+    "rekod tempahan hotel dilihat melalui kelemahan sistem, kini telah dibaiki"
+   ],
+   [
+    "26 DIS",
+    "Mount Alvernia Hospital",
+    "data kira-kira 12,300 pesakit mungkin diakses dalam portal perkhidmatan dalam talian"
+   ],
+   [
+    "24 DIS",
+    "NHG Health",
+    "kira-kira 1.1 juta orang terjejas oleh akses tanpa kebenaran ke sistem CRM"
+   ],
+   [
+    "22 DIS",
+    "CapitaStar (CapitaLand)",
+    "nama, e-mel dan nombor telefon bimbit ahli diakses; sesetengah eCapitaVoucher ditebus"
+   ],
+   [
+    "21 DIS",
+    "Aspial Lifestyle",
+    "maklumat pengguna aplikasi diekstrak; kesan data pelanggan masih dipastikan"
+   ],
+   [
+    "20 DIS",
+    "Rolex Singapore",
+    "data pelanggan dieksport daripada sistem yang dikendalikan ibu pejabatnya di Switzerland"
+   ],
+   [
+    "20 DIS",
+    "IKEA Singapore",
+    "data pengulas dimuat turun melalui platform ulasan Yotpo"
+   ],
+   [
+    "18 DIS",
+    "Seedly",
+    "data peribadi dan butiran akaun berpaut bekas pengguna penjejak perbelanjaan terdedah"
+   ],
+   [
+    "18 DIS",
+    "Nium (Instarem)",
+    "insiden keselamatan siber masih disiasat; syarikat berkata tiada dana atau data peribadi pelanggan terjejas"
+   ],
+   [
+    "18 DIS",
+    "Angra Wine & Spirit",
+    "akaun WhatsApp syarikat diambil alih dan digunakan untuk menghantar mesej kepada pelanggan, kini telah dipulihkan"
+   ],
+   [
+    "18 DIS",
+    "Beyond The Vines",
+    "butiran hubungan dan pesanan pelanggan terjejas melalui Yotpo"
+   ],
+   [
+    "18 DIS",
+    "MoneyMax",
+    "akses tanpa kebenaran ke pelayan tertentu; kesan data masih disiasat"
+   ],
+   [
+    "18 DIS",
+    "MyRepublic",
+    "data pelanggan mudah alih dan 18,450 rekod pelanggan jalur lebar disimpan dalam sistem vendor yang diceroboh"
+   ],
+   [
+    "18 DIS",
+    "Drinkies.sg",
+    "kira-kira 38,000 pelanggan terjejas oleh akses storan awan tanpa kebenaran"
+   ],
+   [
+    "17 DIS",
+    "Robinsons",
+    "butiran hubungan dan pesanan pelanggan dimuat turun melalui Yotpo"
+   ],
+   [
+    "16 DIS",
+    "Chan Brothers",
+    "kira-kira 80,000 pelanggan terjejas, termasuk butiran pasport, melalui pelayan pihak ketiga"
+   ],
+   [
+    "16 DIS",
+    "Swee Lee",
+    "butiran hubungan pelanggan dimuat turun melalui pembekal perkhidmatan"
+   ],
+   [
+    "15 DIS",
+    "Koufu (EAT app)",
+    "sandaran arkib data aplikasi Eat diakses di bekas vendor IT"
+   ],
+   [
+    "14 DIS",
+    "Parking.sg",
+    "lebih 47,800 rekod letak kereta diakses melalui perkhidmatan log masuk pihak ketiga yang salah konfigurasi"
+   ],
+   [
+    "13 DIS",
+    "Sgcarmart / MyCarForum",
+    "rekod keahlian yang dikongsi mungkin diakses; kata laluan ditetapkan semula"
+   ],
+   [
+    "10 DIS",
+    "James Cook University",
+    "butiran hubungan dan pengenalan pelajar Singapura terdedah"
+   ],
+   [
+    "10 DIS",
+    "Changi Airport Group",
+    "data 1.7 juta penumpang diambil, termasuk maklumat pasport"
+   ],
+   [
+    "09 DIS",
+    "Atlas Kitchen",
+    "rekod pesanan 340,000 pelanggan restoran terjejas merentasi 74 akaun peniaga"
+   ],
+   [
+    "06 DIS",
+    "iChange (Intraco)",
+    "akses pelayan tanpa kebenaran mengganggu perkhidmatan dalam talian; kesan data masih disiasat"
+   ],
+   [
+    "04 DIS",
+    "Secura Group",
+    "butiran 1,506 pemegang saham disiarkan selepas pelanggaran di bekas pemeriksa undi"
+   ],
+   [
+    "04 DIS",
+    "The Assembly Place",
+    "akses tanpa kebenaran ke laman web asrama pelajar Campus miliknya"
+   ],
+   [
+    "03 DIS",
+    "Zero1",
+    "nama, NRIC, butiran hubungan dan alamat pelanggan terjejas"
+   ],
+   [
+    "03 DIS",
+    "UOB-Kay Hian",
+    "kira-kira 95,000 klien terjejas; tiada transaksi tanpa kebenaran ditemui"
+   ],
+   [
+    "01 DIS",
+    "Azalea Investment Mgmt",
+    "kira-kira 87,000 pelabur dan pemegang bon terjejas"
+   ],
+   [
+    "25 NOV",
+    "Rajah & Tann Singapore",
+    "sehingga 143,756 orang terjejas dalam pelanggaran 2023; didenda S$247,000 oleh PDPC"
+   ],
+   [
+    "25 NOV",
+    "GMP Recruitment Services",
+    "perisian tebusan menyulitkan data peribadi dalam pelayannya; didedahkan dalam aku janji PDPC"
+   ],
+   [
+    "21 NOV",
+    "YMCA",
+    "kira-kira 13,000 terjejas dalam pelanggaran portal Youth for Causes"
+   ],
+   [
+    "13 NOV",
+    "Our Second Nature",
+    "data pelanggan terdedah dalam sistem rekod jualan; tiada butiran kad"
+   ],
+   [
+    "12 NOV",
+    "Agency for Integrated Care",
+    "data kira-kira 4,000 kakitangan penjagaan kesihatan terdedah"
+   ],
+   [
+    "11 NOV",
+    "Minmed Group",
+    "sistem telekonsultasi dan saringan kesihatan diserang; rekod klinikal tidak terjejas"
+   ],
+   [
+    "11 NOV",
+    "Dementia Singapore",
+    "butiran pengguna aplikasi CARA SG mungkin terdedah"
+   ],
+   [
+    "10 NOV",
+    "SPH Media",
+    "lima sistem diserang, 9% pangkalan data terjejas"
+   ],
+   [
+    "10 NOV",
+    "SATS",
+    "aplikasi pesanan makanan Tappee diceroboh di vendor pihak ketiga"
+   ],
+   [
+    "09 NOV",
+    "Fullerton Health",
+    "kira-kira 140,000 rekod dalam pelayan pelan penjagaan pekerja asing terjejas"
+   ],
+   [
+    "06 NOV",
+    "M1",
+    "nama pelanggan, butiran kad pengenalan, hubungan dan alamat bocor; tiada butiran kad bank"
+   ],
+   [
+    "06 NOV",
+    "Doctor Anywhere",
+    "data peribadi pelanggan bocor; rekod klinikal tidak terjejas"
+   ],
+   [
+    "04 NOV",
+    "Singapore Airlines",
+    "kira-kira 46,000 rekod tempahan terdedah melalui platform Amadeus"
+   ],
+   [
+    "03 NOV",
+    "Moneysmart",
+    "data pelanggan Singapura dan Hong Kong terjejas dalam pelanggaran sistem IT"
+   ],
+   [
+    "26 OKT",
+    "KLP LLP",
+    "data 606,619 orang berisiko dalam serangan perisian tebusan 2024; didenda S$17,500 oleh PDPC"
+   ],
+   [
+    "26 OKT",
+    "Courts",
+    "data kira-kira 947,000 pelanggan dan kakitangan berisiko dalam serangan perisian tebusan 2022; didenda S$178,000 oleh PDPC"
+   ],
+   [
+    "26 OKT",
+    "DCS Card Centre",
+    "kira-kira 22,000 terjejas selepas API sistem kad yang terdedah dieksploitasi"
+   ],
+   [
+    "24 OKT",
+    "Alliance Medinet",
+    "butiran kira-kira 110,000 ahli mungkin terdedah"
+   ]
+  ],
+  "note": "Berdasarkan pendedahan awam setakat 1 Jan 2027, 6.08 petang (waktu Singapura). Tarikh ialah tarikh pendedahan. Jumlah seperti yang dilaporkan oleh organisasi"
+ }
 }

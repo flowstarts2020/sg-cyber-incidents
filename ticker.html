@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Singapore cyber incidents ticker</title>
-<meta name="description" content="Every cyber incident disclosed in Singapore since 24 October 2026, as a list and a scrolling ticker. Add ?overlay=1 for the scrolling bar alone on a transparent background.">
+<meta name="description" content="Every cyber incident disclosed in Singapore since 24 October 2026, as a list and a scrolling ticker. Add ?overlay=1 for the scrolling bar alone on a transparent background, and ?lang=zh or ?lang=ms for Chinese or Malay.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;background:transparent}
-.list body{background:#070b18;color:#fff;font:16px/1.5 Inter,Arial,sans-serif;color-scheme:dark}
+.list body{background:#070b18;color:#fff;font:16px/1.5 Inter,"Noto Sans SC",Arial,sans-serif;color-scheme:dark}
 html:not(.list) body{height:100vh;overflow:hidden}
 html:not(.list) main{display:none}
 main{max-width:1000px;margin:0 auto;padding:32px 20px 80px}
@@ -21,6 +21,9 @@ ul{list-style:none;margin:0;padding:0}
 li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid #26304d}
 li>b{color:#9fabc8;font-weight:500;white-space:nowrap}
 li.new,li.new>b{color:#ff6b78}
+#langs{display:flex;gap:8px;margin:0 0 20px}
+#langs a{padding:6px 12px;border:1px solid #3a4666;border-radius:999px;color:#c3cbe0;text-decoration:none;font-weight:600;font-size:14px}
+#langs a[aria-current]{background:#fff;color:#070b18;border-color:#fff}
 #note{margin-top:28px;font-size:14px}
 </style>
 <script>
@@ -30,38 +33,65 @@ if (!window.obsstudio && !new URLSearchParams(location.search).has("overlay")) d
 </head>
 <body>
 <main>
-<h1>Singapore cyber incidents</h1>
+<nav id="langs" aria-label="Language"><a data-l="en" lang="en">English</a><a data-l="zh" lang="zh-Hans">中文</a><a data-l="ms" lang="ms">Bahasa Melayu</a></nav>
+<h1 id="h">Singapore cyber incidents</h1>
 <p id="intro">Loading the incidents…</p>
-<p><a href="./">See the full tracker</a> for the details of each incident.</p>
+<p id="more"><a href="./">See the full tracker</a> for the details of each incident.</p>
 <div id="months"></div>
 <p id="note"></p>
 </main>
 <script>
 {
-  const MONTHS = { JAN: "January", FEB: "February", MAR: "March", APR: "April", MAY: "May", JUN: "June", JUL: "July", AUG: "August", SEP: "September", OCT: "October", NOV: "November", DEC: "December" };
+  const L = {
+    en: { title: "Singapore cyber incidents", loading: "Loading the incidents…", pre: "", link: "See the full tracker", post: " for the details of each incident.",
+          months: ["January","February","March","April","May","June","July","August","September","October","November","December"],
+          head: (m, n) => `${m}: ${n} ${n === 1 ? "incident" : "incidents"}` },
+    zh: { title: "新加坡网络安全事件", loading: "正在加载事件…", pre: "", link: "查看完整追踪器", post: "，了解每宗事件的详情。",
+          months: ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],
+          head: (m, n) => `${m}：${n}宗事件` },
+    ms: { title: "Insiden siber Singapura", loading: "Memuatkan insiden…", pre: "", link: "Lihat penjejak penuh", post: " untuk butiran setiap insiden.",
+          months: ["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"],
+          head: (m, n) => `${m}: ${n} insiden` },
+  };
+  const MON = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+  const q = new URLSearchParams(location.search);
+  const want = (q.get("lang") || "en").toLowerCase(), l = L[want] ? want : "en", t = L[l];
+  document.documentElement.lang = l === "zh" ? "zh-Hans" : l;
   const $ = id => document.getElementById(id);
   const make = (tag, text) => { const e = document.createElement(tag); e.textContent = text || ""; return e; };
+  document.title = t.title;
+  $("h").textContent = t.title;
+  $("intro").textContent = t.loading;
+  const a = make("a", t.link); a.href = "./" + (l === "en" ? "" : "?lang=" + l);
+  $("more").replaceChildren(t.pre, a, t.post);
+  // Language links keep the other options (latest, speed) in the address
+  for (const b of document.querySelectorAll("#langs a")) {
+    const u = new URL(location.href);
+    if (b.dataset.l === "en") u.searchParams.delete("lang"); else u.searchParams.set("lang", b.dataset.l);
+    b.href = u.search ? u.search : location.pathname;
+    if (b.dataset.l === l) b.setAttribute("aria-current", "true");
+  }
   addEventListener("ticker-data", e => {
-    const d = e.detail, groups = new Map(), newest = d.items[0].slice(0, 6);   // latest disclosure date, shown in red
-    for (const item of d.items) {
-      const date = item.slice(0, 6), m = date.slice(3);
+    const d = e.detail, groups = new Map(), newest = d.dates[0];   // latest disclosure date, shown in red
+    const colon = d.lang === "zh" ? "：" : ": ";
+    d.rows.forEach(([date, org, text], i) => {
+      const m = d.dates[i].slice(3);
       if (!groups.has(m)) groups.set(m, []);
-      const text = item.slice(item.indexOf(" – ") + 3), cut = text.indexOf(": ");
       const li = make("li"), body = make("span");
-      body.append(make("strong", text.slice(0, cut)), text.slice(cut));
-      if (date === newest) li.className = "new";
+      body.append(make("strong", org), colon + text);
+      if (d.dates[i] === newest) li.className = "new";
       li.append(make("b", date), body);
       groups.get(m).push(li);
-    }
+    });
     $("intro").textContent = d.intro;
     $("note").textContent = d.note;
     $("months").replaceChildren(...[...groups].flatMap(([m, lis]) => {
       const ul = make("ul"); ul.append(...lis);
-      return [make("h2", `${MONTHS[m]}: ${lis.length} ${lis.length === 1 ? "incident" : "incidents"}`), ul];
+      return [make("h2", t.head(t.months[MON.indexOf(m)], lis.length)), ul];
     }));
   });
 }
 </script>
-<script src="ticker.js?v=3"></script>
+<script src="ticker.js?v=4"></script>
 </body>
 </html>
