@@ -39,6 +39,8 @@ A scrolling bar of headlines, one per organisation, newest first. It runs along 
 - **Over a video or stream:** in OBS Studio, add a Browser source, paste the bar-only link and set the size to 1920 x 1080. The background is transparent.
 - **Options:** `latest=10` scrolls only the newest 10 incidents, and `speed=180` scrolls faster (the default is 120). For example: `ticker.html?overlay=1&latest=10&speed=180`.
 
+Incidents from the latest disclosure date are shown in red.
+
 An open ticker checks for new headlines every 5 minutes, so there is no need to refresh it.
 
 ## How it updates

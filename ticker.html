@@ -5,20 +5,23 @@
 <title>Singapore cyber incidents ticker</title>
 <meta name="description" content="Every cyber incident disclosed in Singapore since 24 October 2026, as a list and a scrolling ticker. Add ?overlay=1 for the scrolling bar alone on a transparent background.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;background:transparent}
-.list body{background:#070b18;color:#fff;font:17px/1.5 Inter,Arial,sans-serif;color-scheme:dark}
+.list body{background:#070b18;color:#fff;font:16px/1.5 Inter,Arial,sans-serif;color-scheme:dark}
 html:not(.list) body{height:100vh;overflow:hidden}
 html:not(.list) main{display:none}
-main{max-width:1000px;margin:0 auto;padding:36px 20px 150px}
-h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 12px}
-h2{font-size:22px;margin:34px 0 8px}
+main{max-width:1000px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:clamp(28px,4vw,38px);line-height:1.15;margin:0 0 12px}
+h2{font-size:19px;margin:28px 0 6px}
 p{margin:0 0 8px;color:#c3cbe0}
 a{color:#8db6ff}
 ul{list-style:none;margin:0;padding:0}
-li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid #26304d}
-li>b{color:#ff7480;white-space:nowrap}
-#note{margin-top:28px;font-size:15px}
+li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid #26304d}
+li>b{color:#9fabc8;font-weight:500;white-space:nowrap}
+li.new,li.new>b{color:#ff6b78}
+#note{margin-top:28px;font-size:14px}
 </style>
 <script>
 // The list is left out inside OBS Studio, or with ?overlay=1, so only the scrolling bar shows
@@ -39,13 +42,14 @@ if (!window.obsstudio && !new URLSearchParams(location.search).has("overlay")) d
   const $ = id => document.getElementById(id);
   const make = (tag, text) => { const e = document.createElement(tag); e.textContent = text || ""; return e; };
   addEventListener("ticker-data", e => {
-    const d = e.detail, groups = new Map();
+    const d = e.detail, groups = new Map(), newest = d.items[0].slice(0, 6);   // latest disclosure date, shown in red
     for (const item of d.items) {
       const date = item.slice(0, 6), m = date.slice(3);
       if (!groups.has(m)) groups.set(m, []);
       const text = item.slice(item.indexOf(" – ") + 3), cut = text.indexOf(": ");
       const li = make("li"), body = make("span");
       body.append(make("strong", text.slice(0, cut)), text.slice(cut));
+      if (date === newest) li.className = "new";
       li.append(make("b", date), body);
       groups.get(m).push(li);
     }
@@ -58,6 +62,6 @@ if (!window.obsstudio && !new URLSearchParams(location.search).has("overlay")) d
   });
 }
 </script>
-<script src="ticker.js?v=2"></script>
+<script src="ticker.js?v=3"></script>
 </body>
 </html>

@@ -81,7 +81,7 @@ setLang(start);
 addEventListener('resize',fit);addEventListener('load',fit);
 }}
 </script>
-<script src="ticker.js" defer></script>
+<script src="ticker.js?v=3" defer></script>
 </body></html>'''
 (D / "live.html").write_text(page)
 print("live.html written", stamp)

@@ -7,17 +7,21 @@
   const latest = Math.max(0, parseInt(q.get("latest"), 10) || 0);             // 0 = all
   const css = document.createElement("style");
   css.textContent = `
-  #tk{position:fixed;left:0;right:0;bottom:0;z-index:20;font-family:Inter,Arial,sans-serif;color:#111;border-left:12px solid #c8102e}
-  #tk .n{background:#fff;font-weight:700;font-size:20px;line-height:1.2;padding:8px 52px 8px 16px}
-  #tk .v{background:#e4e4e4;overflow:hidden;white-space:nowrap}
+  #tk{--f:15px;position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:stretch;background:#fff;color:#1a1f2b;border-top:1px solid #d5d9e2;font:500 var(--f)/1.3 Inter,"Segoe UI",Arial,sans-serif}
+  #tk .n{flex:none;display:flex;align-items:center;background:#0b1430;color:#fff;font-weight:600;font-size:.87em;padding:0 14px;white-space:nowrap}
+  #tk .n .s{display:none}
+  #tk .v{flex:1;min-width:0;overflow:hidden;white-space:nowrap}
   #tk .t{display:inline-flex;will-change:transform}
   #tk .t:hover{animation-play-state:paused!important}
   #tk .g{display:flex;flex:none}
-  #tk .i{font-size:20px;line-height:1.3;padding:9px 0;white-space:pre}
-  #tk .i::after{content:"\\\\";color:#c8102e;font-weight:900;margin:0 20px}
-  #tk button{position:absolute;top:0;right:0;width:44px;height:40px;border:0;background:transparent;color:#111;font:700 22px/1 Arial,sans-serif;cursor:pointer}
-  [data-ticker-only] #tk .n{font-size:28px}[data-ticker-only] #tk .i{font-size:26px}
-  @media(max-width:600px){#tk .n{font-size:15px;padding-block:10px}#tk .i{font-size:16px}}
+  #tk .i{padding:.5em 0;white-space:pre}
+  #tk .i b{font-weight:700}
+  #tk .i::after{content:"\\2022";color:#9aa3b5;margin:0 1em}
+  #tk .tk-new{color:#c8102e}
+  #tk button{flex:none;width:40px;border:0;background:transparent;color:#4a5265;font:500 20px/1 Arial,sans-serif;cursor:pointer}
+  [data-ticker-only] #tk{--f:17px}
+  [data-ticker-only]:not(.list) #tk{--f:24px}
+  @media(max-width:600px){#tk,[data-ticker-only].list #tk{--f:14px}#tk .n{padding:0 10px}#tk .n .l{display:none}#tk .n .s{display:inline}}
   @keyframes tk{to{transform:translateX(-50%)}}
   @media(prefers-reduced-motion:reduce){#tk .v{overflow-x:auto}#tk .t{animation:none!important}}`;
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
@@ -26,12 +30,19 @@
   function build() {
     if (!data || !bar) return;
     width = innerWidth;
-    name.textContent = data.name;
+    name.replaceChildren(el("span", "l", "Singapore cyber incidents"), el("span", "s", "SG cyber"));
+    const newest = data.items[0].slice(0, 6);   // the latest disclosure date; its incidents are shown in red
+    const headline = m => {
+      const at = m.indexOf(" – "), cut = m.indexOf(": ", at);
+      const e = el("span", m.startsWith(newest) ? "i tk-new" : "i");
+      e.append(m.slice(0, at) + "  ", el("b", "", m.slice(at + 3, cut)), m.slice(cut));
+      return e;
+    };
     const items = latest ? data.items.slice(0, latest) : data.items;
     const g = el("div", "g");
     track.style.animation = "none";
     track.replaceChildren(g);
-    do { for (const m of [data.intro, ...items, data.note]) g.append(el("span", "i", m)); }
+    do { g.append(el("span", "i", data.intro), ...items.map(headline), el("span", "i", data.note)); }
     while (g.offsetWidth < innerWidth && g.children.length < 400);
     const copy = g.cloneNode(true);
     copy.setAttribute("aria-hidden", "true");
