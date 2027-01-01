@@ -427,9 +427,15 @@ TR = {
  'Unauthorised access to some group systems, which began on 30 Dec: servers running an older version of its contact centre platform and a cloud account. Personal data and system credentials were copied. Two customers known so far to be affected have been notified. Several servers taken offline and exposed credentials being replaced; investigation with its cloud provider at an early stage.':
   ("部分集团系统遭未经授权访问，始于12月30日：涉及运行旧版联络中心平台的服务器及一个云端账户。个人资料和系统凭证被复制。已通知目前所知受影响的两名客户。数台服务器已下线，外泄的凭证正在更换；与云服务供应商的调查处于初期阶段。",
    "Akses tanpa kebenaran ke beberapa sistem kumpulan, bermula pada 30 Dis: pelayan yang menjalankan versi lama platform pusat hubungannya dan satu akaun awan. Data peribadi dan bukti kelayakan sistem telah disalin. Dua pelanggan yang setakat ini diketahui terjejas telah dimaklumkan. Beberapa pelayan diputuskan dan bukti kelayakan yang terdedah sedang diganti; siasatan bersama penyedia awannya di peringkat awal."),
- 'Added Toku (31 Dec): the Catalist-listed customer experience platform said in an SGX filing that personal data and system credentials were copied after unauthorised access to servers running an older version of its contact centre platform and a cloud account; two customers known so far to be affected have been notified. Now 62 organisations.':
-  ("新增Toku（12月31日）：这家在凯利板上市的客户体验平台在新交所文件中表示，运行旧版联络中心平台的服务器及一个云端账户遭未经授权访问后，个人资料和系统凭证被复制；已通知目前所知受影响的两名客户。现共62家机构。",
-   "Ditambah Toku (31 Dis): platform pengalaman pelanggan tersenarai di Catalist itu berkata dalam pemfailan SGX bahawa data peribadi dan bukti kelayakan sistem telah disalin selepas akses tanpa kebenaran ke pelayan yang menjalankan versi lama platform pusat hubungannya dan satu akaun awan; dua pelanggan yang setakat ini diketahui terjejas telah dimaklumkan. Kini 62 organisasi."),
+ 'AI note-taking platform (Asia-Pacific HQ in Singapore)':
+  ('AI笔记平台（亚太总部设在新加坡）',
+   'Platform pengambilan nota AI (ibu pejabat Asia Pasifik di Singapura)'),
+ 'Found potential unauthorised activity in a limited part of its AWS cloud storage on 15 Dec; files belonging to some customers were affected. Access shut down and remediated; law enforcement notified and independent experts engaged. No evidence the data has been misused. Affected customers being told by email from 31 Dec; devices and operations unaffected.':
+  ('12月15日发现其AWS云端存储的有限部分出现疑似未经授权活动；部分客户的文件受影响。已切断访问并完成补救；已通知执法机构并聘请独立专家。目前没有证据显示数据遭滥用。自12月31日起以电邮通知受影响客户；设备及运营未受影响。',
+   'Menemui aktiviti tanpa kebenaran yang disyaki dalam sebahagian terhad storan awan AWS miliknya pada 15 Dis; fail milik sebilangan pelanggan terjejas. Akses telah disekat dan dipulihkan; pihak penguat kuasa undang-undang dimaklumkan dan pakar bebas dilantik. Tiada bukti data itu telah disalah guna. Pelanggan terjejas dimaklumkan melalui e-mel mulai 31 Dis; peranti dan operasi tidak terjejas.'),
+ 'Added late Plaud (disclosed 31 Dec; found late): the AI note-taking start-up, which has its Asia-Pacific headquarters in Singapore, said it found potential unauthorised activity in a limited part of its AWS cloud storage on 15 Dec, affecting files of some customers; access has been shut down and affected customers are being notified. Now 63 organisations.':
+  ('补录Plaud（12月31日披露；较迟发现）：这家亚太总部设在新加坡的AI笔记初创公司表示，12月15日发现其AWS云端存储的有限部分出现疑似未经授权活动，部分客户的文件受影响；已切断访问，并正通知受影响客户。现共63家机构。',
+   'Ditambah lewat Plaud (didedahkan 31 Dis; ditemui lewat): syarikat permulaan pengambilan nota AI yang beribu pejabat Asia Pasifik di Singapura itu berkata ia menemui aktiviti tanpa kebenaran yang disyaki dalam sebahagian terhad storan awan AWS miliknya pada 15 Dis, menjejaskan fail sebilangan pelanggan; akses telah disekat dan pelanggan terjejas sedang dimaklumkan. Kini 63 organisasi.'),
 }
 
 UI = {  # live-page banner (live.py)

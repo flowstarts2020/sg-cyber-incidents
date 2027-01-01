@@ -43,7 +43,7 @@ Flag an organisation (`1`) only when it is a major operator in one of Singapore'
 
 Keep labels to about 16 characters; column widths are set per zone in `ZONES`, so widen a column if a label is cut off. Drop "Singapore" where the context makes it obvious (SIA, IKEA, Rolex) and use common short names (AIC, JCU Singapore).
 
-## Current classification (53 organisations)
+## Current classification (63 organisations)
 
 | Organisation | Sector | Key | Label | Type | CII sector |
 |---|---|---|---|---|---|
@@ -96,6 +96,7 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | CapitaStar (CapitaLand) | Digital platforms | `dig` | CapitaStar | Large enterprise / MNC (`L`) |  |
 | Pick! Network | Digital platforms | `dig` | Pick! Network | Public sector (`P`) (IMDA subsidiary; parcel locker network platform shared by delivery companies) |  |
 | Toku | Digital platforms | `dig` | Toku | SME (`S`) (SGX Catalist-listed; revenue about US$32M in FY2024, from its IPO materials) |  |
+| Plaud | Digital platforms | `dig` | Plaud | Start-up (`SU`) (venture-backed AI note-taking company; Asia-Pacific HQ in Singapore) |  |
 | The Assembly Place | Travel & hospitality | `trv` | Assembly Place | SME (`S`) (estimated) |  |
 | Chan Brothers | Travel & hospitality | `trv` | Chan Brothers | Large enterprise / MNC (`L`) (estimated) |  |
 | CTC Travel | Travel & hospitality | `trv` | CTC Travel | Large enterprise / MNC (`L`) (estimated) |  |
