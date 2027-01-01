@@ -60,6 +60,7 @@
       const d = JSON.parse(text);
       if (!Array.isArray(d.items) || !d.items.length) return;
       seen = text; data = d;
+      dispatchEvent(new CustomEvent("ticker-data", { detail: d }));   // ticker.html lists the incidents from this
       if (!bar) show();
       build();
     } catch (e) { /* keep showing the last good headlines */ }

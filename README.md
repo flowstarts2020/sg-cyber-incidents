@@ -31,11 +31,13 @@ A live, auto-updating infographic of cyber incidents and data breaches publicly 
 
 A scrolling bar of headlines, one per organisation, newest first. It runs along the bottom of the live page and on its own page:
 
-**Ticker only:** https://flowstarts2020.github.io/sg-cyber-incidents/ticker.html
+**Ticker page:** https://flowstarts2020.github.io/sg-cyber-incidents/ticker.html (every incident as a list, with the bar scrolling below it)
+
+**Bar only:** https://flowstarts2020.github.io/sg-cyber-incidents/ticker.html?overlay=1
 
 - **On a screen:** open the link and press F11 for full screen.
-- **Over a video or stream:** in OBS Studio, add a Browser source, paste the link and set the size to 1920 x 1080. The background is transparent.
-- **Options:** `?latest=10` shows only the newest 10 incidents, and `?speed=180` scrolls faster (the default is 120). Use both as `?latest=10&speed=180`.
+- **Over a video or stream:** in OBS Studio, add a Browser source, paste the bar-only link and set the size to 1920 x 1080. The background is transparent.
+- **Options:** `latest=10` scrolls only the newest 10 incidents, and `speed=180` scrolls faster (the default is 120). For example: `ticker.html?overlay=1&latest=10&speed=180`.
 
 An open ticker checks for new headlines every 5 minutes, so there is no need to refresh it.
 

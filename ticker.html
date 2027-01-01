@@ -3,11 +3,61 @@
 <head>
 <meta charset="utf-8">
 <title>Singapore cyber incidents ticker</title>
-<meta name="description" content="Scrolling ticker of cyber incidents disclosed in Singapore since 24 October 2026. Add ?latest=10 for the newest 10 only, or ?speed=180 to scroll faster.">
+<meta name="description" content="Every cyber incident disclosed in Singapore since 24 October 2026, as a list and a scrolling ticker. Add ?overlay=1 for the scrolling bar alone on a transparent background.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>html,body{margin:0;height:100%;overflow:hidden;background:transparent}</style>
+<style>
+html,body{margin:0;background:transparent}
+.list body{background:#070b18;color:#fff;font:17px/1.5 Inter,Arial,sans-serif;color-scheme:dark}
+html:not(.list) body{height:100vh;overflow:hidden}
+html:not(.list) main{display:none}
+main{max-width:1000px;margin:0 auto;padding:36px 20px 150px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 12px}
+h2{font-size:22px;margin:34px 0 8px}
+p{margin:0 0 8px;color:#c3cbe0}
+a{color:#8db6ff}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:11px 0;border-top:1px solid #26304d}
+li>b{color:#ff7480;white-space:nowrap}
+#note{margin-top:28px;font-size:15px}
+</style>
+<script>
+// The list is left out inside OBS Studio, or with ?overlay=1, so only the scrolling bar shows
+if (!window.obsstudio && !new URLSearchParams(location.search).has("overlay")) document.documentElement.classList.add("list");
+</script>
 </head>
 <body>
+<main>
+<h1>Singapore cyber incidents</h1>
+<p id="intro">Loading the incidents…</p>
+<p><a href="./">See the full tracker</a> for the details of each incident.</p>
+<div id="months"></div>
+<p id="note"></p>
+</main>
+<script>
+{
+  const MONTHS = { JAN: "January", FEB: "February", MAR: "March", APR: "April", MAY: "May", JUN: "June", JUL: "July", AUG: "August", SEP: "September", OCT: "October", NOV: "November", DEC: "December" };
+  const $ = id => document.getElementById(id);
+  const make = (tag, text) => { const e = document.createElement(tag); e.textContent = text || ""; return e; };
+  addEventListener("ticker-data", e => {
+    const d = e.detail, groups = new Map();
+    for (const item of d.items) {
+      const date = item.slice(0, 6), m = date.slice(3);
+      if (!groups.has(m)) groups.set(m, []);
+      const text = item.slice(item.indexOf(" – ") + 3), cut = text.indexOf(": ");
+      const li = make("li"), body = make("span");
+      body.append(make("strong", text.slice(0, cut)), text.slice(cut));
+      li.append(make("b", date), body);
+      groups.get(m).push(li);
+    }
+    $("intro").textContent = d.intro;
+    $("note").textContent = d.note;
+    $("months").replaceChildren(...[...groups].flatMap(([m, lis]) => {
+      const ul = make("ul"); ul.append(...lis);
+      return [make("h2", `${MONTHS[m]}: ${lis.length} ${lis.length === 1 ? "incident" : "incidents"}`), ul];
+    }));
+  });
+}
+</script>
 <script src="ticker.js"></script>
 </body>
 </html>
