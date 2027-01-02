@@ -1,7 +1,8 @@
 {
  "name": "SINGAPORE CYBER INCIDENTS",
- "intro": "65 organisations, 6.0M+ records: cyber incidents disclosed in Singapore, 24 Oct 2026 to 1 Jan 2027",
+ "intro": "66 organisations, 6.0M+ records: cyber incidents disclosed in Singapore, 24 Oct 2026 to 2 Jan 2027",
  "items": [
+  "02 JAN – SimplyGo: 10 accounts accessed, transactions blocked, no funds lost; about 12,600 NSF concession card photos accessed",
   "01 JAN – PEM Confinement Nanny Agency: hackers stole client data; NRIC numbers, addresses and due dates may be involved; bank details not leaked",
   "01 JAN – Singapore Counselling Centre: about 8,700 clients affected via booking platform; data offered for sale with ransom demand, not paid",
   "31 DEC – Plaud: unauthorised access to part of its cloud storage; some customers' recordings, transcripts and AI summaries accessed",
@@ -68,8 +69,9 @@
   "26 OCT – DCS Card Centre: about 22,000 affected after exposed card system APIs were exploited",
   "24 OCT – Alliance Medinet: about 110,000 members' details potentially exposed"
  ],
- "note": "Based on public disclosures as at 2 Jan 2027, 9.08pm SGT. Dates are disclosure dates. Counts are as reported by organisations",
+ "note": "Based on public disclosures as at 2 Jan 2027, 11.42pm SGT. Dates are disclosure dates. Counts are as reported by organisations",
  "dates": [
+  "02 JAN",
   "01 JAN",
   "01 JAN",
   "31 DEC",
@@ -137,6 +139,11 @@
   "24 OCT"
  ],
  "rows": [
+  [
+   "02 JAN",
+   "SimplyGo",
+   "10 accounts accessed, transactions blocked, no funds lost; about 12,600 NSF concession card photos accessed"
+  ],
   [
    "01 JAN",
    "PEM Confinement Nanny Agency",
@@ -468,8 +475,13 @@
  "zh": {
   "label": "新加坡网络安全事件",
   "short": "新加坡网安",
-  "intro": "65家机构，600万+条记录：2026年10月24日至2027年1月1日在新加坡公布的网络安全事件",
+  "intro": "66家机构，600万+条记录：2026年10月24日至2027年1月2日在新加坡公布的网络安全事件",
   "rows": [
+   [
+    "1月2日",
+    "SimplyGo",
+    "10个账户遭访问，交易被拦截，无资金损失；约1万2600张全职国民服役人员优惠卡照片遭访问"
+   ],
    [
     "1月1日",
     "PEM Confinement Nanny Agency",
@@ -796,13 +808,18 @@
     "约11万名会员的资料可能外泄"
    ]
   ],
-  "note": "根据截至2027年1月2日晚上9时8分（新加坡时间）的公开披露。日期为公布日期，人数为机构公布的数字"
+  "note": "根据截至2027年1月2日晚上11时42分（新加坡时间）的公开披露。日期为公布日期，人数为机构公布的数字"
  },
  "ms": {
   "label": "Insiden siber Singapura",
   "short": "Siber SG",
-  "intro": "65 organisasi, 6.0 juta+ rekod: insiden siber yang didedahkan di Singapura, 24 Okt 2026 hingga 1 Jan 2027",
+  "intro": "66 organisasi, 6.0 juta+ rekod: insiden siber yang didedahkan di Singapura, 24 Okt 2026 hingga 2 Jan 2027",
   "rows": [
+   [
+    "02 JAN",
+    "SimplyGo",
+    "10 akaun diakses, transaksi disekat, tiada dana hilang; kira-kira 12,600 foto kad konsesi NSF diakses"
+   ],
    [
     "01 JAN",
     "PEM Confinement Nanny Agency",
@@ -1129,6 +1146,6 @@
     "butiran kira-kira 110,000 ahli mungkin terdedah"
    ]
   ],
-  "note": "Berdasarkan pendedahan awam setakat 2 Jan 2027, 9.08 malam (waktu Singapura). Tarikh ialah tarikh pendedahan. Jumlah seperti yang dilaporkan oleh organisasi"
+  "note": "Berdasarkan pendedahan awam setakat 2 Jan 2027, 11.42 malam (waktu Singapura). Tarikh ialah tarikh pendedahan. Jumlah seperti yang dilaporkan oleh organisasi"
  }
 }

@@ -43,7 +43,7 @@ Flag an organisation (`1`) only when it is a major operator in one of Singapore'
 
 Keep labels to about 16 characters; column widths are set per zone in `ZONES`, so widen a column if a label is cut off. Drop "Singapore" where the context makes it obvious (SIA, IKEA, Rolex) and use common short names (AIC, JCU Singapore).
 
-## Current classification (64 organisations)
+## Current classification (66 organisations)
 
 | Organisation | Sector | Key | Label | Type | CII sector |
 |---|---|---|---|---|---|
@@ -93,6 +93,7 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | SATS | Aviation & transport | `avi` | SATS | Large enterprise / MNC (`L`) | Yes |
 | Changi Airport Group | Aviation & transport | `avi` | Changi Airport | Large enterprise / MNC (`L`) | Yes |
 | Parking.sg | Aviation & transport | `avi` | Parking.sg | Public sector (`P`) |  |
+| SimplyGo | Aviation & transport | `avi` | SimplyGo | Public sector (`P`) (LTA subsidiary; public transport fare system) | Yes (land transport) |
 | Atlas Kitchen | Digital platforms | `dig` | Atlas Kitchen | Start-up (`SU`) |  |
 | Sgcarmart / MyCarForum | Digital platforms | `dig` | Sgcarmart | Start-up (`SU`) |  |
 | CapitaStar (CapitaLand) | Digital platforms | `dig` | CapitaStar | Large enterprise / MNC (`L`) |  |
