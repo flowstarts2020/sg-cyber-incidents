@@ -67,7 +67,7 @@
   "26 OCT – DCS Card Centre: about 22,000 affected after exposed card system APIs were exploited",
   "24 OCT – Alliance Medinet: about 110,000 members' details potentially exposed"
  ],
- "note": "Based on public disclosures as at 2 Jan 2027, 8.24am SGT. Dates are disclosure dates. Counts are as reported by organisations",
+ "note": "Based on public disclosures as at 2 Jan 2027, 9.08am SGT. Dates are disclosure dates. Counts are as reported by organisations",
  "dates": [
   "01 JAN",
   "31 DEC",
@@ -784,7 +784,7 @@
     "约11万名会员的资料可能外泄"
    ]
   ],
-  "note": "根据截至2027年1月2日上午8时24分（新加坡时间）的公开披露。日期为公布日期，人数为机构公布的数字"
+  "note": "根据截至2027年1月2日上午9时8分（新加坡时间）的公开披露。日期为公布日期，人数为机构公布的数字"
  },
  "ms": {
   "label": "Insiden siber Singapura",
@@ -1112,6 +1112,6 @@
     "butiran kira-kira 110,000 ahli mungkin terdedah"
    ]
   ],
-  "note": "Berdasarkan pendedahan awam setakat 2 Jan 2027, 8.24 pagi (waktu Singapura). Tarikh ialah tarikh pendedahan. Jumlah seperti yang dilaporkan oleh organisasi"
+  "note": "Berdasarkan pendedahan awam setakat 2 Jan 2027, 9.08 pagi (waktu Singapura). Tarikh ialah tarikh pendedahan. Jumlah seperti yang dilaporkan oleh organisasi"
  }
 }
