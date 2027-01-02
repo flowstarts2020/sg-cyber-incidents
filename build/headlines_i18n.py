@@ -66,8 +66,8 @@ HEADLINES_I18N = {
         '约11万名会员的资料可能外泄',
         'butiran kira-kira 110,000 ahli mungkin terdedah'),
     'Plaud': (
-        '部分云端存储可能出现未经授权活动；部分顾客的文件受影响',
-        'kemungkinan aktiviti tanpa kebenaran dalam sebahagian storan awannya; fail sesetengah pelanggan terjejas'),
+        '部分云端存储遭未经授权访问；部分顾客的录音、转录文本和AI摘要遭访问',
+        'akses tanpa kebenaran ke sebahagian storan awannya; rakaman, transkrip dan ringkasan AI sesetengah pelanggan diakses'),
     'Toku': (
         '部分集团系统中的个人资料和系统凭证被复制',
         'data peribadi dan kelayakan sistem disalin daripada beberapa sistem kumpulan'),

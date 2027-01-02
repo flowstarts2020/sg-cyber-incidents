@@ -4,7 +4,7 @@
  "items": [
   "01 JAN – PEM Confinement Nanny Agency: hackers stole client data; NRIC numbers, addresses and due dates may be involved; bank details not leaked",
   "01 JAN – Singapore Counselling Centre: about 8,700 clients affected via booking platform; data offered for sale with ransom demand, not paid",
-  "31 DEC – Plaud: potential unauthorised activity in part of its cloud storage; some customers' files affected",
+  "31 DEC – Plaud: unauthorised access to part of its cloud storage; some customers' recordings, transcripts and AI summaries accessed",
   "31 DEC – Toku: personal data and system credentials copied from some group systems",
   "31 DEC – Pick! Network: 274 parcel and driver records accessed",
   "31 DEC – MHC Medical Network: unauthorised access to healthcare benefits apps; Income Insurance policyholders' data may be exposed",
@@ -68,7 +68,7 @@
   "26 OCT – DCS Card Centre: about 22,000 affected after exposed card system APIs were exploited",
   "24 OCT – Alliance Medinet: about 110,000 members' details potentially exposed"
  ],
- "note": "Based on public disclosures as at 2 Jan 2027, 12.14pm SGT. Dates are disclosure dates. Counts are as reported by organisations",
+ "note": "Based on public disclosures as at 2 Jan 2027, 5.30pm SGT. Dates are disclosure dates. Counts are as reported by organisations",
  "dates": [
   "01 JAN",
   "01 JAN",
@@ -150,7 +150,7 @@
   [
    "31 DEC",
    "Plaud",
-   "potential unauthorised activity in part of its cloud storage; some customers' files affected"
+   "unauthorised access to part of its cloud storage; some customers' recordings, transcripts and AI summaries accessed"
   ],
   [
    "31 DEC",
@@ -483,7 +483,7 @@
    [
     "12月31日",
     "Plaud",
-    "部分云端存储可能出现未经授权活动；部分顾客的文件受影响"
+    "部分云端存储遭未经授权访问；部分顾客的录音、转录文本和AI摘要遭访问"
    ],
    [
     "12月31日",
@@ -796,7 +796,7 @@
     "约11万名会员的资料可能外泄"
    ]
   ],
-  "note": "根据截至2027年1月2日下午12时14分（新加坡时间）的公开披露。日期为公布日期，人数为机构公布的数字"
+  "note": "根据截至2027年1月2日下午5时30分（新加坡时间）的公开披露。日期为公布日期，人数为机构公布的数字"
  },
  "ms": {
   "label": "Insiden siber Singapura",
@@ -816,7 +816,7 @@
    [
     "31 DIS",
     "Plaud",
-    "kemungkinan aktiviti tanpa kebenaran dalam sebahagian storan awannya; fail sesetengah pelanggan terjejas"
+    "akses tanpa kebenaran ke sebahagian storan awannya; rakaman, transkrip dan ringkasan AI sesetengah pelanggan diakses"
    ],
    [
     "31 DIS",
@@ -1129,6 +1129,6 @@
     "butiran kira-kira 110,000 ahli mungkin terdedah"
    ]
   ],
-  "note": "Berdasarkan pendedahan awam setakat 2 Jan 2027, 12.14 tengah hari (waktu Singapura). Tarikh ialah tarikh pendedahan. Jumlah seperti yang dilaporkan oleh organisasi"
+  "note": "Berdasarkan pendedahan awam setakat 2 Jan 2027, 5.30 petang (waktu Singapura). Tarikh ialah tarikh pendedahan. Jumlah seperti yang dilaporkan oleh organisasi"
  }
 }

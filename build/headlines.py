@@ -24,7 +24,7 @@ HEADLINES = {
     'Courts': 'data of about 947,000 customers and staff at risk in 2022 ransomware attack; fined S$178,000 by PDPC',
     'DCS Card Centre': 'about 22,000 affected after exposed card system APIs were exploited',
     'Alliance Medinet': "about 110,000 members' details potentially exposed",
-    'Plaud': "potential unauthorised activity in part of its cloud storage; some customers' files affected",
+    'Plaud': "unauthorised access to part of its cloud storage; some customers' recordings, transcripts and AI summaries accessed",
     'Toku': 'personal data and system credentials copied from some group systems',
     'Pick! Network': '274 parcel and driver records accessed',
     'MHC Medical Network': "unauthorised access to healthcare benefits apps; Income Insurance policyholders' data may be exposed",
