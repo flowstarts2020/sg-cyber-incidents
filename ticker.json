@@ -1,7 +1,8 @@
 {
  "name": "SINGAPORE CYBER INCIDENTS",
- "intro": "64 organisations, 6.0M+ records: cyber incidents disclosed in Singapore, 24 Oct 2026 to 1 Jan 2027",
+ "intro": "65 organisations, 6.0M+ records: cyber incidents disclosed in Singapore, 24 Oct 2026 to 1 Jan 2027",
  "items": [
+  "01 JAN – PEM Confinement Nanny Agency: hackers stole client data; NRIC numbers, addresses and due dates may be involved; bank details not leaked",
   "01 JAN – Singapore Counselling Centre: about 8,700 clients affected via booking platform; data offered for sale with ransom demand, not paid",
   "31 DEC – Plaud: potential unauthorised activity in part of its cloud storage; some customers' files affected",
   "31 DEC – Toku: personal data and system credentials copied from some group systems",
@@ -67,8 +68,9 @@
   "26 OCT – DCS Card Centre: about 22,000 affected after exposed card system APIs were exploited",
   "24 OCT – Alliance Medinet: about 110,000 members' details potentially exposed"
  ],
- "note": "Based on public disclosures as at 2 Jan 2027, 9.08am SGT. Dates are disclosure dates. Counts are as reported by organisations",
+ "note": "Based on public disclosures as at 2 Jan 2027, 11.29am SGT. Dates are disclosure dates. Counts are as reported by organisations",
  "dates": [
+  "01 JAN",
   "01 JAN",
   "31 DEC",
   "31 DEC",
@@ -135,6 +137,11 @@
   "24 OCT"
  ],
  "rows": [
+  [
+   "01 JAN",
+   "PEM Confinement Nanny Agency",
+   "hackers stole client data; NRIC numbers, addresses and due dates may be involved; bank details not leaked"
+  ],
   [
    "01 JAN",
    "Singapore Counselling Centre",
@@ -461,8 +468,13 @@
  "zh": {
   "label": "新加坡网络安全事件",
   "short": "新加坡网安",
-  "intro": "64家机构，600万+条记录：2026年10月24日至2027年1月1日在新加坡公布的网络安全事件",
+  "intro": "65家机构，600万+条记录：2026年10月24日至2027年1月1日在新加坡公布的网络安全事件",
   "rows": [
+   [
+    "1月1日",
+    "PEM Confinement Nanny Agency",
+    "黑客窃取客户资料，可能涉及身份证号码、住址和预产期；银行资料未外泄"
+   ],
    [
     "1月1日",
     "Singapore Counselling Centre",
@@ -784,13 +796,18 @@
     "约11万名会员的资料可能外泄"
    ]
   ],
-  "note": "根据截至2027年1月2日上午9时8分（新加坡时间）的公开披露。日期为公布日期，人数为机构公布的数字"
+  "note": "根据截至2027年1月2日上午11时29分（新加坡时间）的公开披露。日期为公布日期，人数为机构公布的数字"
  },
  "ms": {
   "label": "Insiden siber Singapura",
   "short": "Siber SG",
-  "intro": "64 organisasi, 6.0 juta+ rekod: insiden siber yang didedahkan di Singapura, 24 Okt 2026 hingga 1 Jan 2027",
+  "intro": "65 organisasi, 6.0 juta+ rekod: insiden siber yang didedahkan di Singapura, 24 Okt 2026 hingga 1 Jan 2027",
   "rows": [
+   [
+    "01 JAN",
+    "PEM Confinement Nanny Agency",
+    "penggodam mencuri data pelanggan; nombor NRIC, alamat dan tarikh jangka bersalin mungkin terlibat; butiran bank tidak bocor"
+   ],
    [
     "01 JAN",
     "Singapore Counselling Centre",
@@ -1112,6 +1129,6 @@
     "butiran kira-kira 110,000 ahli mungkin terdedah"
    ]
   ],
-  "note": "Berdasarkan pendedahan awam setakat 2 Jan 2027, 9.08 pagi (waktu Singapura). Tarikh ialah tarikh pendedahan. Jumlah seperti yang dilaporkan oleh organisasi"
+  "note": "Berdasarkan pendedahan awam setakat 2 Jan 2027, 11.29 pagi (waktu Singapura). Tarikh ialah tarikh pendedahan. Jumlah seperti yang dilaporkan oleh organisasi"
  }
 }

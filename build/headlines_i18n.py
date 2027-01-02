@@ -5,6 +5,9 @@ Keep organisation names in English, and keep the same caution as the English hea
 Simplified Chinese, Singapore usage: 身份证 for NRIC, 准证 for FIN, 金管局 for MAS, 网络安全局 for CSA, 个人资料保护委员会 for PDPC.
 ticker.py stops with an error if an organisation has no entry here, or an entry has no organisation."""
 HEADLINES_I18N = {
+    'PEM Confinement Nanny Agency': (
+        '黑客窃取客户资料，可能涉及身份证号码、住址和预产期；银行资料未外泄',
+        'penggodam mencuri data pelanggan; nombor NRIC, alamat dan tarikh jangka bersalin mungkin terlibat; butiran bank tidak bocor'),
     'Singapore Counselling Centre': (
         '约8,700名客户经预约平台受影响；资料被挂牌出售并遭勒索，中心未付赎金',
         'kira-kira 8,700 klien terjejas melalui platform tempahan; data ditawarkan untuk dijual dengan tuntutan tebusan, tidak dibayar'),

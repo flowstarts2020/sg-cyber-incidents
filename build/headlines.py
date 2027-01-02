@@ -4,6 +4,7 @@ Dates, order, totals and the "as at" line come from gen.py, so write only the he
 Keep each to about 100 characters, plain English, and as cautious as the entry in gen.py
 ("may", "possibly", "under investigation"). Never use a count claimed only by attackers."""
 HEADLINES = {
+    'PEM Confinement Nanny Agency': 'hackers stole client data; NRIC numbers, addresses and due dates may be involved; bank details not leaked',
     'Singapore Counselling Centre': 'about 8,700 clients affected via booking platform; data offered for sale with ransom demand, not paid',
     'Rajah & Tann Singapore': 'up to 143,756 people affected in 2023 breach; fined S$247,000 by PDPC',
     'GMP Recruitment Services': 'ransomware encrypted personal data on its server; disclosed in PDPC undertaking',

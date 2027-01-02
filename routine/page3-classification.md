@@ -59,6 +59,7 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | Thomson Medical | Healthcare & care | `hc` | Thomson Medical | Large enterprise / MNC (`L`) |  |
 | Cordlife Group | Healthcare & care | `hc` | Cordlife | SME (`S`) (estimated) |  |
 | Singapore Counselling Centre | Healthcare & care | `hc` | SG Counselling | SME (`S`) (estimated; private counselling centre) |  |
+| PEM Confinement Nanny Agency | Healthcare & care | `hc` | PEM Confinement | SME (`S`) (estimated) |  |
 | MHC Medical Network | Healthcare & care | `hc` | MHC Medical | Large enterprise / MNC (`L`) (estimated) |  |
 | Mount Alvernia Hospital | Healthcare & care | `hc` | Mount Alvernia | Non-profit (`NP`) |  |
 | Action for AIDS | Healthcare & care | `hc` | Action for AIDS | Non-profit (`NP`) |  |
@@ -112,4 +113,4 @@ Keep labels to about 16 characters; column widths are set per zone in `ZONES`, s
 | NTUC LearningHub | Education & NGOs | `edu` | NTUC LearningHub | Large enterprise / MNC (`L`) (estimated) |  |
 | James Cook University | Education & NGOs | `edu` | JCU Singapore | Large enterprise / MNC (`L`) (estimated) |  |
 
-Estimated sizes: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment, NTUC LearningHub, CTC Travel, Advancer Global and KLP LLP.
+Estimated sizes: Alliance Medinet, Minmed, iChange, Zero1, The Assembly Place, Secura Group, MyRepublic, Chan Brothers, JCU Singapore, DCS Card Centre, GMP Recruitment, NTUC LearningHub, CTC Travel, Advancer Global, KLP LLP and PEM Confinement.
